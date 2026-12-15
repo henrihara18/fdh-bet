@@ -25,6 +25,32 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B002",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 15.0,
+   "odd": 3.35,
+   "pernas": [
+    {
+     "id": "pts:15:6:u:96.5",
+     "desc": "fredades: Under 96,5",
+     "odd": 1.82,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:1:u:103.5",
+     "desc": "milhaggi: Under 103,5",
+     "odd": 1.84,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:27:56Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }

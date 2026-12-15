@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T13:26:58Z",
+ "updated_at": "2026-12-15T13:27:57Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -1513,8 +1513,8 @@
       6
      ],
      "groups": [],
-     "odd": 1.87,
-     "prev": null
+     "odd": 1.89,
+     "prev": 1.87
     },
     {
      "id": "pts:15:6:u:96.5",
@@ -1524,8 +1524,8 @@
       6
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": null
+     "odd": 1.81,
+     "prev": 1.82
     }
    ],
    "open": true
@@ -1581,8 +1581,8 @@
       1
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": null
+     "odd": 1.87,
+     "prev": 1.85
     },
     {
      "id": "pts:15:1:u:103.5",
@@ -1592,8 +1592,8 @@
       1
      ],
      "groups": [],
-     "odd": 1.84,
-     "prev": null
+     "odd": 1.83,
+     "prev": 1.84
     }
    ],
    "open": true
