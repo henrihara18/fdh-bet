@@ -7,7 +7,7 @@ const num = (x, d = 2) => x.toLocaleString("pt-BR", { minimumFractionDigits: d, 
 const brl = (x) => "R$ " + num(x);
 
 let ODDS = null, BETS = [], SEL = {}; // SEL: id -> {id, odd, label, desc, teams, groups, open}
-const slip = JSON.parse(localStorage.getItem("fdh-slip") || '{"ids":[],"tipo":"S","apelido":"","valor":""}');
+const slip = JSON.parse(localStorage.getItem("fdh-slip") || '{"ids":[],"tipo":"S","apelido":"","valor":"","pin":""}');
 const save = () => localStorage.setItem("fdh-slip", JSON.stringify(slip));
 
 // ---------------------------------------------------------------- regras (iguais às de fdh/model.py)
@@ -46,7 +46,8 @@ function validate() {
     legs.forEach((l) => { if (valor > maxStake(l.odd)) errs.push(`Limite de ${brl(maxStake(l.odd))} para odd ${num(l.odd)} (${l.label}).`); });
   }
   if (!(valor > 0)) errs.push("Digite o valor.");
-  if (!slip.apelido.trim()) errs.push("Digite seu apelido.");
+  if (ODDS.api_url) { if (!(slip.pin || "").trim()) errs.push("Digite seu PIN."); }
+  else if (!slip.apelido.trim()) errs.push("Digite seu apelido.");
   return { errs, legs, valor, odd };
 }
 
@@ -98,7 +99,7 @@ function renderSlip() {
   const bar = $("#slip-bar"), n = slip.ids.length;
   bar.hidden = n === 0;
   bar.textContent = `Bilhete · ${n} ${n === 1 ? "seleção" : "seleções"}`;
-  if (n === 0) $("#sheet").hidden = true;
+  if (n === 0 && $("#slip-ok").hidden) $("#sheet").hidden = true;
   document.querySelectorAll(".sel").forEach((b) => b.classList.toggle("on", slip.ids.includes(b.dataset.id)));
   document.querySelectorAll("#tipo button").forEach((b) => b.classList.toggle("on", b.dataset.tipo === slip.tipo));
   const { errs, legs, valor, odd } = validate();
@@ -119,8 +120,46 @@ function renderSlip() {
   }
   $("#slip-sum").innerHTML = sum;
   $("#slip-err").innerHTML = errs.map((e) => `<div>${esc(e)}</div>`).join("");
-  $("#send").disabled = errs.length > 0;
+  $("#send").disabled = errs.length > 0 || SENDING;
+  $("#send").textContent = SENDING ? "Enviando…" : ODDS.api_url ? "Apostar" : "Enviar no WhatsApp";
+  $("#apelido-wrap").hidden = !!ODDS.api_url;
+  $("#pin-wrap").hidden = !ODDS.api_url;
   save();
+}
+let SENDING = false;
+// Envio direto: o servidor valida (PIN, limite, mercado aberto, odd atual) e grava a aposta.
+async function sendToApi() {
+  const { legs, valor } = validate();
+  const code = encodeTicket(slip.tipo, valor, "", legs);
+  SENDING = true; $("#slip-ok").hidden = true; renderSlip();
+  let out;
+  try {
+    const res = await fetch(ODDS.api_url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code, pin: slip.pin.trim() }) });
+    out = await res.json();
+  } catch (e) {
+    out = { ok: false, erro: "Não consegui falar com o servidor. Confira a internet e tente de novo." };
+  }
+  SENDING = false;
+  if (out.ok) {
+    const total = out.apostas.reduce((a, b) => a + b.valor, 0);
+    const recibo = [`*FDH Bet* · aposta confirmada de ${out.apelido}`, ...out.apostas.map((b) => `${b.id}: ${b.pernas.map((p) => p.desc).join(" + ")} · ${brl(b.valor)} @ ${num(b.odd)}`)].join(String.fromCharCode(10));
+    slip.ids = [];
+    renderSlip();
+    $("#sheet").hidden = false;
+    $("#slip-legs").innerHTML = "";
+    $("#slip-sum").innerHTML = "";
+    $("#slip-err").innerHTML = "";
+    $("#slip-ok").hidden = false;
+    $("#slip-ok").innerHTML = `<b>Aposta confirmada, ${esc(out.apelido)}!</b><br>` +
+      out.apostas.map((b) => `${esc(b.id)} · ${brl(b.valor)} @ ${num(b.odd)}`).join("<br>") +
+      `<br>Total: ${brl(total)}. Aparece na aba Apostas em cerca de 1 minuto.` +
+      (ODDS.whatsapp ? `<br><a target="_blank" rel="noopener" href="https://wa.me/${ODDS.whatsapp}?text=${encodeURIComponent(recibo)}">Mandar o recibo no WhatsApp</a>` : "");
+    setTimeout(() => load().catch(() => {}), 60000);
+  } else {
+    renderSlip();
+    $("#slip-err").innerHTML = `<div>${esc(out.erro || "Aposta recusada.")}</div>`;
+    if (out.motivo === "mudou" || out.motivo === "fechado" || out.motivo === "suspenso") load().then(() => { $("#slip-err").innerHTML = `<div>${esc(out.erro)}</div>` + $("#slip-err").innerHTML; }).catch(() => {});
+  }
 }
 function ticketText() {
   const { legs, valor, odd } = validate();
@@ -202,8 +241,9 @@ document.addEventListener("click", (e) => {
   const tipo = e.target.closest("#tipo button");
   if (tipo) { slip.tipo = tipo.dataset.tipo; return renderSlip(); }
   if (e.target.id === "slip-bar") { $("#sheet").hidden = false; return; }
-  if (e.target.id === "sheet-close" || e.target.id === "sheet") { $("#sheet").hidden = true; return; }
+  if (e.target.id === "sheet-close" || e.target.id === "sheet") { $("#sheet").hidden = true; $("#slip-ok").hidden = true; return; }
   if (e.target.id === "clear") { slip.ids = []; return renderSlip(); }
+  if (e.target.id === "send" && ODDS.api_url) return sendToApi();
   if (e.target.id === "send") {
     const text = ticketText();
     if (ODDS.whatsapp) window.open(`https://wa.me/${ODDS.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
@@ -220,6 +260,8 @@ applyTheme(document.documentElement.dataset.theme || "dark");
 $("#theme").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 $("#apelido").value = slip.apelido; $("#valor").value = slip.valor;
 $("#apelido").addEventListener("input", (e) => { slip.apelido = e.target.value; renderSlip(); });
+$("#pin").value = slip.pin || "";
+$("#pin").addEventListener("input", (e) => { slip.pin = e.target.value; renderSlip(); });
 $("#valor").addEventListener("input", (e) => { slip.valor = e.target.value; renderSlip(); });
 
 load().catch((err) => { $("#sub").textContent = "Erro ao carregar as odds: " + err.message; });

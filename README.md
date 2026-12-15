@@ -45,3 +45,17 @@ python -m unittest discover -s tests
 
 Única fonte de verdade. Nunca se apaga uma entrada; só o status muda
 (`confirmada` → `ganhou` | `perdeu` | `anulada` | `cancelada`).
+
+## Aposta direto pelo site (Vercel)
+
+Com `api_url` preenchido no `config.json`, o bilhete não passa mais pelo WhatsApp: o site manda o código
+e o PIN para `vercel/api/bet.js`, que valida (PIN, limite, mercado aberto, odd igual à atual) e grava em
+`data/bets.json` com um commit pela API do GitHub. O commit dispara a Action, que reprecifica e publica.
+
+- Projeto na Vercel com **Root Directory = `vercel`**.
+- Variáveis de ambiente: `GH_TOKEN` (token fine-grained, Contents: Read and write, só neste repositório),
+  `GH_REPO` (`henrihara18/fdh-bet`), `PINS` (JSON `{"pin": "apelido"}`), `ALLOW_ORIGIN` (`https://henrihara18.github.io`).
+- Se a odd mudou, o bilhete é recusado e o site mostra a odd nova. Enquanto a Action não reprecifica
+  depois de uma aposta (cerca de 1 minuto), novas apostas são recusadas com aviso para tentar de novo.
+- Com `api_url` vazio, o site volta ao bilhete por WhatsApp.
+- Testes: `node --test vercel/test/bet.test.js`.

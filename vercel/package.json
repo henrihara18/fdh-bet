@@ -1,0 +1,5 @@
+{
+  "name": "fdh-bet-api",
+  "private": true,
+  "engines": { "node": ">=20" }
+}

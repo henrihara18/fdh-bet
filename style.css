@@ -15,6 +15,7 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding-bottom: 84px; }
 button, input { font: inherit; color: inherit; }
@@ -96,6 +97,8 @@ input:focus { outline: 2px solid var(--acc); outline-offset: -1px; }
 #slip-sum b { font-variant-numeric: tabular-nums; }
 #slip-err { color: var(--down); font-size: 13px; min-height: 18px; margin-bottom: 8px; }
 #slip-err div { margin-top: 3px; }
+#slip-ok { background: var(--won-bg); color: var(--up); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; }
+#slip-ok a { color: inherit; font-weight: 700; }
 .primary { width: 100%; background: var(--acc); color: var(--acc-ink); border: 0; border-radius: 11px; padding: 14px; font-weight: 800; font-size: 16px; }
 .primary:disabled { opacity: .4; cursor: not-allowed; }
 .ghost { width: 100%; background: none; border: 0; color: var(--muted); padding: 12px; margin-top: 4px; }

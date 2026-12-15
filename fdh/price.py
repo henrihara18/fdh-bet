@@ -83,6 +83,7 @@ def main(argv=None):
             mk["open"] = iso(now) < mk["closes_at"]
         out["frozen"] = True
         out["suspended"] = bool(cfg.get("suspended"))
+        out["api_url"] = cfg.get("api_url", "")
         (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print("Odds travadas (freeze): nada foi reprecificado.", file=sys.stderr)
         if "--print" in argv:
@@ -157,6 +158,8 @@ def main(argv=None):
         "limits": cfg["limits"], "whatsapp": cfg["whatsapp"], "projection_source": None, "frozen": False,
         # suspended: o site não deixa montar bilhete (as odds continuam sendo recalculadas)
         "suspended": bool(cfg.get("suspended")),
+        # api_url: endpoint da Vercel que recebe a aposta direto do site; vazio = bilhete pelo WhatsApp
+        "api_url": cfg.get("api_url", ""),
     }
 
     if cw is not None:

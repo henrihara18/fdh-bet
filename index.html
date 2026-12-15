@@ -42,10 +42,12 @@
       <button data-tipo="S" class="on">Simples</button>
       <button data-tipo="M">Múltipla</button>
     </div>
-    <label>Apelido <input id="apelido" maxlength="24" autocomplete="nickname" placeholder="como te chamam na liga"></label>
+    <label id="apelido-wrap">Apelido <input id="apelido" maxlength="24" autocomplete="nickname" placeholder="como te chamam na liga"></label>
+    <label id="pin-wrap" hidden>Seu PIN <input id="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="o PIN que o Henri te passou"></label>
     <label><span id="valor-label">Valor (R$)</span> <input id="valor" type="number" inputmode="decimal" min="1" step="1" placeholder="0"></label>
     <div id="slip-sum"></div>
     <div id="slip-err"></div>
+    <div id="slip-ok" hidden></div>
     <button id="send" class="primary">Enviar no WhatsApp</button>
     <button id="clear" class="ghost">Limpar bilhete</button>
   </div>
