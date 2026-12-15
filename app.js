@@ -70,14 +70,8 @@ function renderOdds() {
   let h = "";
   ODDS.warnings.forEach((w) => { h += `<div class="alert">${esc(w)}</div>`; });
   const teams = Object.values(ODDS.teams).sort((a, b) => a.seed - b.seed);
-  const notes = [];
-  teams.forEach((t) => {
-    if (t.entram.length) notes.push(`${esc(t.name)}: entra ${esc(t.entram.join(", "))} no lugar de ${esc(t.saem.join(", "))}`);
-    if (t.manuais.length) notes.push(`${esc(t.name)}: projeção manual de ${esc(t.manuais.join(", "))}`);
-  });
-  if (notes.length) h += '<div class="alert"><b>A projeção usa a melhor escalação possível de cada elenco</b>, não a escalada agora:<br>' + notes.join("<br>") + "</div>";
   h += `<details><summary>Pontos esperados na semana ${ODDS.week}</summary><div class="scroll"><table><tr><th>Time</th><th>Esperado</th><th>Projeção</th><th>Média*</th></tr>` +
-    teams.map((t) => `<tr><td>${t.seed}. ${esc(t.name)}${t.entram.length ? ' <span class="flag">⚠</span>' : ""}</td><td><b>${num(t.exp, 1)}</b></td><td>${num(t.proj, 1)}</td><td>${num(ODDS.season_mean[Object.keys(ODDS.teams).find((k) => ODDS.teams[k] === t)], 1)}</td></tr>`).join("") +
+    teams.map((t) => `<tr><td>${t.seed}. ${esc(t.name)}</td><td><b>${num(t.exp, 1)}</b></td><td>${num(t.proj, 1)}</td><td>${num(ODDS.season_mean[Object.keys(ODDS.teams).find((k) => ODDS.teams[k] === t)], 1)}</td></tr>`).join("") +
     `</table></div><p class="note">Esperado = ${Math.round(ODDS.projection_weight * 100)}% da projeção da melhor escalação possível do elenco (${esc(ODDS.projection_source || "projeções")}, lesionados fora) + ${Math.round((1 - ODDS.projection_weight) * 100)}% da média. *Média da temporada puxada para a média da liga; sozinha, vale para as semanas seguintes.</p></details>`;
 
   let sec = null, grp = null, open = false;
