@@ -903,6 +903,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B039",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 11.13,
+   "pernas": [
+    {
+     "id": "mg:15:5:6:10-25",
+     "desc": "betomansur x fredades · Margem de vitória (pontos): De 10 a 25",
+     "odd": 2.84,
+     "status": "aberta"
+    },
+    {
+     "id": "mg:15:3:1:0-10",
+     "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): Até 10",
+     "odd": 3.92,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T16:21:57Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
