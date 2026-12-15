@@ -1296,6 +1296,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B056",
+   "apelido": "Oscar",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 69.67,
+   "pernas": [
+    {
+     "id": "lo:15:9",
+     "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
+     "odd": 6.61,
+     "status": "aberta"
+    },
+    {
+     "id": "hi:15:4",
+     "desc": "Maior placar da rodada (entre os 10 times): henrihara",
+     "odd": 10.54,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:47:42Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
