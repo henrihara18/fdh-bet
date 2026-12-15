@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:04:31Z",
+ "updated_at": "2026-12-15T17:05:08Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2487,8 +2487,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.49,
-     "prev": null
+     "odd": 2.4,
+     "prev": 2.49
     },
     {
      "id": "texact:4-9",
@@ -2501,8 +2501,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 3.44,
-     "prev": null
+     "odd": 3.48,
+     "prev": 3.44
     },
     {
      "id": "texact:1-10",
@@ -2515,8 +2515,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 6.52,
-     "prev": null
+     "odd": 6.65,
+     "prev": 6.52
     },
     {
      "id": "texact:1-4",
@@ -2529,8 +2529,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 9.0,
-     "prev": null
+     "odd": 9.25,
+     "prev": 9.0
     },
     {
      "id": "texact:3-10",
@@ -2543,8 +2543,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 13.71,
-     "prev": null
+     "odd": 14.29,
+     "prev": 13.71
     },
     {
      "id": "texact:3-4",
@@ -2557,8 +2557,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 19.05,
-     "prev": null
+     "odd": 20.2,
+     "prev": 19.05
     }
    ],
    "open": true
