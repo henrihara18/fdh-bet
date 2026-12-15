@@ -178,7 +178,7 @@ async function load() {
     SEL[s.id] = { ...s, ctx, desc: `${ctx}: ${s.label}`, open: m.open && Date.now() < Date.parse(m.closes_at) };
   }
   const when = new Date(ODDS.updated_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-  $("#sub").textContent = (ODDS.week ? `Semana ${ODDS.week} · ` : "") + `odds atualizadas em ${when}`;
+  $("#sub").textContent = (ODDS.week ? `Semana ${ODDS.week} · ` : "") + `odds atualizadas em ${when}` + (ODDS.frozen ? " · linhas travadas" : "");
   renderOdds(); renderBets(); renderBoard(); renderSlip();
 }
 

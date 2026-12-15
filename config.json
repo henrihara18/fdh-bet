@@ -83,5 +83,6 @@
     "final_margin_lt": 10,
     "champ_final_ge": 120,
     "tloser_final_lt": 80
-  }
+  },
+  "freeze": true
 }

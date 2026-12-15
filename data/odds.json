@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T13:59:21Z",
+ "updated_at": "2026-12-15T14:06:57Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2887,6 +2887,7 @@
  ],
  "whatsapp": "5511999188440",
  "projection_source": "projeções do Sleeper",
+ "frozen": true,
  "projection_weight": 0.5,
  "season_mean": {
   "1": 103.7,

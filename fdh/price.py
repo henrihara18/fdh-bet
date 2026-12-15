@@ -75,6 +75,19 @@ def main(argv=None):
     now = datetime.now(timezone.utc)
     warnings = []
 
+    # Trava: com "freeze": true no config, as odds e linhas publicadas não mudam (nem por projeção nem
+    # por exposição). Só o aberto/fechado de cada mercado continua acompanhando o kickoff.
+    if cfg.get("freeze") and (ROOT / "data/odds.json").exists():
+        out = load_json("data/odds.json", {})
+        for mk in out.get("markets", []):
+            mk["open"] = iso(now) < mk["closes_at"]
+        out["frozen"] = True
+        (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print("Odds travadas (freeze): nada foi reprecificado.", file=sys.stderr)
+        if "--print" in argv:
+            print_odds(out)
+        return out
+
     league = get(f"{API}/league/{lid}")
     scoring = league["scoring_settings"]
     users = {u["user_id"]: u["display_name"] for u in get(f"{API}/league/{lid}/users")}
@@ -140,7 +153,7 @@ def main(argv=None):
         "updated_at": iso(now), "season": season, "week": cw, "league": league["name"],
         "teams": {}, "markets": [], "warnings": warnings, "facts": facts,
         "seeds": {str(t): s for t, s in seeds.items()}, "names": {str(t): n for t, n in names.items()},
-        "limits": cfg["limits"], "whatsapp": cfg["whatsapp"], "projection_source": None,
+        "limits": cfg["limits"], "whatsapp": cfg["whatsapp"], "projection_source": None, "frozen": False,
     }
 
     if cw is not None:
