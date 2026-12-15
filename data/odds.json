@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T15:41:15Z",
+ "updated_at": "2026-12-15T15:50:55Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2890,7 +2890,7 @@
  "whatsapp": "5511999188440",
  "projection_source": "projeções do Sleeper",
  "frozen": false,
- "suspended": true,
+ "suspended": false,
  "api_url": "https://fdh-bet-vercel.vercel.app/api/bet",
  "max_multi_legs": 4,
  "projection_weight": 0.5,
