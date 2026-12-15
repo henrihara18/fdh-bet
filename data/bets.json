@@ -1089,6 +1089,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B047",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 30,
+   "odd": 1.93,
+   "pernas": [
+    {
+     "id": "tot:15:5:6:o:205.5",
+     "desc": "betomansur x fredades · Total de pontos: Over 205,5",
+     "odd": 1.93,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:11:17Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
