@@ -770,6 +770,72 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B033",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 10.0,
+   "odd": 4.44,
+   "pernas": [
+    {
+     "id": "third:7",
+     "desc": "Terminar em 3º: urimus",
+     "odd": 4.44,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:16:37Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B034",
+   "apelido": "uri",
+   "tipo": "multipla",
+   "valor": 20.0,
+   "odd": 7.34,
+   "pernas": [
+    {
+     "id": "mg:15:5:6:0-10",
+     "desc": "betomansur x fredades · Margem de vitória (pontos): Até 10",
+     "odd": 3.97,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.85,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:16:38Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B035",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 5.0,
+   "odd": 32.32,
+   "pernas": [
+    {
+     "id": "tloser:3",
+     "desc": "Perde o toilet (paga a prenda): CoringasDoDudi",
+     "odd": 32.32,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:16:39Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
