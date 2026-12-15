@@ -1194,6 +1194,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B052",
+   "apelido": "Derfasso",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 27.28,
+   "pernas": [
+    {
+     "id": "hi:15:3",
+     "desc": "Maior placar da rodada (entre os 10 times): CoringasDoDudi",
+     "odd": 5.5,
+     "status": "aberta"
+    },
+    {
+     "id": "lo:15:10",
+     "desc": "Menor placar da rodada (entre os 10 times): raydiwan",
+     "odd": 4.96,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:14:56Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
