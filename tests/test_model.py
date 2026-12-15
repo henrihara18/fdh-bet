@@ -171,6 +171,14 @@ class Multiples(unittest.TestCase):
         self.assertTrue(model.validate_ticket("M", legs, 21, CFG))
         self.assertEqual(model.validate_ticket("M", legs, 20, CFG), [])
 
+    def test_max_legs(self):
+        ids = ["pts:15:7:o:115.5", "pts:15:2:u:112.5", "pts:15:8:o:101.5", "pts:15:5:u:110.5", "pts:15:6:u:96.5"]
+        legs = [{"id": i, "odd": 1.85} for i in ids]
+        self.assertEqual(CFG["max_multi_legs"], 4)
+        self.assertEqual(model.validate_ticket("M", legs[:4], 5, CFG), [])
+        self.assertTrue(any("no máximo 4" in e for e in model.validate_ticket("M", legs, 5, CFG)))
+        self.assertEqual(model.validate_ticket("S", legs, 5, CFG), [])  # simples não tem esse teto
+
     def test_needs_two_legs(self):
         self.assertTrue(model.validate_ticket("M", [{"id": "champ:7", "odd": 2.0}], 10, CFG))
 

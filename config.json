@@ -86,5 +86,6 @@
   },
   "freeze": false,
   "suspended": true,
-  "api_url": "https://fdh-bet-vercel.vercel.app/api/bet"
+  "api_url": "https://fdh-bet-vercel.vercel.app/api/bet",
+  "max_multi_legs": 4
 }

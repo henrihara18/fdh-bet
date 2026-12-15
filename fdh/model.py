@@ -416,6 +416,9 @@ def validate_ticket(tipo, legs, valor, cfg):
     if tipo == "M":
         if len(legs) < 2:
             errs.append("Múltipla precisa de pelo menos 2 seleções.")
+        mx = cfg.get("max_multi_legs")
+        if mx and len(legs) > mx:
+            errs.append(f"Múltipla aceita no máximo {mx} seleções; o bilhete tem {len(legs)}.")
         for i, a in enumerate(legs):
             for b in legs[i + 1:]:
                 if conflict(a["id"], b["id"]):

@@ -74,6 +74,15 @@ test("múltipla com mesmo jogo, mesmo time ou uma perna só é recusada", () => 
   fails(m([{ id: "champ:5", odd: 4.66 }]), "multipla");
 });
 
+test("múltipla acima do máximo de pernas é recusada", () => {
+  const o = odds({ max_multi_legs: 2 });
+  o.markets.push({ title: "Pontos", group: null, open: true, closes_at: "2026-12-19T22:00:00Z", sels: [sel("pts:15:9:u:100.5", 1.86, [9])] });
+  const legs = [{ id: "ml:15:5:6:6", odd: 2.84 }, { id: "ml:15:3:1:3", odd: 1.44 }, { id: "pts:15:9:u:100.5", odd: 1.86 }];
+  fails(() => buildBets(decodeTicket(encode("M", 5, "", legs)), "x", o, [], NOW), "multipla");
+  assert.doesNotThrow(() => buildBets(decodeTicket(encode("M", 5, "", legs.slice(0, 2))), "x", o, [], NOW));
+  assert.doesNotThrow(() => buildBets(decodeTicket(encode("S", 5, "", legs)), "x", o, [], NOW)); // simples não tem esse teto
+});
+
 test("odd diferente da atual é recusada e informa a odd nova", () => {
   const t = decodeTicket(encode("S", 10, "", [{ id: "champ:5", odd: 7.39 }]));
   assert.throws(() => buildBets(t, "x", odds(), [], NOW), (e) => e.code === "mudou" && e.extra.changed[0].atual === 4.66 && /7\.39.*4\.66/.test(e.message));

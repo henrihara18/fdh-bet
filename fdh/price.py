@@ -84,6 +84,7 @@ def main(argv=None):
         out["frozen"] = True
         out["suspended"] = bool(cfg.get("suspended"))
         out["api_url"] = cfg.get("api_url", "")
+        out["max_multi_legs"] = cfg.get("max_multi_legs")
         (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print("Odds travadas (freeze): nada foi reprecificado.", file=sys.stderr)
         if "--print" in argv:
@@ -160,6 +161,7 @@ def main(argv=None):
         "suspended": bool(cfg.get("suspended")),
         # api_url: endpoint da Vercel que recebe a aposta direto do site; vazio = bilhete pelo WhatsApp
         "api_url": cfg.get("api_url", ""),
+        "max_multi_legs": cfg.get("max_multi_legs"),
     }
 
     if cw is not None:

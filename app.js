@@ -38,6 +38,7 @@ function validate() {
   let odd = null;
   if (slip.tipo === "M") {
     if (legs.length < 2) errs.push("Múltipla precisa de pelo menos 2 seleções.");
+    if (ODDS.max_multi_legs && legs.length > ODDS.max_multi_legs) errs.push(`Múltipla aceita no máximo ${ODDS.max_multi_legs} seleções.`);
     for (let i = 0; i < legs.length; i++) for (let j = i + 1; j < legs.length; j++)
       if (conflict(legs[i], legs[j])) errs.push(`Não dá para combinar "${legs[i].desc}" com "${legs[j].desc}": mesmo jogo, mesmo time ou mesma chave.`);
     odd = multiOdd(legs.map((l) => l.odd));

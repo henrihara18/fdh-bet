@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T15:39:02Z",
+ "updated_at": "2026-12-15T15:40:06Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2892,6 +2892,7 @@
  "frozen": false,
  "suspended": true,
  "api_url": "https://fdh-bet-vercel.vercel.app/api/bet",
+ "max_multi_legs": 4,
  "projection_weight": 0.5,
  "season_mean": {
   "1": 103.7,

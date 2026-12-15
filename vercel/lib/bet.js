@@ -76,6 +76,7 @@ function buildBets(ticket, apelido, odds, bets, now) {
   const groups = ticket.tipo === "M" ? [legs] : legs.map((l) => [l]);
   if (ticket.tipo === "M") {
     if (legs.length < 2) throw new BetError("multipla", "Múltipla precisa de pelo menos 2 seleções.");
+    if (odds.max_multi_legs && legs.length > odds.max_multi_legs) throw new BetError("multipla", `Múltipla aceita no máximo ${odds.max_multi_legs} seleções.`);
     for (let i = 0; i < legs.length; i++) for (let j = i + 1; j < legs.length; j++) {
       if (conflict(legs[i], legs[j])) throw new BetError("multipla", `Não dá para combinar "${legs[i].desc}" com "${legs[j].desc}".`);
     }
