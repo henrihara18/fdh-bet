@@ -1110,6 +1110,90 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B048",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 12.5,
+   "odd": 1.81,
+   "pernas": [
+    {
+     "id": "pts:15:9:u:100.5",
+     "desc": "HerbertthePervert3: Under 100,5",
+     "odd": 1.81,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:12:34Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
+  },
+  {
+   "id": "B049",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 12.5,
+   "odd": 1.35,
+   "pernas": [
+    {
+     "id": "ml:15:5:6:5",
+     "desc": "betomansur x fredades · Vencedor: betomansur",
+     "odd": 1.35,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:12:34Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
+  },
+  {
+   "id": "B050",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 12.5,
+   "odd": 1.49,
+   "pernas": [
+    {
+     "id": "final:7",
+     "desc": "Chegar na final: urimus",
+     "odd": 1.49,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:12:34Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
+  },
+  {
+   "id": "B051",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 12.5,
+   "odd": 8.1,
+   "pernas": [
+    {
+     "id": "tfinal:3",
+     "desc": "Chega na final do toilet: CoringasDoDudi",
+     "odd": 8.1,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:12:34Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
