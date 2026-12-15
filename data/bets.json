@@ -957,6 +957,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B041",
+   "apelido": "uri",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 19.56,
+   "pernas": [
+    {
+     "id": "mg:15:3:1:25-40",
+     "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): De 25 a 40",
+     "odd": 4.28,
+     "status": "aberta"
+    },
+    {
+     "id": "mg:15:5:6:25-40",
+     "desc": "betomansur x fredades · Margem de vitória (pontos): De 25 a 40",
+     "odd": 4.57,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:02:34Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
