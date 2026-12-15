@@ -750,6 +750,26 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B032",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 3.04,
+   "pernas": [
+    {
+     "id": "mg:15:5:6:10-25",
+     "desc": "betomansur x fredades · Margem de vitória (pontos): De 10 a 25",
+     "odd": 3.04,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:14:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
