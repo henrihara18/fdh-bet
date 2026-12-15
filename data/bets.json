@@ -1269,6 +1269,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B055",
+   "apelido": "Oscar",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 25.02,
+   "pernas": [
+    {
+     "id": "exact:2-7",
+     "desc": "Final exata: urimus x davidmharari",
+     "odd": 2.46,
+     "status": "aberta"
+    },
+    {
+     "id": "texact:1-4",
+     "desc": "Final exata do toilet: milhaggi x henrihara",
+     "odd": 10.17,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:33:46Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
