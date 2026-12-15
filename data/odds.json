@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:20:32Z",
+ "updated_at": "2026-12-15T17:34:11Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2237,8 +2237,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.46,
-     "prev": 2.4
+     "odd": 2.4,
+     "prev": 2.46
     },
     {
      "id": "exact:7-8",
@@ -2251,8 +2251,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.86,
-     "prev": 3.72
+     "odd": 3.88,
+     "prev": 3.86
     },
     {
      "id": "exact:2-5",
@@ -2265,8 +2265,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 5.93,
-     "prev": 5.6
+     "odd": 6.0,
+     "prev": 5.93
     },
     {
      "id": "exact:5-8",
@@ -2279,8 +2279,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 9.71,
-     "prev": 8.88
+     "odd": 9.9,
+     "prev": 9.71
     },
     {
      "id": "exact:2-6",
@@ -2293,8 +2293,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 18.55,
-     "prev": 15.72
+     "odd": 19.25,
+     "prev": 18.55
     },
     {
      "id": "exact:6-8",
@@ -2307,8 +2307,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 11.14,
-     "prev": 24.17
+     "odd": 11.39,
+     "prev": 11.14
     }
    ],
    "open": true
@@ -2487,8 +2487,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.19,
-     "prev": 2.3
+     "odd": 2.23,
+     "prev": 2.19
     },
     {
      "id": "texact:4-9",
@@ -2501,8 +2501,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 3.6,
-     "prev": 3.54
+     "odd": 3.71,
+     "prev": 3.6
     },
     {
      "id": "texact:1-10",
@@ -2515,8 +2515,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 6.73,
-     "prev": 6.52
+     "odd": 7.12,
+     "prev": 6.73
     },
     {
      "id": "texact:1-4",
@@ -2529,8 +2529,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 10.17,
-     "prev": 9.71
+     "odd": 7.19,
+     "prev": 10.17
     },
     {
      "id": "texact:3-10",
@@ -2543,8 +2543,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 16.62,
-     "prev": 15.44
+     "odd": 19.22,
+     "prev": 16.62
     },
     {
      "id": "texact:3-4",
@@ -2557,8 +2557,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 25.18,
-     "prev": 22.57
+     "odd": 31.67,
+     "prev": 25.18
     }
    ],
    "open": true
