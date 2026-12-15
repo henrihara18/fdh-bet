@@ -1572,6 +1572,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B068",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 31.54,
+   "pernas": [
+    {
+     "id": "hi:15:3",
+     "desc": "Maior placar da rodada (entre os 10 times): CoringasDoDudi",
+     "odd": 5.07,
+     "status": "aberta"
+    },
+    {
+     "id": "lo:15:9",
+     "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
+     "odd": 6.22,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:47:15Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
