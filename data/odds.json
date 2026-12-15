@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T14:10:14Z",
+ "updated_at": "2026-12-15T14:12:55Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -1377,8 +1377,8 @@
       7
      ],
      "groups": [],
-     "odd": 1.88,
-     "prev": null
+     "odd": 1.87,
+     "prev": 1.88
     },
     {
      "id": "pts:15:7:u:115.5",
@@ -1388,8 +1388,8 @@
       7
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": null
+     "odd": 1.83,
+     "prev": 1.82
     }
    ],
    "open": true
@@ -1411,8 +1411,8 @@
       2
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": null
+     "odd": 1.83,
+     "prev": 1.82
     },
     {
      "id": "pts:15:2:u:112.5",
@@ -1422,8 +1422,8 @@
       2
      ],
      "groups": [],
-     "odd": 1.87,
-     "prev": 1.88
+     "odd": 1.86,
+     "prev": 1.87
     }
    ],
    "open": true
@@ -1456,8 +1456,8 @@
       8
      ],
      "groups": [],
-     "odd": 1.86,
-     "prev": 1.87
+     "odd": 1.87,
+     "prev": 1.86
     }
    ],
    "open": true
@@ -1490,8 +1490,8 @@
       5
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": null
+     "odd": 1.81,
+     "prev": 1.82
     }
    ],
    "open": true
@@ -1513,8 +1513,8 @@
       6
      ],
      "groups": [],
-     "odd": 1.89,
-     "prev": 1.87
+     "odd": 1.9,
+     "prev": 1.89
     },
     {
      "id": "pts:15:6:u:96.5",
@@ -1524,8 +1524,8 @@
       6
      ],
      "groups": [],
-     "odd": 1.81,
-     "prev": 1.82
+     "odd": 1.8,
+     "prev": 1.81
     }
    ],
    "open": true
@@ -1547,8 +1547,8 @@
       3
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": null
+     "odd": 1.81,
+     "prev": 1.82
     },
     {
      "id": "pts:15:3:u:114.5",
@@ -1558,8 +1558,8 @@
       3
      ],
      "groups": [],
-     "odd": 1.87,
-     "prev": null
+     "odd": 1.88,
+     "prev": 1.87
     }
    ],
    "open": true
@@ -1581,8 +1581,8 @@
       1
      ],
      "groups": [],
-     "odd": 1.87,
-     "prev": 1.85
+     "odd": 1.88,
+     "prev": 1.87
     },
     {
      "id": "pts:15:1:u:103.5",
@@ -1592,8 +1592,8 @@
       1
      ],
      "groups": [],
-     "odd": 1.83,
-     "prev": 1.84
+     "odd": 1.82,
+     "prev": 1.83
     }
    ],
    "open": true
@@ -1626,8 +1626,8 @@
       4
      ],
      "groups": [],
-     "odd": 1.88,
-     "prev": null
+     "odd": 1.87,
+     "prev": 1.88
     }
    ],
    "open": true
@@ -1649,8 +1649,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": 1.83
+     "odd": 1.88,
+     "prev": 1.85
     },
     {
      "id": "pts:15:10:u:101.5",
@@ -1660,8 +1660,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": 1.86
+     "odd": 1.81,
+     "prev": 1.85
     }
    ],
    "open": true
@@ -1683,8 +1683,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.84,
-     "prev": 1.82
+     "odd": 1.87,
+     "prev": 1.84
     },
     {
      "id": "pts:15:9:u:100.5",
@@ -1694,8 +1694,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.86,
-     "prev": 1.88
+     "odd": 1.83,
+     "prev": 1.86
     }
    ],
    "open": true
@@ -2003,8 +2003,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.89,
-     "prev": 2.71
+     "odd": 2.66,
+     "prev": 2.89
     },
     {
      "id": "champ:2",
@@ -2016,8 +2016,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.4,
-     "prev": 3.16
+     "odd": 3.49,
+     "prev": 3.4
     },
     {
      "id": "champ:8",
@@ -2029,8 +2029,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 7.23,
-     "prev": 6.21
+     "odd": 7.62,
+     "prev": 7.23
     },
     {
      "id": "champ:5",
@@ -2042,8 +2042,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 4.66,
-     "prev": 4.78
+     "odd": 4.83,
+     "prev": 4.66
     },
     {
      "id": "champ:6",
@@ -2055,8 +2055,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 11.33,
-     "prev": 39.31
+     "odd": 12.34,
+     "prev": 11.33
     }
    ],
    "open": true
@@ -2080,8 +2080,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 1.48,
-     "prev": 1.47
+     "odd": 1.49,
+     "prev": 1.48
     },
     {
      "id": "final:2",
@@ -2093,8 +2093,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 1.56,
-     "prev": 1.54
+     "odd": 1.54,
+     "prev": 1.56
     },
     {
      "id": "final:8",
@@ -2106,8 +2106,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.17,
-     "prev": 2.31
+     "odd": 2.18,
+     "prev": 2.17
     },
     {
      "id": "final:5",
@@ -2119,8 +2119,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.56,
-     "prev": 3.47
+     "odd": 3.58,
+     "prev": 3.56
     },
     {
      "id": "final:6",
@@ -2132,8 +2132,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 9.42,
-     "prev": 9.43
+     "odd": 9.6,
+     "prev": 9.42
     }
    ],
    "open": true
@@ -2157,8 +2157,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 4.44,
-     "prev": 4.24
+     "odd": 4.51,
+     "prev": 4.44
     },
     {
      "id": "third:2",
@@ -2170,8 +2170,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.54,
-     "prev": 4.16
+     "odd": 3.59,
+     "prev": 3.54
     },
     {
      "id": "third:8",
@@ -2183,8 +2183,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.53,
-     "prev": 3.4
+     "odd": 3.57,
+     "prev": 3.53
     },
     {
      "id": "third:5",
@@ -2196,8 +2196,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 4.92,
-     "prev": 4.68
+     "odd": 4.59,
+     "prev": 4.92
     },
     {
      "id": "third:6",
@@ -2209,8 +2209,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 11.52,
-     "prev": 10.29
+     "odd": 12.03,
+     "prev": 11.52
     }
    ],
    "open": true
@@ -2330,8 +2330,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 32.32,
-     "prev": 26.27
+     "odd": 33.99,
+     "prev": 32.32
     },
     {
      "id": "tloser:1",
@@ -2343,8 +2343,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 7.48,
-     "prev": 9.5
+     "odd": 7.56,
+     "prev": 7.48
     },
     {
      "id": "tloser:4",
@@ -2356,8 +2356,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 5.15,
-     "prev": 4.97
+     "odd": 5.19,
+     "prev": 5.15
     },
     {
      "id": "tloser:10",
@@ -2369,8 +2369,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 3.05,
-     "prev": 2.98
+     "odd": 2.99,
+     "prev": 3.05
     },
     {
      "id": "tloser:9",
@@ -2382,8 +2382,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.53,
-     "prev": 2.49
+     "odd": 2.54,
+     "prev": 2.53
     }
    ],
    "open": true
@@ -2407,8 +2407,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 7.97,
-     "prev": 7.96
+     "odd": 8.1,
+     "prev": 7.97
     },
     {
      "id": "tfinal:1",
@@ -2420,8 +2420,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 3.78,
-     "prev": null
+     "odd": 3.81,
+     "prev": 3.78
     },
     {
      "id": "tfinal:4",
@@ -2433,8 +2433,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.2,
-     "prev": null
+     "odd": 2.21,
+     "prev": 2.2
     },
     {
      "id": "tfinal:10",
@@ -2446,8 +2446,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 1.59,
-     "prev": null
+     "odd": 1.57,
+     "prev": 1.59
     },
     {
      "id": "tfinal:9",
@@ -2459,8 +2459,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 1.44,
-     "prev": null
+     "odd": 1.45,
+     "prev": 1.44
     }
    ],
    "open": true
@@ -2550,8 +2550,8 @@
       "*"
      ],
      "groups": [],
-     "odd": 2.1,
-     "prev": 2.11
+     "odd": 2.26,
+     "prev": 2.1
     },
     {
      "id": "sp:any_lt:15:70:n",
@@ -2561,8 +2561,8 @@
       "*"
      ],
      "groups": [],
-     "odd": 1.65,
-     "prev": 1.64
+     "odd": 1.56,
+     "prev": 1.65
     }
    ],
    "open": true
@@ -2888,7 +2888,7 @@
  "whatsapp": "5511999188440",
  "projection_source": "projeções do Sleeper",
  "frozen": false,
- "suspended": true,
+ "suspended": false,
  "projection_weight": 0.5,
  "season_mean": {
   "1": 103.7,

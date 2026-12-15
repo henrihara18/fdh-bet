@@ -538,6 +538,218 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B025",
+   "apelido": "Henry",
+   "tipo": "simples",
+   "valor": 100.0,
+   "odd": 1.65,
+   "pernas": [
+    {
+     "id": "sp:any_lt:15:70:n",
+     "desc": "Algum time faz menos de 70 na semana 15: Não",
+     "odd": 1.65,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:44Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B026",
+   "apelido": "Henry",
+   "tipo": "multipla",
+   "valor": 10.0,
+   "odd": 15.01,
+   "pernas": [
+    {
+     "id": "tloser:10",
+     "desc": "Perde o toilet (paga a prenda): raydiwan",
+     "odd": 3.05,
+     "status": "aberta"
+    },
+    {
+     "id": "third:5",
+     "desc": "Terminar em 3º: betomansur",
+     "odd": 4.92,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:45Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B027",
+   "apelido": "Henry",
+   "tipo": "multipla",
+   "valor": 25.0,
+   "odd": 2.48,
+   "pernas": [
+    {
+     "id": "tfinal:10",
+     "desc": "Chega na final do toilet: raydiwan",
+     "odd": 1.59,
+     "status": "aberta"
+    },
+    {
+     "id": "final:2",
+     "desc": "Chegar na final: davidmharari",
+     "odd": 1.56,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:46Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B028",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 5.0,
+   "odd": 4.92,
+   "pernas": [
+    {
+     "id": "third:5",
+     "desc": "Terminar em 3º: betomansur",
+     "odd": 4.92,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:48Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B029",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 2.89,
+   "pernas": [
+    {
+     "id": "champ:7",
+     "desc": "Campeão: urimus",
+     "odd": 2.89,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:49Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B030",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 5.0,
+   "odd": 456.63,
+   "pernas": [
+    {
+     "id": "pts:15:9:u:100.5",
+     "desc": "HerbertthePervert3: Under 100,5",
+     "odd": 1.86,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.85,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:4:u:106.5",
+     "desc": "henrihara: Under 106,5",
+     "odd": 1.88,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:1:u:103.5",
+     "desc": "milhaggi: Under 103,5",
+     "odd": 1.83,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:3:o:114.5",
+     "desc": "CoringasDoDudi: Over 114,5",
+     "odd": 1.82,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:6:u:96.5",
+     "desc": "fredades: Under 96,5",
+     "odd": 1.81,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:5:u:110.5",
+     "desc": "betomansur: Under 110,5",
+     "odd": 1.82,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:8:o:101.5",
+     "desc": "oscarteiman: Over 101,5",
+     "odd": 1.83,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:7:o:115.5",
+     "desc": "urimus: Over 115,5",
+     "odd": 1.88,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:2:u:112.5",
+     "desc": "davidmharari: Under 112,5",
+     "odd": 1.87,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:50Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B031",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 20.0,
+   "odd": 3.44,
+   "pernas": [
+    {
+     "id": "pts:15:9:u:100.5",
+     "desc": "HerbertthePervert3: Under 100,5",
+     "odd": 1.86,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.85,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:12:52Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
