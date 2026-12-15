@@ -1428,6 +1428,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B062",
+   "apelido": "Michel",
+   "tipo": "simples",
+   "valor": 100,
+   "odd": 1.36,
+   "pernas": [
+    {
+     "id": "ml:15:5:6:5",
+     "desc": "betomansur x fredades · Vencedor: betomansur",
+     "odd": 1.36,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:40:19Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
