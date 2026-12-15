@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T13:25:07Z",
+ "updated_at": "2026-12-15T13:26:29Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2235,8 +2235,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.45,
-     "prev": null
+     "odd": 2.46,
+     "prev": 2.45
     },
     {
      "id": "exact:7-8",
@@ -2249,8 +2249,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.67,
-     "prev": null
+     "odd": 3.69,
+     "prev": 3.67
     },
     {
      "id": "exact:2-5",
@@ -2263,8 +2263,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 5.77,
-     "prev": null
+     "odd": 5.59,
+     "prev": 5.77
     },
     {
      "id": "exact:5-8",
@@ -2277,8 +2277,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 8.7,
-     "prev": null
+     "odd": 8.79,
+     "prev": 8.7
     },
     {
      "id": "exact:2-6",
@@ -2291,8 +2291,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 14.76,
-     "prev": null
+     "odd": 15.01,
+     "prev": 14.76
     },
     {
      "id": "exact:6-8",
@@ -2305,8 +2305,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 22.12,
-     "prev": null
+     "odd": 22.7,
+     "prev": 22.12
     }
    ],
    "open": true
@@ -2330,8 +2330,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 22.1,
-     "prev": null
+     "odd": 22.47,
+     "prev": 22.1
     },
     {
      "id": "tloser:1",
@@ -2343,8 +2343,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 8.91,
-     "prev": null
+     "odd": 8.97,
+     "prev": 8.91
     },
     {
      "id": "tloser:4",
@@ -2356,8 +2356,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 4.8,
-     "prev": null
+     "odd": 4.81,
+     "prev": 4.8
     },
     {
      "id": "tloser:10",
@@ -2369,8 +2369,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.95,
-     "prev": null
+     "odd": 2.93,
+     "prev": 2.95
     },
     {
      "id": "tloser:9",
@@ -2382,8 +2382,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.65,
-     "prev": null
+     "odd": 2.66,
+     "prev": 2.65
     }
    ],
    "open": true
