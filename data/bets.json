@@ -1005,6 +1005,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B043",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 30,
+   "odd": 2.49,
+   "pernas": [
+    {
+     "id": "texact:9-10",
+     "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
+     "odd": 2.49,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:04:38Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
