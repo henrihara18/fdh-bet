@@ -1533,6 +1533,45 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B067",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 50,
+   "odd": 5.43,
+   "pernas": [
+    {
+     "id": "ml:15:5:6:5",
+     "desc": "betomansur x fredades · Vencedor: betomansur",
+     "odd": 1.29,
+     "status": "aberta"
+    },
+    {
+     "id": "ml:15:3:1:3",
+     "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
+     "odd": 1.43,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.73,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:9:u:101.5",
+     "desc": "HerbertthePervert3: Under 101,5",
+     "odd": 1.7,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:41:53Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
