@@ -5,11 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1115">
 <title>FDH Bet</title>
+<script>document.documentElement.dataset.theme = localStorage.getItem("fdh-theme") || "dark";</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <div class="brand">FDH <span>Bet</span></div>
+  <div class="top">
+    <div class="brand">FDH <span>Bet</span></div>
+    <button id="theme" aria-label="Trocar entre modo claro e escuro"></button>
+  </div>
   <div class="sub" id="sub">carregando…</div>
   <nav>
     <button data-tab="odds" class="on">Odds</button>

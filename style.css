@@ -2,6 +2,17 @@
   --bg: #0f1115; --card: #181b22; --card2: #20242d; --line: #2a2f3a;
   --text: #e9ebef; --muted: #8f97a6; --acc: #37d67a; --acc-ink: #06210f;
   --up: #37d67a; --down: #ff6b6b; --warn: #f5b942;
+  --alert-bg: #2b2412; --alert-line: #5c4a17; --alert-ink: #f3d98b;
+  --won-bg: #123a22; --lost-bg: #3d1a1a; --open-bg: #1d2c44; --open-ink: #8fb8ff;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #f4f5f7; --card: #ffffff; --card2: #eef0f4; --line: #d9dde5;
+  --text: #171a21; --muted: #5d6675; --acc: #12a150; --acc-ink: #ffffff;
+  --up: #0e8a43; --down: #d23b3b; --warn: #a86a00;
+  --alert-bg: #fff6dc; --alert-line: #ecd591; --alert-ink: #6b5200;
+  --won-bg: #dcf5e6; --lost-bg: #fde3e3; --open-bg: #e1ecff; --open-ink: #2458b8;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -12,6 +23,8 @@ button { cursor: pointer; }
 header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: 12px 14px 0; }
 .brand { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .brand span { color: var(--acc); }
+.top { display: flex; justify-content: space-between; align-items: center; }
+#theme { background: var(--card2); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
 .sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
 nav { display: flex; gap: 4px; margin-top: 10px; }
 nav button { flex: 1; background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 0; color: var(--muted); font-weight: 600; }
@@ -38,7 +51,7 @@ h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: v
 .arr.up { color: var(--up); } .arr.down { color: var(--down); }
 .sel.on .arr { color: inherit; }
 
-.alert { background: #2b2412; border: 1px solid #5c4a17; color: #f3d98b; border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: 10px; }
+.alert { background: var(--alert-bg); border: 1px solid var(--alert-line); color: var(--alert-ink); border-radius: 10px; padding: 9px 11px; font-size: 13px; margin-bottom: 10px; }
 details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
 summary { font-weight: 600; cursor: pointer; }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
@@ -52,16 +65,16 @@ tr:last-child td { border-bottom: 0; }
 
 .bet-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
 .badge { font-size: 11.5px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--card2); color: var(--muted); white-space: nowrap; }
-.badge.ganhou { background: #123a22; color: var(--up); }
-.badge.perdeu { background: #3d1a1a; color: var(--down); }
-.badge.confirmada { background: #1d2c44; color: #8fb8ff; }
+.badge.ganhou { background: var(--won-bg); color: var(--up); }
+.badge.perdeu { background: var(--lost-bg); color: var(--down); }
+.badge.confirmada { background: var(--open-bg); color: var(--open-ink); }
 .leg { font-size: 13px; color: var(--muted); margin-top: 4px; }
 .leg b { color: var(--text); font-weight: 600; }
 .empty { color: var(--muted); text-align: center; padding: 30px 10px; }
 .foot { color: var(--muted); font-size: 12px; text-align: center; margin: 26px 10px 0; }
 
 #slip-bar { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 6; max-width: 696px; margin: 0 auto;
-  background: var(--acc); color: var(--acc-ink); border: 0; border-radius: 12px; padding: 14px; font-weight: 800; font-size: 16px; box-shadow: 0 6px 24px #0009; }
+  background: var(--acc); color: var(--acc-ink); border: 0; border-radius: 12px; padding: 14px; font-weight: 800; font-size: 16px; box-shadow: 0 6px 24px #0005; }
 #sheet { position: fixed; inset: 0; z-index: 10; background: #000a; display: flex; align-items: flex-end; justify-content: center; }
 #sheet[hidden] { display: none; }
 .sheet-body { background: var(--card); width: 100%; max-width: 720px; max-height: 92vh; overflow-y: auto; border-radius: 16px 16px 0 0;

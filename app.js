@@ -208,6 +208,14 @@ document.addEventListener("click", (e) => {
     else navigator.clipboard.writeText(text).then(() => alert("Bilhete copiado. Cole no WhatsApp do Henri."), () => prompt("Copie o bilhete:", text));
   }
 });
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  localStorage.setItem("fdh-theme", t);
+  $("#theme").textContent = t === "dark" ? "☀ Modo claro" : "🌙 Modo escuro";
+  document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#0f1115" : "#f4f5f7";
+}
+applyTheme(document.documentElement.dataset.theme || "dark");
+$("#theme").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
 $("#apelido").value = slip.apelido; $("#valor").value = slip.valor;
 $("#apelido").addEventListener("input", (e) => { slip.apelido = e.target.value; renderSlip(); });
 $("#valor").addEventListener("input", (e) => { slip.valor = e.target.value; renderSlip(); });
