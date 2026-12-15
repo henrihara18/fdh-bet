@@ -984,6 +984,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B042",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 20,
+   "odd": 5.25,
+   "pernas": [
+    {
+     "id": "hi:15:7",
+     "desc": "Maior placar da rodada (entre os 10 times): urimus",
+     "odd": 5.25,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:04:03Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
