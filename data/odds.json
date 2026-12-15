@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T14:18:59Z",
+ "updated_at": "2026-12-15T14:19:26Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -8,7 +8,7 @@
    "name": "milhaggi",
    "seed": 7,
    "exp": 103.4,
-   "exp_escalado": 91.4,
+   "exp_escalado": 93.4,
    "starters": [
     {
      "id": "11560",
@@ -95,12 +95,10 @@
     "Parker Washington (Out)"
    ],
    "entram": [
-    "Jaylen Waddle",
-    "Caleb Douglas"
+    "Jaylen Waddle"
    ],
    "saem": [
-    "Parker Washington",
-    "Kyle Monangai"
+    "Parker Washington"
    ],
    "manuais": [
     "D'Andre Swift 15,0"
