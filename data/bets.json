@@ -452,6 +452,26 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B021",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 10.0,
+   "odd": 7.06,
+   "pernas": [
+    {
+     "id": "lo:15:9",
+     "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
+     "odd": 7.06,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:49:23Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
