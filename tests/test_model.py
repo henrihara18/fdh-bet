@@ -152,6 +152,26 @@ class Limits(unittest.TestCase):
         self.assertEqual(model.validate_ticket("S", [{"id": "champ:6", "odd": 37.78}], 20, CFG), [])
         self.assertTrue(model.validate_ticket("S", leg, 0, CFG))
 
+    def test_cumulative_limit_per_person(self):
+        bets = [
+            {"status": "confirmada", "apelido": "Beto ", "valor": 60, "pernas": [{"id": "champ:7", "odd": 2.6}]},
+            {"status": "confirmada", "apelido": "beto", "valor": 15, "pernas": [{"id": "hc:15:5:6:5:-14.5", "odd": 1.8}, {"id": "tloser:9", "odd": 2.5}]},
+            {"status": "perdeu", "apelido": "beto", "valor": 100, "pernas": [{"id": "final:7", "odd": 1.5}]},
+            {"status": "confirmada", "apelido": "uri", "valor": 100, "pernas": [{"id": "final:2", "odd": 1.5}]},
+        ]
+        prior = model.open_stake_by_side(bets, "beto")
+        self.assertEqual(prior, {"champ:7": 60.0, "hc:15:5:6:5": 15.0, "tloser:9": 15.0})
+        v = lambda i, odd, valor: model.validate_ticket("S", [{"id": i, "odd": odd}], valor, CFG, prior)  # noqa: E731
+        self.assertEqual(v("champ:7", 2.63, 40), [])           # 60 + 40 = 100
+        self.assertTrue(v("champ:7", 2.63, 41))
+        self.assertEqual(v("final:7", 1.5, 100), [])           # a antiga já foi liquidada
+        self.assertEqual(v("final:2", 1.5, 100), [])           # era de outra pessoa
+        self.assertTrue(v("hc:15:5:6:5:-12.5", 1.85, 90))      # mesma seleção com linha diferente soma (15 + 90)
+        self.assertEqual(v("hc:15:5:6:5:-12.5", 1.85, 85), [])
+        multi = [{"id": "champ:7", "odd": 2.63}, {"id": "tloser:9", "odd": 2.5}]
+        self.assertTrue(model.validate_ticket("M", multi, 45, CFG, prior))   # 60 + 45 passa de 100 no champ:7
+        self.assertEqual(model.validate_ticket("M", multi, 40, CFG, prior), [])
+
     def test_several_singles_use_each_odd(self):
         legs = [{"id": "champ:7", "odd": 2.63}, {"id": "tloser:9", "odd": 7.0}]
         self.assertEqual(model.validate_ticket("S", legs, 50, CFG), [])

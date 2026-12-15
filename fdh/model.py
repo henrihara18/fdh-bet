@@ -417,8 +417,20 @@ def multi_odd(odds):
     return round(prod(odds), 2)
 
 
-def validate_ticket(tipo, legs, valor, cfg):
-    """legs: [{'id', 'odd'}]. Retorna lista de erros (vazia = ok)."""
+def open_stake_by_side(bets, apelido):
+    """Quanto a pessoa já tem em aberto em cada seleção (simples e pernas de múltipla), por side_key."""
+    out = {}
+    who = (apelido or "").strip().lower()
+    for b in bets:
+        if b["status"] != "confirmada" or b["apelido"].strip().lower() != who:
+            continue
+        for k in {side_key(leg["id"]) for leg in b["pernas"]}:
+            out[k] = out.get(k, 0.0) + b["valor"]
+    return out
+
+
+def validate_ticket(tipo, legs, valor, cfg, prior=None):
+    """legs: [{'id', 'odd'}]. prior: open_stake_by_side da pessoa. Retorna lista de erros (vazia = ok)."""
     errs = []
     if valor <= 0:
         errs.append("Valor deve ser maior que zero.")
@@ -443,6 +455,14 @@ def validate_ticket(tipo, legs, valor, cfg):
             lim = max_stake(l["odd"], cfg)
             if valor > lim:
                 errs.append(f"Limite de R$ {lim} para odd {l['odd']:.2f} ({l['id']}); aposta de R$ {valor:g}.")
+    # limite acumulado: o que a pessoa já tem em aberto na mesma seleção conta junto
+    if prior and not errs:
+        for l in legs:
+            had = prior.get(side_key(l["id"]), 0.0)
+            lim = max_stake(l["odd"], cfg)
+            if had and had + valor > lim + 1e-9:
+                errs.append(f"Já há R$ {had:g} em aberto em {l['id']}; o limite nessa odd ({l['odd']:.2f}) é R$ {lim}, "
+                            f"então cabem mais R$ {max(0.0, lim - had):g}.")
     return errs
 
 

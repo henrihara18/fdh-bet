@@ -83,6 +83,21 @@ test("múltipla acima do máximo de pernas é recusada", () => {
   assert.doesNotThrow(() => buildBets(decodeTicket(encode("S", 5, "", legs)), "x", o, [], NOW)); // simples não tem esse teto
 });
 
+test("limite acumulado: soma o que a pessoa já tem em aberto na mesma seleção", () => {
+  const old = (apelido, valor, ids, status = "confirmada") => ({ id: "B001", apelido, valor, status, criada_em: "2026-12-15T10:00:00Z", pernas: ids.map((id) => ({ id })) });
+  const b = (valor, bets, who = "beto") => () => buildBets(decodeTicket(encode("S", valor, "", [{ id: "champ:5", odd: 4.66 }])), who, odds(), bets, NOW);
+  assert.doesNotThrow(b(40, [old("beto", 60, ["champ:5"])]));                 // 60 + 40 = 100, no teto
+  assert.throws(b(41, [old("beto", 60, ["champ:5"])]), (e) => e.code === "limite" && /cabem mais R\$ 40,00/.test(e.message));
+  assert.throws(b(1, [old("Beto ", 100, ["champ:5"])]), (e) => e.code === "limite" && /não cabe mais nada/.test(e.message));
+  assert.doesNotThrow(b(100, [old("uri", 100, ["champ:5"])]));                // outra pessoa não conta
+  assert.doesNotThrow(b(100, [old("beto", 100, ["champ:5"], "perdeu")]));     // aposta já liquidada não conta
+  assert.doesNotThrow(b(100, [old("beto", 100, ["champ:6"])]));               // outra seleção não conta
+  fails(b(81, [old("beto", 20, ["champ:5", "ml:15:3:1:3"])]), "limite");      // perna de múltipla conta
+  // a múltipla nova também respeita o acumulado de cada perna
+  const multi = () => buildBets(decodeTicket(encode("M", 30, "", [{ id: "ml:15:5:6:6", odd: 2.84 }, { id: "ml:15:3:1:3", odd: 1.44 }])), "beto", odds(), [old("beto", 80, ["ml:15:3:1:3"])], NOW);
+  fails(multi, "limite");
+});
+
 test("odd diferente da atual é recusada e informa a odd nova", () => {
   const t = decodeTicket(encode("S", 10, "", [{ id: "champ:5", odd: 7.39 }]));
   assert.throws(() => buildBets(t, "x", odds(), [], NOW), (e) => e.code === "mudou" && e.extra.changed[0].atual === 4.66 && /7\.39.*4\.66/.test(e.message));

@@ -43,6 +43,13 @@ function conflict(a, b) {
   if (a.teams.includes("*") || b.teams.includes("*")) return true;
   return a.teams.some((t) => b.teams.includes(t)) || a.groups.some((g) => b.groups.includes(g));
 }
+// Chave da seleção sem a linha (handicap, total, pontos), igual a side_key do Python.
+function sideKey(id) {
+  const p = id.split(":");
+  if (p[0] === "hc" || p[0] === "tot") return p.slice(0, 5).join(":");
+  if (p[0] === "pts") return p.slice(0, 4).join(":");
+  return id;
+}
 const iso = (d) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 const brl = (x) => "R$ " + x.toFixed(2).replace(".", ",");
 
@@ -81,6 +88,22 @@ function buildBets(ticket, apelido, odds, bets, now) {
       if (conflict(legs[i], legs[j])) throw new BetError("multipla", `Não dá para combinar "${legs[i].desc}" com "${legs[j].desc}".`);
     }
   }
+  // Limite acumulado: o que a pessoa já tem em aberto na mesma seleção (simples ou perna de múltipla) conta junto.
+  const who = apelido.trim().toLowerCase();
+  const had = {};
+  for (const b of bets) {
+    if (b.status !== "confirmada" || String(b.apelido).trim().toLowerCase() !== who) continue;
+    for (const k of new Set(b.pernas.map((p) => sideKey(p.id)))) had[k] = (had[k] || 0) + b.valor;
+  }
+  for (const l of legs) {
+    const ja = had[sideKey(l.id)] || 0;
+    const lim = maxStake(l.odd, odds.limits);
+    if (ja && ja + ticket.valor > lim + 1e-9) {
+      const cabe = Math.max(0, lim - ja);
+      throw new BetError("limite", `Você já tem ${brl(ja)} em aberto em "${l.desc}". O limite nessa odd é ${brl(lim)}` +
+        (cabe > 0 ? `, então cabem mais ${brl(cabe)}.` : ", então não cabe mais nada nessa seleção."));
+    }
+  }
   const out = [];
   let n = bets.length;
   for (const g of groups) {
@@ -97,4 +120,4 @@ function buildBets(ticket, apelido, odds, bets, now) {
   return out;
 }
 
-module.exports = { BetError, decodeTicket, buildBets, maxStake, multiOdd, conflict, checksum };
+module.exports = { BetError, decodeTicket, buildBets, maxStake, multiOdd, conflict, checksum, sideKey };

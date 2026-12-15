@@ -64,7 +64,8 @@ def confirm(ticket, which, odds, cfg, data):
     """Grava a(s) aposta(s). which = 'atual' ou 'bilhete' (qual odd vale)."""
     errs, changes, legs = check(ticket, odds, cfg)
     final = [{"id": l["id"], "odd": l[which]} for l in legs]
-    errs += model.validate_ticket(ticket["tipo"], final, ticket["valor"], cfg) if not errs else []
+    prior = model.open_stake_by_side(data["bets"], ticket["apelido"])
+    errs += model.validate_ticket(ticket["tipo"], final, ticket["valor"], cfg, prior) if not errs else []
     if errs:
         return errs, []
     groups = [legs] if ticket["tipo"] == "M" else [[l] for l in legs]
@@ -149,7 +150,8 @@ def main(argv=None):
             print(f"  odd da múltipla: bilhete {model.multi_odd([l['bilhete'] for l in legs]):.2f} | atual {model.multi_odd([l['atual'] for l in legs]):.2f}")
         if not errs:
             for w in ("bilhete", "atual"):
-                e = model.validate_ticket(t["tipo"], [{"id": l["id"], "odd": l[w]} for l in legs], t["valor"], cfg)
+                e = model.validate_ticket(t["tipo"], [{"id": l["id"], "odd": l[w]} for l in legs], t["valor"], cfg,
+                                          model.open_stake_by_side(data["bets"], t["apelido"]))
                 for x in e:
                     print(f"  ERRO (odd do {w}): {x}" if w == "bilhete" else f"  ERRO (odd {w}): {x}")
         for e in errs:
