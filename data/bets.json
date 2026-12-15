@@ -4,7 +4,7 @@
    "id": "B001",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 17.02,
    "pernas": [
     {
@@ -30,7 +30,7 @@
    "id": "B002",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 3.35,
    "pernas": [
     {
@@ -56,7 +56,7 @@
    "id": "B003",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 11.96,
    "pernas": [
     {
@@ -82,13 +82,13 @@
    "id": "B004",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 15.0,
-   "odd": 21.0,
+   "valor": 15,
+   "odd": 21,
    "pernas": [
     {
      "id": "pre:playoffs:6",
      "desc": "Antes dos playoffs · Ir para os playoffs: fredades",
-     "odd": 21.0,
+     "odd": 21,
      "status": "ganhou"
     }
    ],
@@ -96,14 +96,14 @@
    "criada_em": "2026-12-15T13:33:11Z",
    "liquidada_em": "2026-12-15T13:33:11Z",
    "rodada": 14,
-   "retorno": 315.0,
+   "retorno": 315,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
   },
   {
    "id": "B005",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 4.35,
    "pernas": [
     {
@@ -117,14 +117,14 @@
    "criada_em": "2026-12-15T13:33:11Z",
    "liquidada_em": "2026-12-15T13:33:11Z",
    "rodada": 14,
-   "retorno": 0.0,
+   "retorno": 0,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
   },
   {
    "id": "B006",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 2.8,
    "pernas": [
     {
@@ -145,7 +145,7 @@
    "id": "B007",
    "apelido": "mil",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 2.55,
    "pernas": [
     {
@@ -166,13 +166,13 @@
    "id": "B008",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 20.0,
-   "odd": 21.0,
+   "valor": 20,
+   "odd": 21,
    "pernas": [
     {
      "id": "pre:playoffs:6",
      "desc": "Antes dos playoffs · Ir para os playoffs: fredades",
-     "odd": 21.0,
+     "odd": 21,
      "status": "ganhou"
     }
    ],
@@ -180,14 +180,14 @@
    "criada_em": "2026-12-15T13:33:11Z",
    "liquidada_em": "2026-12-15T13:33:11Z",
    "rodada": 14,
-   "retorno": 420.0,
+   "retorno": 420,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
   },
   {
    "id": "B009",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 3.52,
    "pernas": [
     {
@@ -213,7 +213,7 @@
    "id": "B010",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 4.74,
    "pernas": [
     {
@@ -239,7 +239,7 @@
    "id": "B011",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 6.85,
    "pernas": [
     {
@@ -277,7 +277,7 @@
    "id": "B012",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 1.83,
    "pernas": [
     {
@@ -297,7 +297,7 @@
    "id": "B013",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 7.19,
    "pernas": [
     {
@@ -317,7 +317,7 @@
    "id": "B014",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 4.16,
    "pernas": [
     {
@@ -337,7 +337,7 @@
    "id": "B015",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 1.95,
    "pernas": [
     {
@@ -357,7 +357,7 @@
    "id": "B016",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 2.23,
    "pernas": [
     {
@@ -377,7 +377,7 @@
    "id": "B017",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 2.45,
    "pernas": [
     {
@@ -397,7 +397,7 @@
    "id": "B018",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 7.39,
    "pernas": [
     {
@@ -417,7 +417,7 @@
    "id": "B019",
    "apelido": "Derfasso",
    "tipo": "simples",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 22.77,
    "pernas": [
     {
@@ -437,7 +437,7 @@
    "id": "B020",
    "apelido": "Derfasso",
    "tipo": "simples",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 7.39,
    "pernas": [
     {
@@ -457,7 +457,7 @@
    "id": "B021",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 10.0,
+   "valor": 10,
    "odd": 7.06,
    "pernas": [
     {
@@ -477,7 +477,7 @@
    "id": "B022",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 100.0,
+   "valor": 100,
    "odd": 1.54,
    "pernas": [
     {
@@ -497,7 +497,7 @@
    "id": "B023",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 67.61,
    "pernas": [
     {
@@ -523,7 +523,7 @@
    "id": "B024",
    "apelido": "Derfasso",
    "tipo": "simples",
-   "valor": 15.0,
+   "valor": 15,
    "odd": 9.5,
    "pernas": [
     {
@@ -543,7 +543,7 @@
    "id": "B025",
    "apelido": "Henry",
    "tipo": "simples",
-   "valor": 100.0,
+   "valor": 100,
    "odd": 1.65,
    "pernas": [
     {
@@ -563,7 +563,7 @@
    "id": "B026",
    "apelido": "Henry",
    "tipo": "multipla",
-   "valor": 10.0,
+   "valor": 10,
    "odd": 15.01,
    "pernas": [
     {
@@ -589,7 +589,7 @@
    "id": "B027",
    "apelido": "Henry",
    "tipo": "multipla",
-   "valor": 25.0,
+   "valor": 25,
    "odd": 2.48,
    "pernas": [
     {
@@ -615,7 +615,7 @@
    "id": "B028",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 4.92,
    "pernas": [
     {
@@ -635,7 +635,7 @@
    "id": "B029",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 2.89,
    "pernas": [
     {
@@ -655,7 +655,7 @@
    "id": "B030",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 456.63,
    "pernas": [
     {
@@ -729,7 +729,7 @@
    "id": "B031",
    "apelido": "beto",
    "tipo": "multipla",
-   "valor": 20.0,
+   "valor": 20,
    "odd": 3.44,
    "pernas": [
     {
@@ -755,7 +755,7 @@
    "id": "B032",
    "apelido": "uri",
    "tipo": "simples",
-   "valor": 50.0,
+   "valor": 50,
    "odd": 3.04,
    "pernas": [
     {
@@ -775,7 +775,7 @@
    "id": "B033",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 10.0,
+   "valor": 10,
    "odd": 4.44,
    "pernas": [
     {
@@ -795,7 +795,7 @@
    "id": "B034",
    "apelido": "uri",
    "tipo": "multipla",
-   "valor": 20.0,
+   "valor": 20,
    "odd": 7.34,
    "pernas": [
     {
@@ -821,7 +821,7 @@
    "id": "B035",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 5.0,
+   "valor": 5,
    "odd": 32.32,
    "pernas": [
     {
@@ -841,7 +841,7 @@
    "id": "B036",
    "apelido": "beto",
    "tipo": "simples",
-   "valor": 100.0,
+   "valor": 100,
    "odd": 1.56,
    "pernas": [
     {
@@ -861,7 +861,7 @@
    "id": "B037",
    "apelido": "Oscar",
    "tipo": "multipla",
-   "valor": 30.0,
+   "valor": 30,
    "odd": 3.35,
    "pernas": [
     {
@@ -882,6 +882,27 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B038",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 20,
+   "odd": 2.46,
+   "pernas": [
+    {
+     "id": "exact:2-7",
+     "desc": "Final exata: urimus x davidmharari",
+     "odd": 2.46,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T15:53:28Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
