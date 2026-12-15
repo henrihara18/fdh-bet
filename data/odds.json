@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:16:11Z",
+ "updated_at": "2026-12-15T17:20:32Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2005,8 +2005,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.67,
-     "prev": 2.66
+     "odd": 2.81,
+     "prev": 2.67
     },
     {
      "id": "champ:2",
@@ -2018,8 +2018,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.49,
-     "prev": 3.4
+     "odd": 3.74,
+     "prev": 3.49
     },
     {
      "id": "champ:8",
@@ -2031,8 +2031,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 7.62,
-     "prev": 7.23
+     "odd": 4.82,
+     "prev": 7.62
     },
     {
      "id": "champ:5",
@@ -2044,8 +2044,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 4.8,
-     "prev": 4.82
+     "odd": 5.28,
+     "prev": 4.8
     },
     {
      "id": "champ:6",
@@ -2057,8 +2057,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 12.47,
-     "prev": 12.39
+     "odd": 16.35,
+     "prev": 12.47
     }
    ],
    "open": true
