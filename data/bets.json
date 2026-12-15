@@ -1248,6 +1248,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B054",
+   "apelido": "Oscar",
+   "tipo": "simples",
+   "valor": 50,
+   "odd": 7.62,
+   "pernas": [
+    {
+     "id": "champ:8",
+     "desc": "Campeão: oscarteiman",
+     "odd": 7.62,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:20:14Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
