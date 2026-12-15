@@ -233,6 +233,8 @@ def sel_info(sel_id):
         return {"teams": [int(x) for x in p[1].split("-")], "groups": ["lt:playoff"]}
     if k in ("tloser", "tfinal"):
         return {"teams": [int(p[1])], "groups": ["lt:toilet"]}
+    if k == "texact":
+        return {"teams": [int(x) for x in p[1].split("-")], "groups": ["lt:toilet"]}
     return {"teams": [ALL], "groups": []}
 
 
@@ -361,6 +363,15 @@ def build_markets(ctx, cfg):
         [_sel(f"tloser:{t}", names[t], (tf["l"] == t).mean()) for t in trids], week_close)
     add("tfinal", "tfinal", sec, "Chega na final do toilet",
         [_sel(f"tfinal:{t}", names[t], ((tf["a"] == t) | (tf["b"] == t)).mean()) for t in trids], week_close)
+
+    sels = []
+    for i, x in enumerate(trids):
+        for y in trids[i + 1:]:
+            p = (((tf["a"] == x) & (tf["b"] == y)) | ((tf["a"] == y) & (tf["b"] == x))).mean()
+            lo_, hi_ = sorted((x, y))
+            sels.append(_sel(f"texact:{lo_}-{hi_}", f"{names[x]} x {names[y]}", p))
+    sels.sort(key=lambda s: -s["p"])
+    add("texact", "texact", sec, "Final exata do toilet", sels, week_close)
 
     # ---- especiais
     sec = "Especiais"
@@ -548,6 +559,8 @@ def settle_selection(sel_id, facts, seeds=None):
         return None if not po["finalists"] else _wl(sorted(po["finalists"]) == sorted(int(x) for x in p[1].split("-")))
     if k == "tloser":
         return None if to["loser"] is None else _wl(to["loser"] == int(p[1]))
+    if k == "texact":
+        return None if not to["finalists"] else _wl(sorted(to["finalists"]) == sorted(int(x) for x in p[1].split("-")))
     if k == "tfinal":
         return None if not to["finalists"] else _wl(int(p[1]) in to["finalists"])
     if k == "sp":

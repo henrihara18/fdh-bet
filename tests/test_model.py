@@ -192,6 +192,8 @@ class Multiples(unittest.TestCase):
         self.assertTrue(c("sp:any_ge:15:140:y", "champ:7"))          # especial envolve todos
         self.assertFalse(c("ml:15:5:6:5", "ml:15:3:1:3"))            # jogos diferentes
         self.assertFalse(c("champ:7", "tloser:9"))                   # chaves diferentes
+        self.assertTrue(c("texact:4-9", "tloser:10"))                # mesma chave do toilet
+        self.assertFalse(c("texact:4-9", "exact:2-5"))               # final do toilet + final do playoff
         self.assertFalse(c("pts:15:7:o:112.5", "pts:15:2:u:92.5"))
         bad = [{"id": "ml:15:5:6:5", "odd": 1.5}, {"id": "champ:5", "odd": 6.0}]
         self.assertTrue(model.validate_ticket("M", bad, 10, CFG))
@@ -291,6 +293,7 @@ class Settlement(unittest.TestCase):
         self.assertIsNone(s("champ:7"))
         self.assertEqual(s("champ:6"), "perdeu")   # eliminado na 1ª rodada
         self.assertIsNone(s("tloser:1"))
+        self.assertIsNone(s("texact:4-9"))
 
     def test_long_term(self):
         w16 = {**self.w15, 7: 90.0, 5: 110.0, 2: 130.0, 8: 70.0, 9: 60.0, 1: 100.0, 4: 70.0, 10: 95.0}
@@ -307,6 +310,8 @@ class Settlement(unittest.TestCase):
         self.assertEqual(s("exact:2-5"), "ganhou")
         self.assertEqual(s("tloser:4"), "ganhou")
         self.assertEqual(s("tfinal:1"), "perdeu")             # ganhou na semi, está livre
+        self.assertEqual(s("texact:4-9"), "ganhou")           # final do toilet foi henri x herbert
+        self.assertEqual(s("texact:1-4"), "perdeu")
         self.assertEqual(s("sp:champ_seed12:y"), "ganhou")
         self.assertEqual(s("sp:champ_r1:y"), "perdeu")
         self.assertEqual(s("sp:final_margin_lt:10:n"), "ganhou")
