@@ -85,5 +85,5 @@
     "tloser_final_lt": 80
   },
   "freeze": false,
-  "suspended": false
+  "suspended": true
 }
