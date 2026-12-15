@@ -472,6 +472,26 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B022",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 100.0,
+   "odd": 1.54,
+   "pernas": [
+    {
+     "id": "sp:tloser_final_lt:80:n",
+     "desc": "Perdedor do toilet faz menos de 80 na final: Não",
+     "odd": 1.54,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:54:58Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
