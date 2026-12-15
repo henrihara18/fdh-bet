@@ -1026,6 +1026,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B044",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 6.65,
+   "pernas": [
+    {
+     "id": "texact:1-10",
+     "desc": "Final exata do toilet: milhaggi x raydiwan",
+     "odd": 6.65,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:05:31Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
