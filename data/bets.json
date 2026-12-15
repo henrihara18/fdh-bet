@@ -1599,6 +1599,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B069",
+   "apelido": "Oscar",
+   "tipo": "simples",
+   "valor": 15,
+   "odd": 3.37,
+   "pernas": [
+    {
+     "id": "ml:15:5:6:6",
+     "desc": "betomansur x fredades · Vencedor: fredades",
+     "odd": 3.37,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:50:12Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
