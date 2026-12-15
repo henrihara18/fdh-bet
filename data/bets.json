@@ -1344,6 +1344,69 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B058",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 10,
+   "odd": 1.22,
+   "pernas": [
+    {
+     "id": "sp:any_ge:15:150:n",
+     "desc": "Algum time faz 150+ na semana 15: Não",
+     "odd": 1.22,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:06:26Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
+  },
+  {
+   "id": "B059",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 10,
+   "odd": 1.51,
+   "pernas": [
+    {
+     "id": "sp:any_lt:15:70:n",
+     "desc": "Algum time faz menos de 70 na semana 15: Não",
+     "odd": 1.51,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:06:26Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
+  },
+  {
+   "id": "B060",
+   "apelido": "Ramon",
+   "tipo": "simples",
+   "valor": 10,
+   "odd": 1.88,
+   "pernas": [
+    {
+     "id": "tot:15:5:6:o:205.5",
+     "desc": "betomansur x fredades · Total de pontos: Over 205,5",
+     "odd": 1.88,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T18:06:26Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
