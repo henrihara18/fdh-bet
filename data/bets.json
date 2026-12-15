@@ -412,6 +412,46 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B019",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 15.0,
+   "odd": 22.77,
+   "pernas": [
+    {
+     "id": "champ:6",
+     "desc": "Campeão: fredades",
+     "odd": 22.77,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:48:00Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B020",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 15.0,
+   "odd": 7.39,
+   "pernas": [
+    {
+     "id": "champ:5",
+     "desc": "Campeão: betomansur",
+     "odd": 7.39,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:48:00Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
