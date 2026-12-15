@@ -1323,6 +1323,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B057",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 25,
+   "odd": 5.57,
+   "pernas": [
+    {
+     "id": "sp:champ_r1:y",
+     "desc": "Campeão sai da 1ª rodada (betomansur ou fredades): Sim",
+     "odd": 5.57,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:52:59Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
