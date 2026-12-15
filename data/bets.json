@@ -1047,6 +1047,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B045",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 40,
+   "odd": 2.41,
+   "pernas": [
+    {
+     "id": "texact:9-10",
+     "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
+     "odd": 2.41,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:06:15Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
