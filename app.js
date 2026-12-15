@@ -163,7 +163,7 @@ function renderBoard() {
   const line = (name, t, strong) => `<tr><td>${strong ? "<b>" + esc(name) + "</b>" : esc(name)}</td>` +
     rounds.map((r) => `<td class="${cls(t.r[r] || 0)}">${t.r[r] ? sig(t.r[r]) : "–"}</td>`).join("") +
     `<td class="${cls(t.total)}"><b>${sig(t.total)}</b></td><td>${t.open ? num(t.open) : "–"}</td></tr>`;
-  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>Sem ${r}</th>`).join("")}<th>Total</th><th>Em aberto</th></tr>` +
+  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>${r < 15 ? "Antes" : "Sem " + r}</th>`).join("")}<th>Total</th><th>Em aberto</th></tr>` +
     Object.entries(tab).sort((a, b) => b[1].total - a[1].total).map(([k, t]) => line(k, t)).join("") +
     line("Casa", { ...casa, open: 0 }, true) + `</table></div><p class="note">Só entram apostas já liquidadas. "Em aberto" é o valor apostado que ainda espera resultado.</p>`;
 }

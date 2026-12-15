@@ -77,6 +77,111 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B004",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 15.0,
+   "odd": 21.0,
+   "pernas": [
+    {
+     "id": "pre:playoffs:6",
+     "desc": "Antes dos playoffs · Ir para os playoffs: fredades",
+     "odd": 21.0,
+     "status": "ganhou"
+    }
+   ],
+   "status": "ganhou",
+   "criada_em": "2026-12-15T13:33:11Z",
+   "liquidada_em": "2026-12-15T13:33:11Z",
+   "rodada": 14,
+   "retorno": 315.0,
+   "origem": "aposta feita antes dos playoffs, lançada à mão"
+  },
+  {
+   "id": "B005",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 4.35,
+   "pernas": [
+    {
+     "id": "pre:fred",
+     "desc": "Antes dos playoffs · Fred (aposta que não bateu)",
+     "odd": 4.35,
+     "status": "perdeu"
+    }
+   ],
+   "status": "perdeu",
+   "criada_em": "2026-12-15T13:33:11Z",
+   "liquidada_em": "2026-12-15T13:33:11Z",
+   "rodada": 14,
+   "retorno": 0.0,
+   "origem": "aposta feita antes dos playoffs, lançada à mão"
+  },
+  {
+   "id": "B006",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 2.8,
+   "pernas": [
+    {
+     "id": "final:8",
+     "desc": "Chegar na final: oscarteiman (Equipe 4a Força)",
+     "odd": 2.8,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:33:11Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "aposta feita antes dos playoffs, lançada à mão"
+  },
+  {
+   "id": "B007",
+   "apelido": "mil",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 2.55,
+   "pernas": [
+    {
+     "id": "tloser:9",
+     "desc": "Perde o toilet (paga a prenda): HerbertthePervert3 (Entorta Varal)",
+     "odd": 2.55,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:33:11Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "aposta feita antes dos playoffs, lançada à mão"
+  },
+  {
+   "id": "B008",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 20.0,
+   "odd": 21.0,
+   "pernas": [
+    {
+     "id": "pre:playoffs:6",
+     "desc": "Antes dos playoffs · Ir para os playoffs: fredades",
+     "odd": 21.0,
+     "status": "ganhou"
+    }
+   ],
+   "status": "ganhou",
+   "criada_em": "2026-12-15T13:33:11Z",
+   "liquidada_em": "2026-12-15T13:33:11Z",
+   "rodada": 14,
+   "retorno": 420.0,
+   "origem": "aposta feita antes dos playoffs, lançada à mão"
   }
  ]
 }

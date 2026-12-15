@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T13:30:26Z",
+ "updated_at": "2026-12-15T13:33:13Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -2080,8 +2080,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 1.47,
-     "prev": null
+     "odd": 1.48,
+     "prev": 1.47
     },
     {
      "id": "final:2",
@@ -2093,8 +2093,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 1.54,
-     "prev": null
+     "odd": 1.56,
+     "prev": 1.54
     },
     {
      "id": "final:8",
@@ -2106,8 +2106,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 2.31,
-     "prev": null
+     "odd": 2.17,
+     "prev": 2.31
     },
     {
      "id": "final:5",
@@ -2119,8 +2119,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.47,
-     "prev": null
+     "odd": 3.56,
+     "prev": 3.47
     },
     {
      "id": "final:6",
@@ -2132,8 +2132,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 8.84,
-     "prev": 8.85
+     "odd": 9.42,
+     "prev": 8.84
     }
    ],
    "open": true
@@ -2330,8 +2330,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 22.5,
-     "prev": 22.47
+     "odd": 26.27,
+     "prev": 22.5
     },
     {
      "id": "tloser:1",
@@ -2343,8 +2343,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 8.96,
-     "prev": 8.97
+     "odd": 9.5,
+     "prev": 8.96
     },
     {
      "id": "tloser:4",
@@ -2356,8 +2356,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 4.81,
-     "prev": 4.8
+     "odd": 4.97,
+     "prev": 4.81
     },
     {
      "id": "tloser:10",
@@ -2369,8 +2369,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.93,
-     "prev": 2.95
+     "odd": 2.98,
+     "prev": 2.93
     },
     {
      "id": "tloser:9",
@@ -2382,8 +2382,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.66,
-     "prev": 2.65
+     "odd": 2.49,
+     "prev": 2.66
     }
    ],
    "open": true
