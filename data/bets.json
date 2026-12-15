@@ -1221,6 +1221,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B053",
+   "apelido": "Derfasso",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 194.81,
+   "pernas": [
+    {
+     "id": "exact:6-8",
+     "desc": "Final exata: oscarteiman x fredades",
+     "odd": 24.17,
+     "status": "aberta"
+    },
+    {
+     "id": "tloser:1",
+     "desc": "Perde o toilet (paga a prenda): milhaggi",
+     "odd": 8.06,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T17:15:44Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
