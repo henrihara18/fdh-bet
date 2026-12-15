@@ -234,6 +234,164 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B011",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 15.0,
+   "odd": 6.85,
+   "pernas": [
+    {
+     "id": "ml:15:5:6:5",
+     "desc": "betomansur x fredades · Vencedor: betomansur",
+     "odd": 1.37,
+     "status": "aberta"
+    },
+    {
+     "id": "ml:15:3:1:3",
+     "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
+     "odd": 1.43,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:9:u:100.5",
+     "desc": "HerbertthePervert3: Under 100,5",
+     "odd": 1.88,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.86,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:41Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B012",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 1.83,
+   "pernas": [
+    {
+     "id": "hc:15:5:6:6:+14.5",
+     "desc": "betomansur x fredades · Handicap: fredades +14,5",
+     "odd": 1.83,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B013",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 7.19,
+   "pernas": [
+    {
+     "id": "lo:15:10",
+     "desc": "Menor placar da rodada (entre os 10 times): raydiwan",
+     "odd": 7.19,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B014",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 4.16,
+   "pernas": [
+    {
+     "id": "third:2",
+     "desc": "Terminar em 3º: davidmharari",
+     "odd": 4.16,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B015",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 1.95,
+   "pernas": [
+    {
+     "id": "sp:any_ge:15:140:n",
+     "desc": "Algum time faz 140+ na semana 15: Não",
+     "odd": 1.95,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B016",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 2.23,
+   "pernas": [
+    {
+     "id": "sp:toilet_gt_playoff:15:n",
+     "desc": "Maior placar entre os jogos do toilet supera o maior entre os jogos do playoff (semana 15): Não",
+     "odd": 2.23,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B017",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 2.45,
+   "pernas": [
+    {
+     "id": "sp:tloser_final_lt:80:y",
+     "desc": "Perdedor do toilet faz menos de 80 na final: Sim",
+     "odd": 2.45,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:37:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
