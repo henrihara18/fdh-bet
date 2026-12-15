@@ -153,8 +153,8 @@ function renderBoard() {
   if (!settled.length && !openBets.length) { el.innerHTML = '<div class="empty">O placar aparece depois da primeira aposta.</div>'; return; }
   const rounds = [...new Set(settled.map((b) => b.rodada))].sort((a, b) => a - b);
   const tab = {};
-  const row = (k) => (tab[k] = tab[k] || { open: 0, total: 0, r: {} });
-  openBets.forEach((b) => { row(b.apelido).open += b.valor; });
+  const row = (k) => (tab[k] = tab[k] || { open: 0, pot: 0, total: 0, r: {} });
+  openBets.forEach((b) => { const t = row(b.apelido); t.open += b.valor; t.pot += b.valor * b.odd; });
   settled.forEach((b) => { const t = row(b.apelido), d = b.retorno - b.valor; t.total += d; t.r[b.rodada] = (t.r[b.rodada] || 0) + d; });
   const cls = (x) => (x > 0 ? "pos" : x < 0 ? "neg" : "");
   const sig = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num(Math.abs(x));
@@ -162,10 +162,10 @@ function renderBoard() {
   Object.values(tab).forEach((t) => { casa.total -= t.total; rounds.forEach((r) => { casa.r[r] = (casa.r[r] || 0) - (t.r[r] || 0); }); });
   const line = (name, t, strong) => `<tr><td>${strong ? "<b>" + esc(name) + "</b>" : esc(name)}</td>` +
     rounds.map((r) => `<td class="${cls(t.r[r] || 0)}">${t.r[r] ? sig(t.r[r]) : "–"}</td>`).join("") +
-    `<td class="${cls(t.total)}"><b>${sig(t.total)}</b></td><td>${t.open ? num(t.open) : "–"}</td></tr>`;
-  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>${r < 15 ? "Antes" : "Sem " + r}</th>`).join("")}<th>Total</th><th>Em aberto</th></tr>` +
+    `<td class="${cls(t.total)}"><b>${sig(t.total)}</b></td><td>${t.open ? num(t.open) : "–"}</td><td>${t.pot ? num(t.pot) : "–"}</td></tr>`;
+  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>${r < 15 ? "Antes" : "Sem " + r}</th>`).join("")}<th>Total</th><th>Em aberto</th><th>Pode voltar</th></tr>` +
     Object.entries(tab).sort((a, b) => b[1].total - a[1].total).map(([k, t]) => line(k, t)).join("") +
-    line("Casa", { ...casa, open: 0 }, true) + `</table></div><p class="note">Só entram apostas já liquidadas. "Em aberto" é o valor apostado que ainda espera resultado.</p>`;
+    line("Casa", { ...casa, open: 0, pot: 0 }, true) + `</table></div><p class="note">Só entram apostas já liquidadas. "Em aberto" é o valor apostado que ainda espera resultado; "Pode voltar" é quanto a pessoa recebe se todas as apostas em aberto baterem.</p>`;
 }
 
 // ---------------------------------------------------------------- carga e eventos
