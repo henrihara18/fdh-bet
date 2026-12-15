@@ -182,6 +182,58 @@
    "rodada": 14,
    "retorno": 420.0,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
+  },
+  {
+   "id": "B009",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 5.0,
+   "odd": 3.52,
+   "pernas": [
+    {
+     "id": "pts:15:8:u:101.5",
+     "desc": "oscarteiman: Under 101,5",
+     "odd": 1.87,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:2:u:112.5",
+     "desc": "davidmharari: Under 112,5",
+     "odd": 1.88,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:35:30Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B010",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 15.0,
+   "odd": 4.74,
+   "pernas": [
+    {
+     "id": "ml:15:3:1:1",
+     "desc": "CoringasDoDudi x milhaggi · Vencedor: milhaggi",
+     "odd": 2.59,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:15:5:6:u:206.5",
+     "desc": "betomansur x fredades · Total de pontos: Under 206,5",
+     "odd": 1.83,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:35:32Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
