@@ -84,5 +84,6 @@
     "champ_final_ge": 120,
     "tloser_final_lt": 80
   },
-  "freeze": true
+  "freeze": false,
+  "suspended": true
 }

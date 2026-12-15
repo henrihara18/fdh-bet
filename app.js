@@ -33,7 +33,8 @@ function validate() {
   const valor = parseFloat(String(slip.valor).replace(",", "."));
   const errs = [];
   if (!legs.length) return { errs: ["Bilhete vazio."], legs, valor };
-  legs.forEach((l) => { if (!l.open) errs.push(`Mercado fechado: ${l.desc}.`); });
+  if (ODDS.suspended) errs.push("Apostas suspensas por enquanto: as odds estão sendo atualizadas.");
+  else legs.forEach((l) => { if (!l.open) errs.push(`Mercado fechado: ${l.desc}.`); });
   let odd = null;
   if (slip.tipo === "M") {
     if (legs.length < 2) errs.push("Múltipla precisa de pelo menos 2 seleções.");
@@ -60,7 +61,7 @@ function selBtn(s) {
     `<span class="lab">${esc(s.label)}</span><span class="odd">${arrow(s)}${num(s.odd)}</span></button>`;
 }
 function marketHtml(m, showTitle) {
-  const isOpen = SEL[m.sels[0].id].open;
+  const isOpen = ODDS.suspended || SEL[m.sels[0].id].open;
   const head = showTitle || !isOpen ? `<div class="mk-title"><b>${esc(showTitle ? m.title : "")}</b>${isOpen ? "" : '<span class="closed">fechado</span>'}</div>` : "";
   return head + `<div class="sels${m.sels.some((s) => s.label.length > 22) ? " wide" : ""}">${m.sels.map(selBtn).join("")}</div>`;
 }
@@ -68,6 +69,7 @@ function renderOdds() {
   const el = $("#tab-odds");
   if (!ODDS.week) { el.innerHTML = '<div class="empty">Temporada encerrada. Veja o placar final na aba Placar.</div>'; return; }
   let h = "";
+  if (ODDS.suspended) h += '<div class="alert"><b>Apostas suspensas por enquanto.</b> As odds estão sendo atualizadas; volte daqui a pouco.</div>';
   ODDS.warnings.forEach((w) => { h += `<div class="alert">${esc(w)}</div>`; });
   const teams = Object.values(ODDS.teams).sort((a, b) => a.seed - b.seed);
   h += `<details><summary>Pontos esperados na semana ${ODDS.week}</summary><div class="scroll"><table><tr><th>Time</th><th>Esperado</th><th>Projeção</th><th>Média*</th></tr>` +
@@ -175,7 +177,7 @@ async function load() {
   ODDS = o; BETS = b.bets; SEL = {};
   for (const m of ODDS.markets) for (const s of m.sels) {
     const ctx = [m.group, m.title].filter(Boolean).join(" · ");
-    SEL[s.id] = { ...s, ctx, desc: `${ctx}: ${s.label}`, open: m.open && Date.now() < Date.parse(m.closes_at) };
+    SEL[s.id] = { ...s, ctx, desc: `${ctx}: ${s.label}`, open: !ODDS.suspended && m.open && Date.now() < Date.parse(m.closes_at) };
   }
   const when = new Date(ODDS.updated_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   $("#sub").textContent = (ODDS.week ? `Semana ${ODDS.week} · ` : "") + `odds atualizadas em ${when}` + (ODDS.frozen ? " · linhas travadas" : "");

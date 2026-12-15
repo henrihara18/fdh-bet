@@ -82,6 +82,7 @@ def main(argv=None):
         for mk in out.get("markets", []):
             mk["open"] = iso(now) < mk["closes_at"]
         out["frozen"] = True
+        out["suspended"] = bool(cfg.get("suspended"))
         (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
         print("Odds travadas (freeze): nada foi reprecificado.", file=sys.stderr)
         if "--print" in argv:
@@ -154,6 +155,8 @@ def main(argv=None):
         "teams": {}, "markets": [], "warnings": warnings, "facts": facts,
         "seeds": {str(t): s for t, s in seeds.items()}, "names": {str(t): n for t, n in names.items()},
         "limits": cfg["limits"], "whatsapp": cfg["whatsapp"], "projection_source": None, "frozen": False,
+        # suspended: o site não deixa montar bilhete (as odds continuam sendo recalculadas)
+        "suspended": bool(cfg.get("suspended")),
     }
 
     if cw is not None:
