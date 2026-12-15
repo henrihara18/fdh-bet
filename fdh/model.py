@@ -1,0 +1,602 @@
+"""FDH Bet: lógica pura (sem rede). Chaves, simulação, preços, limites, código e liquidação."""
+from __future__ import annotations
+
+import base64
+from math import floor, prod
+
+import numpy as np
+
+ALL = "*"
+
+
+# ---------------------------------------------------------------- chaves
+
+def normalize_bracket(raw):
+    """Converte o formato do Sleeper (/winners_bracket) para uma lista de jogos.
+
+    Cada jogo: {m, r, p, t1, t2, f1, f2}; f1/f2 = ('w'|'l', m) quando a vaga vem de outro jogo.
+    O Sleeper às vezes deixa a vaga do time que folgou sem `t2_from`; nesse caso ela é
+    preenchida com o vencedor do jogo da rodada anterior que ninguém referencia.
+    """
+    out = []
+    for g in sorted(raw, key=lambda g: (g["r"], g["m"])):
+        m = {"m": g["m"], "r": g["r"], "p": g.get("p"), "t1": g.get("t1"), "t2": g.get("t2"), "f1": None, "f2": None}
+        for i in ("1", "2"):
+            src = g.get(f"t{i}_from")
+            if src:
+                kind, ref = next(iter(src.items()))
+                m["f" + i] = (kind, ref)
+        out.append(m)
+    used = {f for m in out for f in (m["f1"], m["f2"]) if f}
+    for m in out:
+        for i in ("1", "2"):
+            if m["t" + i] is None and m["f" + i] is None:
+                cand = [x["m"] for x in out if x["r"] == m["r"] - 1 and ("w", x["m"]) not in used]
+                if cand:
+                    m["f" + i] = ("w", cand[0])
+                    used.add(m["f" + i])
+    # se o Sleeper já preencheu t1/t2 de um jogo com origem, mantemos a origem (recalculamos pelos placares)
+    for m in out:
+        for i in ("1", "2"):
+            if m["f" + i]:
+                m["t" + i] = None
+    return out
+
+
+def toilet_bracket(seed_to_rid):
+    """Regra da liga: 6º x 7º; perdedor pega o 10º; 8º x 9º; avança quem PERDE; perdedor da final paga."""
+    s = seed_to_rid
+    return [
+        {"m": 1, "r": 1, "p": None, "t1": s[6], "t2": s[7], "f1": None, "f2": None},
+        {"m": 2, "r": 2, "p": None, "t1": s[10], "t2": None, "f1": None, "f2": ("l", 1)},
+        {"m": 3, "r": 2, "p": None, "t1": s[8], "t2": s[9], "f1": None, "f2": None},
+        {"m": 4, "r": 3, "p": 1, "t1": None, "t2": None, "f1": ("l", 2), "f2": ("l", 3)},
+    ]
+
+
+def simulate_bracket(matches, S, col):
+    """S: array (N, rodadas, times). col: roster_id -> coluna. Retorna m -> dict(a, b, w, l) de arrays."""
+    n = S.shape[0]
+    idx = np.arange(n)
+    cmap = np.zeros(max(col) + 1, dtype=np.int64)
+    for rid, c in col.items():
+        cmap[rid] = c
+    res = {}
+    for g in sorted(matches, key=lambda g: (g["r"], g["m"])):
+        sides = []
+        for i in ("1", "2"):
+            if g["f" + i]:
+                kind, ref = g["f" + i]
+                sides.append(res[ref][kind])
+            else:
+                sides.append(np.full(n, g["t" + i], dtype=np.int64))
+        a, b = sides
+        sa = S[idx, g["r"] - 1, cmap[a]]
+        sb = S[idx, g["r"] - 1, cmap[b]]
+        a_wins = sa >= sb
+        res[g["m"]] = {"a": a, "b": b, "w": np.where(a_wins, a, b), "l": np.where(a_wins, b, a), "sa": sa, "sb": sb}
+    return res
+
+
+def resolve_bracket(matches, scores_by_round):
+    """Versão determinística: scores_by_round {r: {rid: pts}} só das rodadas encerradas."""
+    res = {}
+    for g in sorted(matches, key=lambda g: (g["r"], g["m"])):
+        sides = []
+        for i in ("1", "2"):
+            if g["f" + i]:
+                kind, ref = g["f" + i]
+                sides.append(res[ref][kind])
+            else:
+                sides.append(g["t" + i])
+        a, b = sides
+        w = l = None
+        sc = scores_by_round.get(g["r"])
+        if sc is not None and a is not None and b is not None:
+            w, l = (a, b) if sc[a] >= sc[b] else (b, a)
+        res[g["m"]] = {"a": a, "b": b, "w": w, "l": l, "r": g["r"], "p": g["p"]}
+    return res
+
+
+def final_match(matches, p=1):
+    last = max(g["r"] for g in matches)
+    return next(g["m"] for g in matches if g["r"] == last and g["p"] == p)
+
+
+# ---------------------------------------------------------------- médias
+
+def shrunk_means(points_by_team, shrink_weeks):
+    """points_by_team {rid: [pts por semana]}. Média puxada `shrink_weeks` semanas para a média da liga."""
+    allp = [p for v in points_by_team.values() for p in v]
+    league = sum(allp) / len(allp)
+    return {rid: (sum(v) + shrink_weeks * league) / (len(v) + shrink_weeks) for rid, v in points_by_team.items()}
+
+
+FLEX = {"FLEX": ("RB", "WR", "TE"), "SUPER_FLEX": ("QB", "RB", "WR", "TE"), "WRRB_FLEX": ("RB", "WR"), "REC_FLEX": ("WR", "TE")}
+
+
+def best_lineup(players, slots):
+    """players: [(id, posição, pontos)]. Melhor escalação: primeiro as vagas fixas, depois os flex."""
+    left = sorted(players, key=lambda p: -p[2])
+    chosen = []
+    for want in [(s,) for s in slots if s not in FLEX] + [FLEX[s] for s in slots if s in FLEX]:
+        pick = next((p for p in left if p[1] in want), None)
+        if pick:
+            left.remove(pick)
+            chosen.append(pick[0])
+    return chosen
+
+
+def score_stats(stats, scoring):
+    return sum(v * scoring.get(k, 0.0) for k, v in stats.items() if isinstance(v, (int, float)))
+
+
+# ---------------------------------------------------------------- preços
+
+def half_line(x):
+    """Linha .5 mais próxima de x (nunca negativa)."""
+    return max(0.5, round(x - 0.5) + 0.5)
+
+
+def fmt(x):
+    s = f"{x:.1f}" if abs(x * 10 - round(x * 10)) < 1e-9 and round(x, 1) != round(x) else f"{x:g}"
+    return s.replace(".", ",")
+
+
+def margin_for(market_kind, cfg):
+    return cfg["margin"]["by_market"].get(market_kind, cfg["margin"]["default"])
+
+
+def to_odd(q, cfg):
+    """q = probabilidade implícita (já com margem)."""
+    if q <= 0:
+        return cfg["odds"]["max"]
+    # arredonda sempre para baixo, para o arredondamento nunca comer a margem
+    return min(cfg["odds"]["max"], max(cfg["odds"]["min"], floor(100.0 / q + 1e-9) / 100))
+
+
+def side_key(sel_id):
+    """Chave da seleção sem a linha, para somar exposição mesmo quando a linha anda."""
+    p = sel_id.split(":")
+    if p[0] in ("hc", "tot"):
+        return ":".join(p[:5])
+    if p[0] == "pts":
+        return ":".join(p[:4])
+    return sel_id
+
+
+def exposure_by_side(bets):
+    """Soma de (valor x odd travada) por seleção, só apostas ainda em aberto; inclui pernas de múltiplas."""
+    exp = {}
+    for b in bets:
+        if b["status"] != "confirmada":
+            continue
+        for leg in b["pernas"]:
+            k = side_key(leg["id"])
+            exp[k] = exp.get(k, 0.0) + b["valor"] * leg["odd"]
+    return exp
+
+
+def adjust_for_exposure(qs, exps, cfg):
+    """Move a probabilidade implícita das seleções mais expostas; a soma nunca cai abaixo da original."""
+    e = cfg["exposure"]
+    n = len(qs)
+    if n == 0 or not any(exps):
+        return list(qs)
+    tot = sum(exps)
+    out = []
+    for q, x in zip(qs, exps):
+        net = x - ((tot - x) / (n - 1) if n > 1 else 0.0)
+        shift = max(-e["cap_prob"], min(e["cap_prob"], net / e["step_reais"] * e["step_prob"]))
+        out.append(min(0.99, max(0.01, q + shift)))
+    # se os tetos/pisos comeram margem, devolve a diferença nas seleções que ainda têm folga
+    for _ in range(5):
+        gap = sum(qs) - sum(out)
+        free = [i for i, q in enumerate(out) if q < 0.99]
+        if gap <= 1e-12 or not free:
+            break
+        base = sum(out[i] for i in free)
+        out = [min(0.99, q + gap * q / base) if i in free else q for i, q in enumerate(out)]
+    return out
+
+
+def price_market(market, exposures, cfg):
+    """market['sels'] com 'p' (probabilidade real). Preenche 'odd' em cada seleção."""
+    mg = margin_for(market["kind"], cfg)
+    qs = [s["p"] * mg for s in market["sels"]]
+    xs = [exposures.get(side_key(s["id"]), 0.0) for s in market["sels"]]
+    for s, q in zip(market["sels"], adjust_for_exposure(qs, xs, cfg)):
+        s["odd"] = to_odd(q, cfg)
+    return market
+
+
+# ---------------------------------------------------------------- mercados
+
+ROUND_NAMES_P = {1: "playoff, 1ª rodada", 2: "playoff, semifinal"}
+ROUND_NAMES_T = {1: "toilet, 1ª rodada: quem perde segue na chave", 2: "toilet, semi: quem perde vai à final",
+                 3: "toilet, final: quem perde paga a prenda"}
+
+
+def sel_info(sel_id):
+    """Times e grupos de correlação de uma seleção, a partir do id."""
+    p = sel_id.split(":")
+    k = p[0]
+    if k in ("ml", "hc", "tot", "mg"):
+        return {"teams": [int(p[2]), int(p[3])], "groups": [f"g:{p[1]}:{p[2]}:{p[3]}"]}
+    if k == "pts":
+        return {"teams": [int(p[2])], "groups": []}
+    if k in ("hi", "lo"):
+        return {"teams": [int(p[2])], "groups": [f"{k}:{p[1]}"]}
+    if k in ("champ", "final", "third"):
+        return {"teams": [int(p[1])], "groups": ["lt:playoff"]}
+    if k == "exact":
+        return {"teams": [int(x) for x in p[1].split("-")], "groups": ["lt:playoff"]}
+    if k in ("tloser", "tfinal"):
+        return {"teams": [int(p[1])], "groups": ["lt:toilet"]}
+    return {"teams": [ALL], "groups": []}
+
+
+def conflict(id_a, id_b):
+    """Duas seleções não podem ir na mesma múltipla se dividem jogo, time ou mercado de longo prazo."""
+    a, b = sel_info(id_a), sel_info(id_b)
+    if ALL in a["teams"] or ALL in b["teams"]:
+        return True
+    return bool(set(a["teams"]) & set(b["teams"]) or set(a["groups"]) & set(b["groups"]))
+
+
+def _sel(sel_id, label, p):
+    return {"id": sel_id, "label": label, "p": float(p), **sel_info(sel_id)}
+
+
+def build_markets(ctx, cfg):
+    """Monta todos os mercados com probabilidades reais (ainda sem odd).
+
+    ctx: week, start_week, names, seeds (rid->seed), S, col, pm/tm (matches), psim/tsim (simulate_bracket),
+         closes {'week': iso, 'team': {rid: iso}}.
+    """
+    w = ctx["week"]
+    r = w - ctx["start_week"] + 1
+    names, S, col = ctx["names"], ctx["S"], ctx["col"]
+    Sw = S[:, r - 1, :]
+    week_close = ctx["closes"]["week"]
+    team_close = ctx["closes"]["team"]
+    rids = sorted(col, key=lambda x: ctx["seeds"][x])
+    markets = []
+
+    def add(mid, kind, section, title, sels, closes, group=None, note=None):
+        sels = [s for s in sels if 0.0 < s["p"] < 1.0]
+        if sels:
+            markets.append({"id": mid, "kind": kind, "section": section, "title": title, "group": group,
+                            "note": note, "closes_at": closes, "sels": sels})
+
+    # ---- jogos da semana
+    sec = f"Semana {w}: jogos"
+    games = []
+    for matches, sim, is_toilet in ((ctx["pm"], ctx["psim"], False), (ctx["tm"], ctx["tsim"], True)):
+        for g in matches:
+            if g["r"] != r:
+                continue
+            a, b = int(sim[g["m"]]["a"][0]), int(sim[g["m"]]["b"][0])
+            if is_toilet:
+                note = ROUND_NAMES_T[g["r"]]
+            elif g["p"] == 1:
+                note = "playoff, final"
+            elif g["p"] == 3:
+                note = "playoff, disputa de 3º lugar"
+            else:
+                note = ROUND_NAMES_P.get(g["r"], "playoff")
+            games.append((a, b, note, is_toilet))
+    for a, b, note, _ in games:
+        sa, sb = Sw[:, col[a]], Sw[:, col[b]]
+        d = sa - sb
+        gk = f"{w}:{a}:{b}"
+        grp = f"{names[a]} x {names[b]}"
+        cl = min(team_close[a], team_close[b])
+        add(f"ml:{gk}", "ml", sec, "Vencedor", [
+            _sel(f"ml:{gk}:{a}", names[a], (d > 0).mean()),
+            _sel(f"ml:{gk}:{b}", names[b], (d < 0).mean())], cl, grp, note)
+        md = float(d.mean())
+        fav, dog, df = (a, b, d) if md >= 0 else (b, a, -d)
+        line = half_line(abs(md))
+        add(f"hc:{gk}", "hc", sec, "Handicap", [
+            _sel(f"hc:{gk}:{fav}:-{line}", f"{names[fav]} −{fmt(line)}", (df > line).mean()),
+            _sel(f"hc:{gk}:{dog}:+{line}", f"{names[dog]} +{fmt(line)}", (df < line).mean())], cl, grp, note)
+        t = sa + sb
+        tl = half_line(float(t.mean()))
+        add(f"tot:{gk}", "tot", sec, "Total de pontos", [
+            _sel(f"tot:{gk}:o:{tl}", f"Over {fmt(tl)}", (t > tl).mean()),
+            _sel(f"tot:{gk}:u:{tl}", f"Under {fmt(tl)}", (t < tl).mean())], cl, grp, note)
+        ad = np.abs(d)
+        sels = []
+        for lo, hi in cfg["margin_bands"]:
+            if hi is None:
+                sels.append(_sel(f"mg:{gk}:{lo}-", f"Mais de {lo}", (ad >= lo).mean()))
+            else:
+                lab = f"Até {hi}" if lo == 0 else f"De {lo} a {hi}"
+                sels.append(_sel(f"mg:{gk}:{lo}-{hi}", lab, ((ad >= lo) & (ad < hi)).mean()))
+        add(f"mg:{gk}", "mg", sec, "Margem de vitória (pontos)", sels, cl, grp, note)
+
+    # ---- pontos por time
+    sec = f"Semana {w}: pontos por time"
+    for t in rids:
+        x = Sw[:, col[t]]
+        line = half_line(float(x.mean()))
+        add(f"pts:{w}:{t}", "pts", sec, names[t], [
+            _sel(f"pts:{w}:{t}:o:{line}", f"Over {fmt(line)}", (x > line).mean()),
+            _sel(f"pts:{w}:{t}:u:{line}", f"Under {fmt(line)}", (x < line).mean())], team_close[t])
+
+    # ---- maior e menor placar
+    sec = f"Semana {w}: maior e menor placar"
+    cols = {c: rid for rid, c in col.items()}
+    hi_counts = np.bincount(Sw.argmax(axis=1), minlength=len(col)) / len(Sw)
+    lo_counts = np.bincount(Sw.argmin(axis=1), minlength=len(col)) / len(Sw)
+    add(f"hi:{w}", "hi", sec, "Maior placar da rodada (entre os 10 times)",
+        [_sel(f"hi:{w}:{t}", names[t], hi_counts[col[t]]) for t in rids], week_close)
+    add(f"lo:{w}", "lo", sec, "Menor placar da rodada (entre os 10 times)",
+        [_sel(f"lo:{w}:{t}", names[t], lo_counts[col[t]]) for t in rids], week_close)
+
+    # ---- longo prazo: playoffs
+    sec = "Playoffs: longo prazo"
+    fm = ctx["psim"][final_match(ctx["pm"], 1)]
+    third = ctx["psim"][final_match(ctx["pm"], 3)]["w"]
+    prids = [t for t in rids if ctx["seeds"][t] <= ctx["n_playoff"]]
+    add("champ", "champ", sec, "Campeão", [_sel(f"champ:{t}", names[t], (fm["w"] == t).mean()) for t in prids], week_close)
+    add("final", "final", sec, "Chegar na final",
+        [_sel(f"final:{t}", names[t], ((fm["a"] == t) | (fm["b"] == t)).mean()) for t in prids], week_close)
+    add("third", "third", sec, "Terminar em 3º", [_sel(f"third:{t}", names[t], (third == t).mean()) for t in prids], week_close)
+    sels = []
+    for i, x in enumerate(prids):
+        for y in prids[i + 1:]:
+            p = (((fm["a"] == x) & (fm["b"] == y)) | ((fm["a"] == y) & (fm["b"] == x))).mean()
+            lo_, hi_ = sorted((x, y))
+            sels.append(_sel(f"exact:{lo_}-{hi_}", f"{names[x]} x {names[y]}", p))
+    sels.sort(key=lambda s: -s["p"])
+    add("exact", "exact", sec, "Final exata", sels, week_close)
+
+    # ---- longo prazo: toilet
+    sec = "Toilet bowl: longo prazo"
+    tf = ctx["tsim"][final_match(ctx["tm"], 1)]
+    trids = [t for t in rids if ctx["seeds"][t] > ctx["n_playoff"]]
+    add("tloser", "tloser", sec, "Perde o toilet (paga a prenda)",
+        [_sel(f"tloser:{t}", names[t], (tf["l"] == t).mean()) for t in trids], week_close)
+    add("tfinal", "tfinal", sec, "Chega na final do toilet",
+        [_sel(f"tfinal:{t}", names[t], ((tf["a"] == t) | (tf["b"] == t)).mean()) for t in trids], week_close)
+
+    # ---- especiais
+    sec = "Especiais"
+    sp = cfg["specials"]
+
+    def yn(key, title, p):
+        add(f"sp:{key}", "sp", sec, title, [_sel(f"sp:{key}:y", "Sim", p), _sel(f"sp:{key}:n", "Não", 1 - p)], week_close)
+
+    mx, mn = Sw.max(axis=1), Sw.min(axis=1)
+    for x in sp["any_ge"]:
+        yn(f"any_ge:{w}:{x}", f"Algum time faz {x}+ na semana {w}", (mx >= x).mean())
+    for x in sp["any_lt"]:
+        yn(f"any_lt:{w}:{x}", f"Algum time faz menos de {x} na semana {w}", (mn < x).mean())
+    pt = [t for a, b, _, tl in games if not tl for t in (a, b)]
+    tt = [t for a, b, _, tl in games if tl for t in (a, b)]
+    if pt and tt:
+        p = (Sw[:, [col[t] for t in tt]].max(axis=1) > Sw[:, [col[t] for t in pt]].max(axis=1)).mean()
+        yn(f"toilet_gt_playoff:{w}", f"Maior placar entre os jogos do toilet supera o maior entre os jogos do playoff (semana {w})", p)
+    seed12 = [t for t in prids if ctx["seeds"][t] <= 2]
+    yn("champ_seed12", "Campeão é seed 1 ou 2 (" + " ou ".join(names[t] for t in seed12) + ")", np.isin(fm["w"], seed12).mean())
+    r1 = [t for g in ctx["pm"] if g["r"] == 1 for t in (g["t1"], g["t2"]) if t]
+    if r1:
+        yn("champ_r1", "Campeão sai da 1ª rodada (" + " ou ".join(names[t] for t in r1) + ")", np.isin(fm["w"], r1).mean())
+    x = sp["final_margin_lt"]
+    yn(f"final_margin_lt:{x}", f"Final decidida por menos de {x} pontos", (np.abs(fm["sa"] - fm["sb"]) < x).mean())
+    x = sp["champ_final_ge"]
+    yn(f"champ_final_ge:{x}", f"Campeão faz {x}+ na final", (np.maximum(fm["sa"], fm["sb"]) >= x).mean())
+    x = sp["tloser_final_lt"]
+    yn(f"tloser_final_lt:{x}", f"Perdedor do toilet faz menos de {x} na final", (np.minimum(tf["sa"], tf["sb"]) < x).mean())
+    return markets
+
+
+# ---------------------------------------------------------------- limites e bilhete
+
+def max_stake(odd, cfg):
+    for tier in cfg["limits"]:
+        if tier["max_odd"] is None or odd <= tier["max_odd"] + 1e-9:
+            return tier["max_stake"]
+    return cfg["limits"][-1]["max_stake"]
+
+
+def multi_odd(odds):
+    return round(prod(odds), 2)
+
+
+def validate_ticket(tipo, legs, valor, cfg):
+    """legs: [{'id', 'odd'}]. Retorna lista de erros (vazia = ok)."""
+    errs = []
+    if valor <= 0:
+        errs.append("Valor deve ser maior que zero.")
+    if not legs:
+        errs.append("Bilhete vazio.")
+    if tipo == "M":
+        if len(legs) < 2:
+            errs.append("Múltipla precisa de pelo menos 2 seleções.")
+        for i, a in enumerate(legs):
+            for b in legs[i + 1:]:
+                if conflict(a["id"], b["id"]):
+                    errs.append(f"Seleções correlacionadas na mesma múltipla: {a['id']} e {b['id']}.")
+        odd = multi_odd([l["odd"] for l in legs])
+        lim = max_stake(odd, cfg)
+        if valor > lim:
+            errs.append(f"Limite de R$ {lim} para odd {odd:.2f}; aposta de R$ {valor:g}.")
+    else:
+        for l in legs:
+            lim = max_stake(l["odd"], cfg)
+            if valor > lim:
+                errs.append(f"Limite de R$ {lim} para odd {l['odd']:.2f} ({l['id']}); aposta de R$ {valor:g}.")
+    return errs
+
+
+def _checksum(data: bytes):
+    return f"{sum((i + 1) * b for i, b in enumerate(data)) % 65536:04x}"
+
+
+def encode_ticket(tipo, valor, apelido, legs):
+    payload = "|".join(["1", tipo, f"{valor:g}", apelido.replace("|", " "), ";".join(f"{l['id']}@{l['odd']:.2f}" for l in legs)])
+    raw = payload.encode("utf-8")
+    return "FDH-" + base64.urlsafe_b64encode(raw).decode().rstrip("=") + "-" + _checksum(raw)
+
+
+def decode_ticket(code):
+    code = code.strip()
+    if not code.startswith("FDH-") or code.count("-") < 2:
+        raise ValueError("Código não começa com FDH- ou está incompleto.")
+    body, chk = code[4:].rsplit("-", 1)
+    raw = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
+    if _checksum(raw) != chk.lower():
+        raise ValueError("Código corrompido (checksum não confere).")
+    ver, tipo, valor, apelido, legs = raw.decode("utf-8").split("|")
+    if ver != "1" or tipo not in ("S", "M"):
+        raise ValueError("Versão ou tipo de bilhete desconhecido.")
+    out = []
+    for part in legs.split(";"):
+        sid, odd = part.rsplit("@", 1)
+        out.append({"id": sid, "odd": float(odd)})
+    return {"tipo": tipo, "valor": float(valor), "apelido": apelido, "legs": out}
+
+
+# ---------------------------------------------------------------- fatos e liquidação
+
+def build_facts(scores_by_week, pm, tm, start_week):
+    """scores_by_week {semana: {rid: pts}} só de semanas encerradas."""
+    by_round = {w - start_week + 1: sc for w, sc in scores_by_week.items()}
+    pr, tr = resolve_bracket(pm, by_round), resolve_bracket(tm, by_round)
+    fin, thr, tfin = pr[final_match(pm, 1)], pr[final_match(pm, 3)], tr[final_match(tm, 1)]
+    out_title = [g["l"] for g in pr.values() if g["l"] is not None and not (g["p"] == 3)]
+
+    def pair(g):
+        return [g["a"], g["b"]] if g["a"] is not None and g["b"] is not None else None
+
+    rounds = {}
+    for name, res in (("playoff", pr), ("toilet", tr)):
+        for g in res.values():
+            if g["a"] is not None and g["b"] is not None:
+                rounds.setdefault(str(g["r"] + start_week - 1), {"playoff": [], "toilet": []})[name] += [g["a"], g["b"]]
+    return {
+        "scores": {str(w): {str(t): p for t, p in sc.items()} for w, sc in scores_by_week.items()},
+        "final_week": max(g["r"] for g in pm) + start_week - 1,
+        "playoff": {"champion": fin["w"], "finalists": pair(fin), "third": thr["w"], "out_of_title": out_title,
+                    "r1": [t for g in pm if g["r"] == 1 for t in (g["t1"], g["t2"]) if t]},
+        "toilet": {"loser": tfin["l"], "finalists": pair(tfin)},
+        "round_teams": rounds,
+    }
+
+
+def _wl(cond):
+    return "ganhou" if cond else "perdeu"
+
+
+def settle_selection(sel_id, facts, seeds=None):
+    """'ganhou' | 'perdeu' | 'anulada' | None (ainda sem resultado)."""
+    p = sel_id.split(":")
+    k = p[0]
+    sc_all = facts["scores"]
+    po, to = facts["playoff"], facts["toilet"]
+
+    def sc(week, rid):
+        return sc_all[str(week)][str(rid)]
+
+    if k in ("ml", "hc", "tot", "mg"):
+        w, a, b = p[1], int(p[2]), int(p[3])
+        if w not in sc_all:
+            return None
+        sa, sb = sc(w, a), sc(w, b)
+        if k == "ml":
+            if sa == sb:
+                return "anulada"
+            return _wl((sa > sb) == (int(p[4]) == a))
+        if k == "hc":
+            pick, line = int(p[4]), float(p[5])
+            d = sa - sb if pick == a else sb - sa
+            return _wl(d + line > 0)
+        if k == "tot":
+            return _wl((sa + sb > float(p[5])) == (p[4] == "o"))
+        lo, hi = p[4].split("-")
+        m = abs(sa - sb)
+        return _wl(m >= float(lo) and (hi == "" or m < float(hi)))
+    if k == "pts":
+        if p[1] not in sc_all:
+            return None
+        return _wl((sc(p[1], p[2]) > float(p[4])) == (p[3] == "o"))
+    if k in ("hi", "lo"):
+        if p[1] not in sc_all:
+            return None
+        vals = sc_all[p[1]].values()
+        target = max(vals) if k == "hi" else min(vals)
+        return _wl(sc(p[1], p[2]) == target)
+    if k == "champ":
+        t = int(p[1])
+        if po["champion"] is not None:
+            return _wl(po["champion"] == t)
+        return "perdeu" if t in po["out_of_title"] else None
+    if k == "final":
+        t = int(p[1])
+        if po["finalists"]:
+            return _wl(t in po["finalists"])
+        return "perdeu" if t in po["out_of_title"] else None
+    if k == "third":
+        return None if po["third"] is None else _wl(po["third"] == int(p[1]))
+    if k == "exact":
+        return None if not po["finalists"] else _wl(sorted(po["finalists"]) == sorted(int(x) for x in p[1].split("-")))
+    if k == "tloser":
+        return None if to["loser"] is None else _wl(to["loser"] == int(p[1]))
+    if k == "tfinal":
+        return None if not to["finalists"] else _wl(int(p[1]) in to["finalists"])
+    if k == "sp":
+        kind, yes = p[1], p[-1] == "y"
+        fw = str(facts["final_week"])
+        if kind in ("any_ge", "any_lt"):
+            if p[2] not in sc_all:
+                return None
+            vals = sc_all[p[2]].values()
+            hit = max(vals) >= float(p[3]) if kind == "any_ge" else min(vals) < float(p[3])
+            return _wl(hit == yes)
+        if kind == "toilet_gt_playoff":
+            if p[2] not in sc_all:
+                return None
+            rt = facts["round_teams"][p[2]]
+            hit = max(sc(p[2], t) for t in rt["toilet"]) > max(sc(p[2], t) for t in rt["playoff"])
+            return _wl(hit == yes)
+        if kind == "champ_seed12":
+            if po["champion"] is None:
+                return None
+            return _wl((seeds[str(po["champion"])] <= 2) == yes)
+        if kind == "champ_r1":
+            return None if po["champion"] is None else _wl((po["champion"] in po["r1"]) == yes)
+        if kind == "final_margin_lt":
+            if po["champion"] is None:
+                return None
+            a, b = po["finalists"]
+            return _wl((abs(sc(fw, a) - sc(fw, b)) < float(p[2])) == yes)
+        if kind == "champ_final_ge":
+            return None if po["champion"] is None else _wl((sc(fw, po["champion"]) >= float(p[2])) == yes)
+        if kind == "tloser_final_lt":
+            return None if to["loser"] is None else _wl((sc(fw, to["loser"]) < float(p[2])) == yes)
+    raise ValueError(f"Seleção desconhecida: {sel_id}")
+
+
+def settle_bet(bet, facts, seeds):
+    """Atualiza status das pernas e da aposta. Retorna True se a aposta foi liquidada agora."""
+    if bet["status"] != "confirmada":
+        return False
+    for leg in bet["pernas"]:
+        if leg.get("status", "aberta") == "aberta":
+            r = settle_selection(leg["id"], facts, seeds)
+            if r:
+                leg["status"] = r
+    sts = [leg["status"] for leg in bet["pernas"]]
+    if "perdeu" in sts:
+        bet["status"], bet["retorno"] = "perdeu", 0.0
+    elif "aberta" in sts:
+        return False
+    elif all(s == "anulada" for s in sts):
+        bet["status"], bet["retorno"] = "anulada", round(bet["valor"], 2)
+    else:
+        odd = multi_odd([leg["odd"] for leg in bet["pernas"] if leg["status"] == "ganhou"])
+        bet["status"], bet["retorno"] = "ganhou", round(bet["valor"] * odd, 2)
+    return True

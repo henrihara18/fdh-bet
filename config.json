@@ -1,0 +1,87 @@
+{
+  "league_id": "1389348053667844096",
+  "season": 2026,
+  "playoff_week_start": 15,
+  "whatsapp": "5511999188440",
+  "model": {
+    "sd": 22.0,
+    "sims": 200000,
+    "seed": 2026,
+    "shrink_weeks": 3,
+    "zero_status": [
+      "Out",
+      "IR",
+      "Doubtful"
+    ],
+    "fallback_last_games": 4,
+    "projection_overrides": {
+      "9221": {
+        "name": "Jahmyr Gibbs",
+        "pts": 20
+      },
+      "6790": {
+        "name": "D'Andre Swift",
+        "pts": 15
+      }
+    },
+    "projection_weight": 0.5
+  },
+  "margin": {
+    "default": 1.08,
+    "by_market": {}
+  },
+  "odds": {
+    "min": 1.01,
+    "max": 50.0
+  },
+  "exposure": {
+    "step_reais": 100,
+    "step_prob": 0.02,
+    "cap_prob": 0.1
+  },
+  "limits": [
+    {
+      "max_odd": 5.0,
+      "max_stake": 100
+    },
+    {
+      "max_odd": 10.0,
+      "max_stake": 50
+    },
+    {
+      "max_odd": null,
+      "max_stake": 20
+    }
+  ],
+  "margin_bands": [
+    [
+      0,
+      10
+    ],
+    [
+      10,
+      25
+    ],
+    [
+      25,
+      40
+    ],
+    [
+      40,
+      null
+    ]
+  ],
+  "specials": {
+    "any_ge": [
+      140,
+      150
+    ],
+    "any_lt": [
+      70,
+      60
+    ],
+    "final_margin_lt": 10,
+    "champ_final_ge": 120,
+    "tloser_final_lt": 80
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>FDH Bet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">FDH <span>Bet</span></div>
+  <div class="sub" id="sub">carregando…</div>
+  <nav>
+    <button data-tab="odds" class="on">Odds</button>
+    <button data-tab="apostas">Apostas</button>
+    <button data-tab="placar">Placar</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tab-odds"></section>
+  <section id="tab-apostas" hidden></section>
+  <section id="tab-placar" hidden></section>
+  <p class="foot">Brincadeira entre amigos da liga Fantasy do Henry. Nada é apostado no site: monte o bilhete e mande no WhatsApp; a aposta só vale depois de confirmada.</p>
+</main>
+
+<button id="slip-bar" hidden></button>
+
+<div id="sheet" hidden>
+  <div class="sheet-body">
+    <div class="sheet-head">
+      <strong>Bilhete</strong>
+      <button id="sheet-close" aria-label="Fechar">✕</button>
+    </div>
+    <div id="slip-legs"></div>
+    <div class="seg" id="tipo">
+      <button data-tipo="S" class="on">Simples</button>
+      <button data-tipo="M">Múltipla</button>
+    </div>
+    <label>Apelido <input id="apelido" maxlength="24" autocomplete="nickname" placeholder="como te chamam na liga"></label>
+    <label><span id="valor-label">Valor (R$)</span> <input id="valor" type="number" inputmode="decimal" min="1" step="1" placeholder="0"></label>
+    <div id="slip-sum"></div>
+    <div id="slip-err"></div>
+    <button id="send" class="primary">Enviar no WhatsApp</button>
+    <button id="clear" class="ghost">Limpar bilhete</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
