@@ -492,6 +492,52 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B023",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 5.0,
+   "odd": 67.61,
+   "pernas": [
+    {
+     "id": "hi:15:5",
+     "desc": "Maior placar da rodada (entre os 10 times): betomansur",
+     "odd": 7.64,
+     "status": "aberta"
+    },
+    {
+     "id": "lo:15:1",
+     "desc": "Menor placar da rodada (entre os 10 times): milhaggi",
+     "odd": 8.85,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:58:47Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B024",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 15.0,
+   "odd": 9.5,
+   "pernas": [
+    {
+     "id": "tloser:1",
+     "desc": "Perde o toilet (paga a prenda): milhaggi",
+     "odd": 9.5,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:58:57Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
