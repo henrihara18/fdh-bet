@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T14:19:26Z",
+ "updated_at": "2026-12-15T14:20:34Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -8,7 +8,7 @@
    "name": "milhaggi",
    "seed": 7,
    "exp": 103.4,
-   "exp_escalado": 93.4,
+   "exp_escalado": 91.4,
    "starters": [
     {
      "id": "11560",
@@ -95,10 +95,12 @@
     "Parker Washington (Out)"
    ],
    "entram": [
-    "Jaylen Waddle"
+    "Jaylen Waddle",
+    "Caleb Douglas"
    ],
    "saem": [
-    "Parker Washington"
+    "Parker Washington",
+    "Kyle Monangai"
    ],
    "manuais": [
     "D'Andre Swift 15,0"
@@ -1084,8 +1086,8 @@
      "groups": [
       "g:15:5:6"
      ],
-     "odd": 1.88,
-     "prev": 1.86
+     "odd": 1.92,
+     "prev": 1.88
     },
     {
      "id": "tot:15:5:6:u:206.5",
@@ -1098,8 +1100,8 @@
      "groups": [
       "g:15:5:6"
      ],
-     "odd": 1.81,
-     "prev": 1.82
+     "odd": 1.78,
+     "prev": 1.81
     }
    ],
    "open": true
@@ -1272,8 +1274,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.85,
-     "prev": 1.86
+     "odd": 1.82,
+     "prev": 1.85
     },
     {
      "id": "tot:15:3:1:u:218.5",
@@ -1286,8 +1288,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.84,
-     "prev": null
+     "odd": 1.88,
+     "prev": 1.84
     }
    ],
    "open": true
@@ -2550,8 +2552,8 @@
       "*"
      ],
      "groups": [],
-     "odd": 2.26,
-     "prev": 2.1
+     "odd": 2.44,
+     "prev": 2.26
     },
     {
      "id": "sp:any_lt:15:70:n",
@@ -2561,8 +2563,8 @@
       "*"
      ],
      "groups": [],
-     "odd": 1.56,
-     "prev": 1.65
+     "odd": 1.49,
+     "prev": 1.56
     }
    ],
    "open": true

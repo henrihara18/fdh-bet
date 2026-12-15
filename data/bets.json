@@ -836,6 +836,52 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B036",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 100.0,
+   "odd": 1.56,
+   "pernas": [
+    {
+     "id": "sp:any_lt:15:70:n",
+     "desc": "Algum time faz menos de 70 na semana 15: Não",
+     "odd": 1.56,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:20:31Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
+  },
+  {
+   "id": "B037",
+   "apelido": "Oscar",
+   "tipo": "multipla",
+   "valor": 30.0,
+   "odd": 3.35,
+   "pernas": [
+    {
+     "id": "tot:15:5:6:u:206.5",
+     "desc": "betomansur x fredades · Total de pontos: Under 206,5",
+     "odd": 1.81,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:15:3:1:o:218.5",
+     "desc": "CoringasDoDudi x milhaggi · Total de pontos: Over 218,5",
+     "odd": 1.85,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T14:20:33Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
