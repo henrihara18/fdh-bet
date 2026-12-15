@@ -392,6 +392,26 @@
    "liquidada_em": null,
    "rodada": null,
    "retorno": null
+  },
+  {
+   "id": "B018",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 50.0,
+   "odd": 7.39,
+   "pernas": [
+    {
+     "id": "champ:5",
+     "desc": "Campeão: betomansur",
+     "odd": 7.39,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-15T13:44:26Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null
   }
  ]
 }
