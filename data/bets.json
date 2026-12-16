@@ -1770,6 +1770,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B076",
+   "apelido": "Oscar",
+   "tipo": "simples",
+   "valor": 1,
+   "odd": 31.43,
+   "pernas": [
+    {
+     "id": "texact:3-4",
+     "desc": "Final exata do toilet: CoringasDoDudi x henrihara",
+     "odd": 31.43,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T18:02:04Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
