@@ -1668,6 +1668,45 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B072",
+   "apelido": "Derfasso",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 9.22,
+   "pernas": [
+    {
+     "id": "pts:15:7:o:114.5",
+     "desc": "urimus: Over 114,5",
+     "odd": 1.82,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:10:u:101.5",
+     "desc": "raydiwan: Under 101,5",
+     "odd": 1.65,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:9:u:101.5",
+     "desc": "HerbertthePervert3: Under 101,5",
+     "odd": 1.66,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:15:1:u:102.5",
+     "desc": "milhaggi: Under 102,5",
+     "odd": 1.85,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T00:09:35Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
