@@ -1749,6 +1749,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B075",
+   "apelido": "Oscar",
+   "tipo": "simples",
+   "valor": 30,
+   "odd": 3.74,
+   "pernas": [
+    {
+     "id": "champ:2",
+     "desc": "Campeão: davidmharari",
+     "odd": 3.74,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T17:55:29Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
