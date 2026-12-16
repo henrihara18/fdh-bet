@@ -1728,6 +1728,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B074",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 7.41,
+   "pernas": [
+    {
+     "id": "tloser:1",
+     "desc": "Perde o toilet (paga a prenda): milhaggi",
+     "odd": 7.41,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T17:45:03Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
