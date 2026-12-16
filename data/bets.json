@@ -1791,6 +1791,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B077",
+   "apelido": "Oscar",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 42.04,
+   "pernas": [
+    {
+     "id": "lo:15:7",
+     "desc": "Menor placar da rodada (entre os 10 times): urimus",
+     "odd": 42.04,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T18:03:13Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
