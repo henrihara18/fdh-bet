@@ -1707,6 +1707,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B073",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 15,
+   "odd": 8.58,
+   "pernas": [
+    {
+     "id": "lo:15:1",
+     "desc": "Menor placar da rodada (entre os 10 times): milhaggi",
+     "odd": 8.58,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-16T00:10:30Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
