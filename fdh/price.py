@@ -37,23 +37,34 @@ def iso(dt):
     return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def kickoffs(season, week, sched_week, warnings):
-    """{time NFL: (iso do kickoff, já começou?)} para a semana."""
-    out = {}
+def kickoffs(season, week, sched_week, warnings, now):
+    """{time NFL: (iso do kickoff, 'pre' | 'in' | 'post')} para a semana.
+
+    'post' só quando a ESPN e o Sleeper concordam que o jogo acabou; 'pre' só quando os dois dizem que não
+    começou e o horário ainda não chegou. Na dúvida é 'in' (apostas fechadas).
+    """
+    espn = {}
     try:
         data = get(f"{ESPN}?seasontype=2&week={week}&dates={season}")
         for ev in data["events"]:
-            started = ev["status"]["type"]["state"] != "pre"
             when = iso(datetime.fromisoformat(ev["date"].replace("Z", "+00:00")))
             for c in ev["competitions"][0]["competitors"]:
                 ab = c["team"]["abbreviation"]
-                out[ESPN_ABBR.get(ab, ab)] = (when, started)
+                espn[ESPN_ABBR.get(ab, ab)] = (when, ev["status"]["type"]["state"])
     except Exception as e:  # noqa: BLE001
         warnings.append(f"Horários da ESPN indisponíveis ({e}); usando a data do Sleeper às 14h UTC.")
+    out = {}
     for g in sched_week:
+        sl = {"pre_game": "pre", "complete": "post"}.get(g["status"], "in")
         for t in (g["home"], g["away"]):
-            when, started = out.get(t, (g["date"] + "T14:00:00Z", False))
-            out[t] = (when, started or g["status"] != "pre_game")
+            when, es = espn.get(t, (g["date"] + "T14:00:00Z", sl))
+            if es == "post" and sl == "post":
+                state = "post"
+            elif es == "pre" and sl == "pre" and iso(now) < when:
+                state = "pre"
+            else:
+                state = "in"
+            out[t] = (when, state)
     return out
 
 
@@ -80,7 +91,7 @@ def main(argv=None):
     if cfg.get("freeze") and (ROOT / "data/odds.json").exists():
         out = load_json("data/odds.json", {})
         for mk in out.get("markets", []):
-            mk["open"] = iso(now) < mk["closes_at"]
+            mk["open"] = not out.get("live") and iso(now) < mk["closes_at"]
         out["frozen"] = True
         out["suspended"] = bool(cfg.get("suspended"))
         out["api_url"] = cfg.get("api_url", "")
@@ -177,13 +188,17 @@ def main(argv=None):
             warnings.append(f"Projeções do Sleeper falharam ({e}); usando a média dos últimos {n} jogos de cada jogador.")
             proj = fallback_projections(season, cw, n, scoring)
             out["projection_source"] = f"média dos últimos {n} jogos"
-        kick = kickoffs(season, cw, by_week.get(cw, []), warnings)
-        week_close = min((k[0] for k in kick.values()), default=iso(now))
+        kick = kickoffs(season, cw, by_week.get(cw, []), warnings, now)
+        # Jogo em andamento: tudo fechado. Entre um jogo e outro: tudo reabre, já com os pontos reais de quem
+        # jogou, e fecha de novo no próximo kickoff da rodada.
+        live = any(st == "in" for _, st in kick.values())
+        week_close = min((k for k, st in kick.values() if st == "pre"), default=iso(now))
+        out["live"] = live
         # ---- pontos esperados: melhor escalação possível do elenco (não a escalação do momento)
         players_db = None
         manual = cfg["model"].get("projection_overrides", {})
         slots = [x for x in league["roster_positions"] if x != "BN"]
-        exp, team_close = {}, {}
+        exp, team_close, done_pts, share = {}, {}, {}, {}
 
         def player_row(pid):
             nonlocal players_db
@@ -209,15 +224,21 @@ def main(argv=None):
             t = m["roster_id"]
             pool = {pid: player_row(pid) for pid in (m.get("players") or []) if pid not in ("0", 0, None)}
             current = [pid for pid in (m.get("starters") or []) if pid in pool]
-            best = model.best_lineup([(pid, r["pos"], r["proj"]) for pid, r in pool.items()], slots)
+            real = m.get("players_points") or {}
+            for pid, r in pool.items():
+                r["played"] = kick.get(r["team"], (None, "pre"))[1] != "pre"
+                r["real"] = round(float(real.get(pid) or 0.0), 2) if r["played"] else None
+            wo = model.week_outlook(pool, m.get("starters") or [], slots)
+            best = wo["locked"] + wo["rest"]
             rows = [pool[pid] for pid in best]
-            total = sum(r["proj"] for r in rows)
-            closes = [kick[pool[pid]["team"]][0] for pid in set(best) | set(current) if pool[pid]["team"] in kick]
-            exp[t] = total
-            team_close[t] = min(closes) if closes else week_close
+            total = wo["rest_proj"]
+            exp[t], done_pts[t], share[t] = total, wo["done"], wo["share"]
+            team_close[t] = week_close
             out["teams"][str(t)] = {
                 "name": names[t], "seed": seeds[t], "exp": round(total, 1),
-                "exp_escalado": round(sum(pool[pid]["proj"] for pid in current), 1), "starters": rows,
+                "feito": round(wo["done"], 2), "jogaram": len(wo["locked"]), "faltam": len(wo["rest"]),
+                "exp_escalado": round(sum(pool[pid]["real"] if pool[pid]["played"] else pool[pid]["proj"] for pid in current), 1),
+                "starters": rows,
                 "flags": [f"{pool[pid]['name']} ({pool[pid]['flag']})" for pid in current if pool[pid]["flag"]],
                 "entram": [pool[pid]["name"] for pid in best if pid not in current],
                 "saem": [pool[pid]["name"] for pid in current if pid not in best],
@@ -225,9 +246,10 @@ def main(argv=None):
 
         # ---- semana atual: mistura da projeção da melhor escalação com a média da temporada
         pw = cfg["model"].get("projection_weight", 1.0)
+        # Com a rodada em andamento: pontos já feitos + a parte do time que ainda falta jogar.
         for t in rids:
-            out["teams"][str(t)]["proj"] = round(exp[t], 1)
-            exp[t] = pw * exp[t] + (1 - pw) * season_mean[t]
+            out["teams"][str(t)]["proj"] = round(done_pts[t] + exp[t], 1)
+            exp[t] = done_pts[t] + pw * exp[t] + (1 - pw) * season_mean[t] * share[t]
             out["teams"][str(t)]["exp"] = round(exp[t], 1)
         out["projection_weight"] = pw
 
@@ -244,14 +266,15 @@ def main(argv=None):
                     S[:, r, col[t]] = week_scores[w][t]
                 else:
                     mu = exp[t] if w == cw else season_mean[t]
-                    S[:, r, col[t]] = rng.normal(mu, mc["sd"], mc["sims"])
+                    sd = mc["sd"] * (share[t] ** 0.5 if w == cw else 1.0)   # só o que falta jogar varia
+                    S[:, r, col[t]] = rng.normal(mu, sd, mc["sims"])
         ctx = {"week": cw, "start_week": start, "names": names, "seeds": seeds, "S": S, "col": col, "pm": pm, "tm": tm,
                "psim": model.simulate_bracket(pm, S, col), "tsim": model.simulate_bracket(tm, S, col),
                "n_playoff": n_playoff, "closes": {"week": week_close, "team": team_close}}
         exposures = model.exposure_by_side(bets)
         for mk in model.build_markets(ctx, cfg):
             model.price_market(mk, exposures, cfg)
-            mk["open"] = iso(now) < mk["closes_at"]
+            mk["open"] = not live and iso(now) < mk["closes_at"]
             for s in mk["sels"]:
                 s["p"] = round(s["p"], 4)
                 old = prev_odds.get(s["id"])

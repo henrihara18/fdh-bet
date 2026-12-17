@@ -127,6 +127,30 @@ def best_lineup(players, slots):
     return chosen
 
 
+def week_outlook(players, starters, slots):
+    """Semana em andamento. players: {id: {'pos', 'proj', 'real', 'played'}}; starters na ordem das vagas.
+
+    Quem já jogou (ou está jogando) fica travado: titular conta com os pontos reais, reserva não entra mais.
+    As vagas que sobram são preenchidas pela melhor escalação possível entre quem ainda não jogou.
+    share = fração do time que ainda está em jogo (pela projeção), usada para a média e para o desvio.
+    """
+    locked = {i: pid for i, pid in enumerate(starters[:len(slots)]) if pid in players and players[pid]["played"]}
+    free = [s for i, s in enumerate(slots) if i not in locked]
+    rest = best_lineup([(pid, p["pos"], p["proj"]) for pid, p in players.items() if not p["played"]], free)
+    done = sum(players[pid]["real"] for pid in locked.values())
+    rest_proj = sum(players[pid]["proj"] for pid in rest)
+    locked_proj = sum(players[pid]["proj"] for pid in locked.values())
+    if not locked:
+        share = 1.0
+    elif not free:
+        share = 0.0
+    elif locked_proj > 0 and rest_proj > 0:
+        share = rest_proj / (rest_proj + locked_proj)
+    else:
+        share = len(free) / len(slots)
+    return {"locked": list(locked.values()), "rest": rest, "done": done, "rest_proj": rest_proj, "share": share}
+
+
 def score_stats(stats, scoring):
     return sum(v * scoring.get(k, 0.0) for k, v in stats.items() if isinstance(v, (int, float)))
 

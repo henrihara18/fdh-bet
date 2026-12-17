@@ -74,9 +74,11 @@ function renderOdds() {
   if (ODDS.suspended) h += '<div class="alert"><b>Apostas suspensas por enquanto.</b> As odds estão sendo atualizadas; volte daqui a pouco.</div>';
   ODDS.warnings.forEach((w) => { h += `<div class="alert">${esc(w)}</div>`; });
   const teams = Object.values(ODDS.teams).sort((a, b) => a.seed - b.seed);
-  h += `<details><summary>Pontos esperados na semana ${ODDS.week}</summary><div class="scroll"><table><tr><th>Time</th><th>Esperado</th><th>Projeção</th><th>Média*</th></tr>` +
-    teams.map((t) => `<tr><td>${t.seed}. ${esc(t.name)}</td><td><b>${num(t.exp, 1)}</b></td><td>${num(t.proj, 1)}</td><td>${num(ODDS.season_mean[Object.keys(ODDS.teams).find((k) => ODDS.teams[k] === t)], 1)}</td></tr>`).join("") +
-    `</table></div><p class="note">Esperado = ${Math.round(ODDS.projection_weight * 100)}% da projeção da melhor escalação possível do elenco (${esc(ODDS.projection_source || "projeções")}, lesionados fora) + ${Math.round((1 - ODDS.projection_weight) * 100)}% da média. *Média da temporada puxada para a média da liga; sozinha, vale para as semanas seguintes.</p></details>`;
+  const andamento = teams.some((t) => t.jogaram);
+  if (ODDS.live && !ODDS.suspended) h += '<div class="alert"><b>Jogo em andamento: apostas fechadas.</b> Reabrem depois do jogo, com as odds atualizadas pelos pontos de quem jogou.</div>';
+  h += `<details><summary>Pontos esperados na semana ${ODDS.week}</summary><div class="scroll"><table><tr><th>Time</th><th>Esperado</th>${andamento ? "<th>Já fez</th><th>Faltam</th>" : ""}<th>Projeção</th><th>Média*</th></tr>` +
+    teams.map((t) => `<tr><td>${t.seed}. ${esc(t.name)}</td><td><b>${num(t.exp, 1)}</b></td>${andamento ? `<td>${num(t.feito, 1)}</td><td>${t.faltam} jog.</td>` : ""}<td>${num(t.proj, 1)}</td><td>${num(ODDS.season_mean[Object.keys(ODDS.teams).find((k) => ODDS.teams[k] === t)], 1)}</td></tr>`).join("") +
+    `</table></div><p class="note">Esperado = ${Math.round(ODDS.projection_weight * 100)}% da projeção da melhor escalação possível do elenco (${esc(ODDS.projection_source || "projeções")}, lesionados fora) + ${Math.round((1 - ODDS.projection_weight) * 100)}% da média. *Média da temporada puxada para a média da liga; sozinha, vale para as semanas seguintes.${andamento ? " Com a rodada em andamento, quem já jogou entra com os pontos reais e só o que falta jogar é projetado." : ""}</p></details>`;
 
   let sec = null, grp = null, open = false;
   const close = () => { if (open) { h += "</div>"; open = false; } };

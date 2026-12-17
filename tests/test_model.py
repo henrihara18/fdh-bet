@@ -152,6 +152,27 @@ class Limits(unittest.TestCase):
         self.assertEqual(model.validate_ticket("S", [{"id": "champ:6", "odd": 37.78}], 20, CFG), [])
         self.assertTrue(model.validate_ticket("S", leg, 0, CFG))
 
+    def test_week_outlook_partial_round(self):
+        slots = ["QB", "RB", "WR", "FLEX"]
+        P = lambda pos, proj, played=False, real=None: {"pos": pos, "proj": proj, "played": played, "real": real}  # noqa: E731
+        pool = {"q": P("QB", 20), "r": P("RB", 15), "w": P("WR", 12), "f": P("WR", 10), "b": P("RB", 14)}
+        pre = model.week_outlook(pool, ["q", "r", "w", "f"], slots)
+        self.assertEqual((pre["locked"], pre["done"], pre["share"]), ([], 0, 1.0))
+        self.assertEqual(sorted(pre["rest"]), ["b", "q", "r", "w"])       # melhor escalação: o reserva b entra no flex
+        # depois do jogo de quinta: o titular r fez 30, o reserva b jogou no banco e não pode mais entrar
+        pool["r"] = P("RB", 15, True, 30.0); pool["b"] = P("RB", 14, True, 25.0)
+        mid = model.week_outlook(pool, ["q", "r", "w", "f"], slots)
+        self.assertEqual(mid["locked"], ["r"])
+        self.assertEqual(mid["done"], 30.0)
+        self.assertEqual(sorted(mid["rest"]), ["f", "q", "w"])
+        self.assertEqual(mid["rest_proj"], 42)
+        self.assertAlmostEqual(mid["share"], 42 / 57)
+        # todos os titulares já jogaram: nada mais varia
+        for k in "qwf":
+            pool[k] = dict(pool[k], played=True, real=10.0)
+        end = model.week_outlook(pool, ["q", "r", "w", "f"], slots)
+        self.assertEqual((end["rest"], end["done"], end["share"]), ([], 60.0, 0.0))
+
     def test_cumulative_limit_per_person(self):
         bets = [
             {"status": "confirmada", "apelido": "Beto ", "valor": 60, "pernas": [{"id": "champ:7", "odd": 2.6}]},
