@@ -1875,6 +1875,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B081",
+   "apelido": "ray",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 37.56,
+   "pernas": [
+    {
+     "id": "final:6",
+     "desc": "Chegar na final: fredades",
+     "odd": 9.46,
+     "status": "aberta"
+    },
+    {
+     "id": "tfinal:1",
+     "desc": "Chega na final do toilet: milhaggi",
+     "odd": 3.97,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-17T21:24:05Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
