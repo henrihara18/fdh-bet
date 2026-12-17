@@ -1812,6 +1812,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B078",
+   "apelido": "ray",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 27.41,
+   "pernas": [
+    {
+     "id": "hi:15:10",
+     "desc": "Maior placar da rodada (entre os 10 times): raydiwan",
+     "odd": 27.41,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-17T12:03:31Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
