@@ -1833,6 +1833,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B079",
+   "apelido": "ray",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 7.14,
+   "pernas": [
+    {
+     "id": "tloser:1",
+     "desc": "Perde o toilet (paga a prenda): milhaggi",
+     "odd": 7.14,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-17T21:17:00Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
