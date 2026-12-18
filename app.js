@@ -179,7 +179,8 @@ function ticketText() {
 // ---------------------------------------------------------------- apostas e placar
 const STATUS = { confirmada: "em aberto", ganhou: "ganhou", perdeu: "perdeu", anulada: "anulada", cancelada: "cancelada" };
 // ---------------------------------------------------------------- aba Apostas
-const betsUI = Object.assign({ quem: "", st: "abertas", ord: "recentes" }, JSON.parse(localStorage.getItem("fdh-apostas") || "{}"));
+const betsUI = Object.assign({ quem: "", st: "abertas", ord: "recentes", min: [] }, JSON.parse(localStorage.getItem("fdh-apostas") || "{}"));
+const saveUI = () => localStorage.setItem("fdh-apostas", JSON.stringify(betsUI));
 const sig = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num(Math.abs(x));
 const cls = (x) => (x > 0.005 ? "pos" : x < -0.005 ? "neg" : "");
 const oddTxt = (o) => (o >= 100 ? num(o, 0) : num(o));
@@ -203,9 +204,75 @@ function projHtml(pr) {
   }
   return `<div class="proj ${pr.ok ? "ok" : "no"}"><div class="proj-txt"><span><span class="dot"></span>${esc(pr.txt)}</span><span>${esc(pr.need)}</span></div>${bar}</div>`;
 }
+// ---- detalhes de uma aposta (abre ao clicar em "Mais detalhes")
+const MARGEM = 1.08;
+const sideKey = (id) => { const p = id.split(":"); return p[0] === "hc" || p[0] === "tot" ? p.slice(0, 5).join(":") : p[0] === "pts" ? p.slice(0, 4).join(":") : id; };
+function legTeams(id) {
+  const p = id.split(":");
+  if (["ml", "hc", "tot", "mg"].includes(p[0])) return { week: +p[1], teams: [p[2], p[3]] };
+  if (["pts", "hi", "lo"].includes(p[0])) return { week: +p[1], teams: [p[2]] };
+  if (["champ", "final", "third", "tloser", "tfinal"].includes(p[0])) return { teams: [p[1]], longo: p[0][0] === "t" && p[0] !== "third" ? "toilet" : "playoff" };
+  if (p[0] === "exact" || p[0] === "texact") return { teams: p[1].split("-"), longo: p[0] === "texact" ? "toilet" : "playoff" };
+  return { teams: [] };
+}
+function lineupHtml(rid) {
+  const t = ODDS.teams[rid];
+  if (!t || !t.starters) return "";
+  const rows = t.starters.map((s) => `<tr class="${s.played ? "played" : ""}"><td>${esc(s.name)} <i>${esc(s.pos)} · ${esc(s.team || "–")}</i></td>` +
+    `<td>${s.played ? `<b>${num(s.real, 1)}</b>` : num(s.proj, 1)}</td><td>${s.played ? "já jogou" : "a jogar"}</td></tr>`).join("");
+  return `<div class="lineup"><div class="lineup-head"><b>${esc(t.name)}</b><span>${t.jogaram ? `já fez ${num(t.feito, 1)} · ` : ""}projeção ${num(t.proj, 1)}</span></div>` +
+    `<table><tr><th>Jogador</th><th>Pontos</th><th></th></tr>${rows}</table></div>`;
+}
+function legDetail(b, p, l) {
+  const info = legTeams(p.id), parts = [], kind = p.id.split(":")[0];
+  if (l) {
+    const antes = 1 / (p.odd * MARGEM), d = l.p - antes;
+    parts.push(`<div class="kv"><span>Chance quando apostou</span><b>${pct(Math.min(1, antes))}</b></div>` +
+      `<div class="kv"><span>Chance hoje</span><b class="${cls(d)}">${pct(l.p)}</b></div>`);
+  }
+  if (info.week === ODDS.week && p.status === "aberta") {
+    const ts = info.teams.map((r) => ODDS.teams[r]).filter(Boolean);
+    if ((kind === "pts" || kind === "tot") && ts.length) {
+      const q = p.id.split(":"), linha = +q[q.length - 1], over = q[q.length - 2] === "o";
+      const feito = ts.reduce((a, t) => a + (t.feito || 0), 0), faltam = ts.reduce((a, t) => a + (t.faltam || 0), 0), resto = linha - feito;
+      parts.push(`<div class="kv"><span>${over ? "Faltam para bater a linha" : "Folga até estourar a linha"}</span><b>${resto > 0 ? num(resto, 1) + " pts" : over ? "já bateu" : "já estourou"}</b></div>` +
+        `<div class="kv"><span>Jogadores ainda por jogar</span><b>${faltam}</b></div>`);
+    }
+    parts.push(info.teams.map(lineupHtml).join(""));
+  }
+  if (info.longo) {
+    const rows = info.teams.map((r) => {
+      const a = SEL[(info.longo === "toilet" ? "tfinal:" : "final:") + r], c = SEL[(info.longo === "toilet" ? "tloser:" : "champ:") + r];
+      return `<tr><td>${esc(ODDS.names[r] || r)}</td><td>${a ? pct(a.p) : "–"}</td><td>${c ? pct(c.p) : "–"}</td></tr>`;
+    }).join("");
+    parts.push(`<div class="lineup lt"><table><tr><th>Time</th><th>${info.longo === "toilet" ? "Vai à final do toilet" : "Chega à final"}</th><th>${info.longo === "toilet" ? "Paga a prenda" : "É campeão"}</th></tr>${rows}</table></div>`);
+  }
+  const k = sideKey(p.id), outros = [...new Set(BETS.filter((x) => x.id !== b.id && x.status === "confirmada" && x.pernas.some((y) => sideKey(y.id) === k)).map((x) => x.apelido))];
+  parts.push(`<div class="kv"><span>Quem mais apostou nisso</span><b>${outros.length ? esc(outros.join(", ")) : "ninguém"}</b></div>`);
+  return parts.join("");
+}
+function detailHtml(b, lv) {
+  const multi = b.pernas.length > 1, lucro = b.valor * b.odd - b.valor;
+  const quando = new Date(b.criada_em).toLocaleString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  let h = `<div class="kv"><span>Lucro se bater</span><b class="pos">${sig(lucro)}</b></div>`;
+  if (lv && multi) {
+    const antes = b.pernas.reduce((a, p) => a / (p.odd * MARGEM), 1), dificil = b.pernas.map((p, i) => ({ p, c: lv.legs[i].p })).filter((x) => x.p.status === "aberta").sort((x, y) => x.c - y.c)[0];
+    h += `<div class="kv"><span>Chance da múltipla quando apostou</span><b>${pct(antes)}</b></div><div class="kv"><span>Chance da múltipla hoje</span><b class="${cls(lv.p - antes)}">${pct(lv.p)}</b></div>`;
+    if (dificil) h += `<div class="kv"><span>Perna mais difícil hoje</span><b>${esc(dificil.p.desc)} (${pct(dificil.c)})</b></div>`;
+  }
+  h += `<div class="kv"><span>Feita</span><b>${quando} · ${b.origem === "site" ? "pelo site" : "confirmada pelo Henri"}</b></div>`;
+  if (b.liquidada_em) h += `<div class="kv"><span>Liquidada</span><b>${new Date(b.liquidada_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</b></div>`;
+  h += b.pernas.map((p, i) => `<div class="more-leg">${multi ? `<h4>${i + 1}. ${esc(p.desc)}</h4>` : ""}${legDetail(b, p, lv ? lv.legs[i] : null)}</div>`).join("");
+  return `<div class="more">${h}</div>`;
+}
+const openDet = new Set();
 function betCard(b) {
-  const lv = live(b), multi = b.pernas.length > 1;
+  const lv = live(b), multi = b.pernas.length > 1, min = betsUI.min.includes(b.id), det = openDet.has(b.id);
   const when = new Date(b.criada_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const head = `<button class="bet-head" data-min="${esc(b.id)}" aria-expanded="${!min}" title="${min ? "Expandir" : "Minimizar"}"><div class="bet-who"><h3>${esc(b.apelido)}</h3>` +
+    `<div class="meta">${min ? `${brl(b.valor)} @ ${num(b.odd)} · ${esc(multi ? `múltipla de ${b.pernas.length}` : b.pernas[0].desc)}` : `${esc(b.id)} · ${multi ? `múltipla de ${b.pernas.length}` : "simples"} · ${when}`}</div></div>` +
+    `<span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span><span class="chev" aria-hidden="true"></span></button>`;
+  if (min) return `<article class="bet min ${esc(b.status)}" id="bet-${esc(b.id)}">${head}</article>`;
   const legs = b.pernas.map((p, i) => {
     const cut = p.desc.lastIndexOf(": "), l = lv ? lv.legs[i] : null;
     const mark = { ganhou: '<span class="mark won">✓</span>', perdeu: '<span class="mark lost">✕</span>' }[p.status] || "";
@@ -226,9 +293,8 @@ function betCard(b) {
   const chance = lv ? `<div class="chance"><div class="chance-txt"><span>Chance hoje: <b>${pct(lv.p)}</b></span>` +
     (multi ? `<span>múltipla ${num(b.odd)} ${lv.odd === null ? "· hoje sem chance" : "· hoje " + oddTxt(lv.odd)}</span>` : "") +
     `</div><div class="meter"><span style="width:${Math.max(1, Math.round(lv.p * 100))}%"></span></div></div>` : "";
-  return `<article class="bet ${esc(b.status)}"><div class="bet-head"><div><h3>${esc(b.apelido)}</h3>` +
-    `<div class="meta">${esc(b.id)} · ${multi ? `múltipla de ${b.pernas.length}` : "simples"} · ${when}</div></div>` +
-    `<span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span></div>${legs}${chance}<div class="bet-foot">${foot}</div></article>`;
+  return `<article class="bet ${esc(b.status)}" id="bet-${esc(b.id)}">${head}${legs}${chance}<div class="bet-foot">${foot}</div>` +
+    `<button class="det-btn" data-det="${esc(b.id)}" aria-expanded="${det}">${det ? "Menos detalhes" : "Mais detalhes"}<span class="chev" aria-hidden="true"></span></button>${det ? detailHtml(b, lv) : ""}</article>`;
 }
 function renderBets() {
   const el = $("#tab-apostas");
@@ -264,9 +330,10 @@ function renderBets() {
     `<div class="tile"><small>Já liquidado</small><b class="${cls(liq)}">${fechadas.length ? sig(liq) : "–"}</b><i>${fechadas.length} ${fechadas.length === 1 ? "encerrada" : "encerradas"}</i></div></div>` +
     `<div class="toolbar"><div class="seg mini">${seg("abertas", "Abertas", abertas.length)}${seg("encerradas", "Encerradas", fechadas.length)}${seg("todas", "Todas", mine.length)}</div>` +
     `<select id="ord" aria-label="Ordenar apostas">${opt("recentes", "Mais recentes")}${opt("melhor", "Melhor momento")}${opt("pior", "Pior momento")}${opt("retorno", "Maior retorno possível")}${opt("valor", "Maior valor apostado")}</select></div>` +
+    (list.length > 1 ? `<div class="fold"><span>Toque no nome para minimizar uma aposta</span><button data-fold="${list.every((b) => betsUI.min.includes(b.id)) ? "abrir" : "fechar"}">${list.every((b) => betsUI.min.includes(b.id)) ? "Expandir todas" : "Minimizar todas"}</button></div>` : "") +
     (list.length ? list.map(betCard).join("") : '<div class="empty">Nenhuma aposta neste filtro.</div>') +
     `<details class="help"><summary>Como ler esta tela</summary><ul>` +
-    `<li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
+    `<li><b>Minimizar</b>: toque no nome de uma aposta para recolher o cartão; toque de novo para abrir. <b>Mais detalhes</b> mostra a escalação com os pontos de cada jogador, a chance de quando você apostou e quem mais está na mesma aposta.</li><li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
     `<li><b>Projeção</b>: a projeção atual do Sleeper para o que a aposta precisa, já somando os pontos de quem jogou. Na barra, a parte escura é o que já foi feito, a clara é o que falta e o risco é a sua linha. Bolinha verde: hoje a projeção está do seu lado. As odds usam metade projeção e metade média da temporada, então nem sempre andam igual à projeção.</li>` +
     `<li><b>Chance hoje</b>: probabilidade de a aposta inteira bater, pelo mesmo modelo que gera as odds.</li>` +
     `<li><b>*Encerrar hoje</b>: quanto a casa pagaria para encerrar a aposta agora (valor apostado × sua odd ÷ odd de hoje). Aposta que não mexeu vale o que você apostou. É só uma referência para saber como você está: não dá para encerrar de verdade.</li>` +
@@ -320,6 +387,21 @@ document.addEventListener("click", (e) => {
     document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b === tab));
     ["odds", "apostas", "placar"].forEach((t) => { $("#tab-" + t).hidden = t !== tab.dataset.tab; });
     return window.scrollTo(0, 0);
+  }
+  const mn = e.target.closest("[data-min]"), dt = e.target.closest("[data-det]"), fold = e.target.closest("[data-fold]");
+  if (mn || dt) {
+    const id = (mn || dt).dataset[mn ? "min" : "det"], bet = BETS.find((x) => x.id === id);
+    if (mn) { betsUI.min = betsUI.min.includes(id) ? betsUI.min.filter((x) => x !== id) : betsUI.min.concat(id); saveUI(); }
+    else if (openDet.has(id)) openDet.delete(id); else openDet.add(id);
+    const card = document.getElementById("bet-" + id);
+    if (bet && card) card.outerHTML = betCard(bet);
+    return;
+  }
+  if (fold) {
+    const ids = [...document.querySelectorAll("#tab-apostas .bet")].map((x) => x.id.slice(4));
+    betsUI.min = fold.dataset.fold === "fechar" ? [...new Set(betsUI.min.concat(ids))] : betsUI.min.filter((x) => !ids.includes(x));
+    saveUI();
+    return renderBets();
   }
   const quem = e.target.closest("[data-quem]"), st = e.target.closest("[data-st]");
   if (quem || st) {
