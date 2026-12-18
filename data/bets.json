@@ -1902,6 +1902,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B082",
+   "apelido": "Derfasso",
+   "tipo": "simples",
+   "valor": 5,
+   "odd": 50,
+   "pernas": [
+    {
+     "id": "hi:15:6",
+     "desc": "Maior placar da rodada (entre os 10 times): fredades",
+     "odd": 50,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-18T16:00:36Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
