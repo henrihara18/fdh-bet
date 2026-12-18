@@ -265,12 +265,18 @@ function detailHtml(b, lv) {
   h += b.pernas.map((p, i) => `<div class="more-leg">${multi ? `<h4>${i + 1}. ${esc(p.desc)}</h4>` : ""}${legDetail(b, p, lv ? lv.legs[i] : null)}</div>`).join("");
   return `<div class="more">${h}</div>`;
 }
+// Selo do cartão minimizado: a aposta vale mais ou menos do que foi apostado (pelo valor de encerrar).
+function trendChip(d, valor) {
+  const k = d > valor * 0.02 ? "good" : d < -valor * 0.02 ? "bad" : "flat";
+  return `<span class="trend ${k}" title="Valor de encerrar hoje comparado ao apostado">${{ good: "▲ melhor", bad: "▼ pior", flat: "= igual" }[k]}<i>${k === "flat" ? "" : sig(d)}</i></span>`;
+}
 const openDet = new Set();
 function betCard(b) {
   const lv = live(b), multi = b.pernas.length > 1, min = betsUI.min.includes(b.id), det = openDet.has(b.id);
   const when = new Date(b.criada_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
   const head = `<button class="bet-head" data-min="${esc(b.id)}" aria-expanded="${!min}" title="${min ? "Expandir" : "Minimizar"}"><div class="bet-who"><h3>${esc(b.apelido)}</h3>` +
     `<div class="meta">${min ? `${brl(b.valor)} @ ${num(b.odd)} · ${esc(multi ? `múltipla de ${b.pernas.length}` : b.pernas[0].desc)}` : `${esc(b.id)} · ${multi ? `múltipla de ${b.pernas.length}` : "simples"} · ${when}`}</div></div>` +
+    (min && lv ? trendChip(lv.cashout - b.valor, b.valor) : "") +
     `<span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span><span class="chev" aria-hidden="true"></span></button>`;
   if (min) return `<article class="bet min ${esc(b.status)}" id="bet-${esc(b.id)}">${head}</article>`;
   const legs = b.pernas.map((p, i) => {
@@ -333,7 +339,7 @@ function renderBets() {
     (list.length > 1 ? `<div class="fold"><span>Toque no nome para minimizar uma aposta</span><button data-fold="${list.every((b) => betsUI.min.includes(b.id)) ? "abrir" : "fechar"}">${list.every((b) => betsUI.min.includes(b.id)) ? "Expandir todas" : "Minimizar todas"}</button></div>` : "") +
     (list.length ? list.map(betCard).join("") : '<div class="empty">Nenhuma aposta neste filtro.</div>') +
     `<details class="help"><summary>Como ler esta tela</summary><ul>` +
-    `<li><b>Minimizar</b>: toque no nome de uma aposta para recolher o cartão; toque de novo para abrir. <b>Mais detalhes</b> mostra a escalação com os pontos de cada jogador, a chance de quando você apostou e quem mais está na mesma aposta.</li><li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
+    `<li><b>Minimizar</b>: toque no nome de uma aposta para recolher o cartão; toque de novo para abrir. Minimizada, a aposta mostra se está <span class="pos">melhor</span> ou <span class="neg">pior</span> do que quando foi feita (valor de encerrar comparado ao apostado). <b>Mais detalhes</b> mostra a escalação com os pontos de cada jogador, a chance de quando você apostou e quem mais está na mesma aposta.</li><li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
     `<li><b>Projeção</b>: a projeção atual do Sleeper para o que a aposta precisa, já somando os pontos de quem jogou. Na barra, a parte escura é o que já foi feito, a clara é o que falta e o risco é a sua linha. Bolinha verde: hoje a projeção está do seu lado. As odds usam metade projeção e metade média da temporada, então nem sempre andam igual à projeção.</li>` +
     `<li><b>Chance hoje</b>: probabilidade de a aposta inteira bater, pelo mesmo modelo que gera as odds.</li>` +
     `<li><b>*Encerrar hoje</b>: quanto a casa pagaria para encerrar a aposta agora (valor apostado × sua odd ÷ odd de hoje). Aposta que não mexeu vale o que você apostou. É só uma referência para saber como você está: não dá para encerrar de verdade.</li>` +
