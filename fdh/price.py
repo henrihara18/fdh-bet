@@ -282,6 +282,8 @@ def main(argv=None):
                 s["prev"] = old if old is not None and old != s["odd"] else prev_arrows.get(s["id"]) if old == s["odd"] else None
             out["markets"].append(mk)
         out["season_mean"] = {str(t): round(v, 1) for t, v in season_mean.items()}
+        # como cada aposta em aberto está hoje (aba Apostas do site)
+        out["bets_live"] = model.live_bets(ctx, bets, cfg, {int(t): v for t, v in out["teams"].items()}, week_scores)
 
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -428,6 +428,194 @@ def build_markets(ctx, cfg):
     return markets
 
 
+# ---------------------------------------------------------------- apostas em aberto: como estão hoje
+
+def sel_mask(ctx, sid):
+    """Em quais simulações a seleção bate (vetor booleano), na linha exata do id. None se não dá para simular."""
+    S, col, start = ctx["S"], ctx["col"], ctx["start_week"]
+    p = sid.split(":")
+    k = p[0]
+
+    def sc(w, t):
+        r = int(w) - start
+        if not 0 <= r < S.shape[1]:
+            raise KeyError(w)
+        return S[:, r, col[int(t)]]
+
+    def week(w):
+        r = int(w) - start
+        if not 0 <= r < S.shape[1]:
+            raise KeyError(w)
+        return S[:, r, :]
+
+    def pair(a, b, x, y):
+        return ((a == x) & (b == y)) | ((a == y) & (b == x))
+
+    try:
+        if k in ("ml", "hc", "tot", "mg"):
+            a, b = int(p[2]), int(p[3])
+            sa, sb = sc(p[1], a), sc(p[1], b)
+            if k == "ml":
+                return (sa > sb) if int(p[4]) == a else (sb > sa)
+            if k == "hc":
+                d = sa - sb if int(p[4]) == a else sb - sa
+                return d + float(p[5]) > 0
+            if k == "tot":
+                return (sa + sb > float(p[5])) if p[4] == "o" else (sa + sb < float(p[5]))
+            lo, hi = p[4].split("-")
+            ad = np.abs(sa - sb)
+            return (ad >= float(lo)) & (ad < float(hi)) if hi else ad >= float(lo)
+        if k == "pts":
+            x = sc(p[1], p[2])
+            return x > float(p[4]) if p[3] == "o" else x < float(p[4])
+        if k in ("hi", "lo"):
+            W = week(p[1])
+            return (W.argmax(axis=1) if k == "hi" else W.argmin(axis=1)) == col[int(p[2])]
+        fm = ctx["psim"][final_match(ctx["pm"], 1)]
+        tf = ctx["tsim"][final_match(ctx["tm"], 1)]
+        if k == "champ":
+            return fm["w"] == int(p[1])
+        if k == "final":
+            return (fm["a"] == int(p[1])) | (fm["b"] == int(p[1]))
+        if k == "third":
+            return ctx["psim"][final_match(ctx["pm"], 3)]["w"] == int(p[1])
+        if k == "exact":
+            x, y = (int(v) for v in p[1].split("-"))
+            return pair(fm["a"], fm["b"], x, y)
+        if k == "tloser":
+            return tf["l"] == int(p[1])
+        if k == "tfinal":
+            return (tf["a"] == int(p[1])) | (tf["b"] == int(p[1]))
+        if k == "texact":
+            x, y = (int(v) for v in p[1].split("-"))
+            return pair(tf["a"], tf["b"], x, y)
+        if k == "sp":
+            kind, yes = p[1], p[-1] == "y"
+            if kind == "any_ge":
+                hit = week(p[2]).max(axis=1) >= float(p[3])
+            elif kind == "any_lt":
+                hit = week(p[2]).min(axis=1) < float(p[3])
+            elif kind == "toilet_gt_playoff":
+                W, r = week(p[2]), int(p[2]) - start + 1
+                pt = [col[int(ctx["psim"][g["m"]][s][0])] for g in ctx["pm"] if g["r"] == r for s in ("a", "b")]
+                tt = [col[int(ctx["tsim"][g["m"]][s][0])] for g in ctx["tm"] if g["r"] == r for s in ("a", "b")]
+                hit = W[:, tt].max(axis=1) > W[:, pt].max(axis=1)
+            elif kind == "champ_seed12":
+                hit = np.isin(fm["w"], [t for t in col if ctx["seeds"][t] <= 2])
+            elif kind == "champ_r1":
+                hit = np.isin(fm["w"], [t for g in ctx["pm"] if g["r"] == 1 for t in (g["t1"], g["t2"]) if t])
+            elif kind == "final_margin_lt":
+                hit = np.abs(fm["sa"] - fm["sb"]) < float(p[2])
+            elif kind == "champ_final_ge":
+                hit = np.maximum(fm["sa"], fm["sb"]) >= float(p[2])
+            elif kind == "tloser_final_lt":
+                hit = np.minimum(tf["sa"], tf["sb"]) < float(p[2])
+            else:
+                return None
+            return hit if yes else ~hit
+    except (KeyError, ValueError, IndexError):
+        return None
+    return None
+
+
+def _f1(x):
+    return f"{x:.1f}".replace(".", ",")
+
+
+def leg_projection(sid, week, teams, week_scores, names):
+    """Projeção (ou placar final) que interessa para a perna, em texto pronto para o site. None se não se aplica.
+
+    teams: {rid: {'proj': projeção do Sleeper já com os pontos feitos, 'feito': pontos já feitos}} da semana atual.
+    """
+    p = sid.split(":")
+    k = p[0]
+    if k not in ("ml", "hc", "tot", "mg", "pts", "hi", "lo"):
+        return None
+    w = int(p[1])
+    if w in week_scores:
+        final, val, done = True, {t: float(v) for t, v in week_scores[w].items()}, {}
+    elif w == week and teams:
+        final, val = False, {t: float(v["proj"]) for t, v in teams.items()}
+        done = {t: float(v.get("feito") or 0.0) for t, v in teams.items()}
+    else:
+        return None
+    word = "Placar final" if final else "Projeção"
+
+    def ja(*ts):
+        d = sum(done.get(t, 0.0) for t in ts)
+        return f" (já fez {_f1(d)})" if d > 0 else ""
+
+    if k == "pts":
+        t, line = int(p[2]), float(p[4])
+        return {"txt": f"{word}: {_f1(val[t])}{ja(t)}", "need": f"precisa {'passar de' if p[3] == 'o' else 'ficar abaixo de'} {fmt(line)}",
+                "ok": bool(val[t] > line if p[3] == "o" else val[t] < line), "final": final,
+                "bar": {"val": round(val[t], 1), "line": line, "done": round(done.get(t, 0.0), 1)}}
+    a, b = (int(p[2]), int(p[3])) if k not in ("hi", "lo") else (None, None)
+    if k == "tot":
+        tot, line = val[a] + val[b], float(p[5])
+        return {"txt": f"{word} do jogo: {_f1(tot)}{ja(a, b)}", "need": f"precisa {'passar de' if p[4] == 'o' else 'ficar abaixo de'} {fmt(line)}",
+                "ok": bool(tot > line if p[4] == "o" else tot < line), "final": final,
+                "bar": {"val": round(tot, 1), "line": line, "done": round(done.get(a, 0.0) + done.get(b, 0.0), 1)}}
+    if k in ("ml", "hc"):
+        me = int(p[4])
+        other = b if me == a else a
+        m = val[me] - val[other]
+        score = f"{word}: {names[me]} {_f1(val[me])} x {_f1(val[other])} {names[other]}"
+        if k == "ml":
+            return {"txt": score, "need": "precisa vencer", "ok": bool(m > 0), "final": final}
+        line = float(p[5])
+        need = f"precisa vencer por mais de {fmt(-line)}" if line < 0 else f"não pode perder por mais de {fmt(line)}"
+        return {"txt": score, "need": need, "ok": bool(m + line > 0), "final": final}
+    if k == "mg":
+        lo, hi = p[4].split("-")
+        m = abs(val[a] - val[b])
+        need = f"precisa ser de {lo} ou mais" if not hi else f"precisa ficar abaixo de {hi}" if lo == "0" else f"precisa ficar entre {lo} e {hi}"
+        return {"txt": f"{word}: diferença de {_f1(m)} pontos", "need": need,
+                "ok": bool(m >= float(lo) and (not hi or m < float(hi))), "final": final}
+    t = int(p[2])
+    order = sorted(val, key=lambda x: -val[x] if k == "hi" else val[x])
+    rank = order.index(t) + 1
+    kind = "maior" if k == "hi" else "menor"
+    return {"txt": f"{word}: {_f1(val[t])}{ja(t)}, hoje o {rank}º {kind} da rodada", "need": f"precisa ser o {kind}",
+            "ok": rank == 1, "final": final}
+
+
+def live_bets(ctx, bets, cfg, teams, week_scores):
+    """Para cada aposta em aberto: chance, odd que ela teria hoje e quanto a casa pagaria para encerrar.
+
+    odd de hoje = 1 / (chance x margem), na linha que a pessoa pegou (sem o ajuste de exposição).
+    Encerrar = valor x odd travada / odd de hoje (a margem entra uma vez por perna ainda indefinida), limitado
+    ao retorno possível. Aposta que não mexeu vale o que foi apostado. É só referência: não existe encerramento.
+    """
+    mg = cfg["margin"]["default"]
+    lo_odd = cfg["odds"]["min"]
+
+    def odd_now(p):
+        return None if p <= 0 else min(999.0, max(lo_odd, floor(100.0 / (p * mg) + 1e-9) / 100))
+
+    out = {}
+    for b in bets:
+        if b["status"] != "confirmada":
+            continue
+        masks = [sel_mask(ctx, leg["id"]) for leg in b["pernas"]]
+        if any(m is None for m in masks):
+            continue
+        both = np.ones(ctx["S"].shape[0], dtype=bool)
+        legs = []
+        for leg, m in zip(b["pernas"], masks):
+            both &= m
+            p = float(m.mean())
+            legs.append({"p": round(p, 4), "odd": odd_now(p),
+                         "proj": leg_projection(leg["id"], ctx["week"], teams, week_scores, ctx["names"])})
+        p = float(both.mean())
+        odds = [leg["odd"] for leg in legs]
+        total = None if any(o is None for o in odds) else min(9999.0, round(float(np.prod(odds)), 2))
+        k = sum(1 for leg in legs if 0.0 < leg["p"] < 1.0)
+        cash = min(b["valor"] * b["odd"], b["valor"] * b["odd"] * p * mg ** k)
+        out[b["id"]] = {"p": round(p, 4), "odd": total, "cashout": round(cash, 2), "legs": legs}
+    return out
+
+
 # ---------------------------------------------------------------- limites e bilhete
 
 def max_stake(odd, cfg):

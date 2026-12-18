@@ -173,6 +173,24 @@ class Limits(unittest.TestCase):
         end = model.week_outlook(pool, ["q", "r", "w", "f"], slots)
         self.assertEqual((end["rest"], end["done"], end["share"]), ([], 60.0, 0.0))
 
+    def test_leg_projection_texts(self):
+        names = {1: "A", 2: "B", 3: "C"}
+        teams = {1: {"proj": 110.0, "feito": 30.0}, 2: {"proj": 95.0, "feito": 0.0}, 3: {"proj": 120.0, "feito": 0.0}}
+        lp = lambda sid, ws=None: model.leg_projection(sid, 15, teams, ws or {}, names)  # noqa: E731
+        r = lp("pts:15:1:o:107.5")
+        self.assertEqual((r["ok"], r["final"], r["bar"]), (True, False, {"val": 110.0, "line": 107.5, "done": 30.0}))
+        self.assertIn("já fez 30,0", r["txt"])
+        self.assertFalse(lp("pts:15:1:u:107.5")["ok"])
+        self.assertTrue(lp("tot:15:1:2:u:206.5")["ok"])               # 205 projetado
+        self.assertTrue(lp("ml:15:1:2:1")["ok"]); self.assertFalse(lp("ml:15:1:2:2")["ok"])
+        self.assertFalse(lp("hc:15:1:2:1:-15.5")["ok"])               # vence por 15, precisava de mais de 15,5
+        self.assertTrue(lp("hc:15:1:2:2:+15.5")["ok"])
+        self.assertTrue(lp("mg:15:1:2:10-25")["ok"]); self.assertFalse(lp("mg:15:1:2:25-")["ok"])
+        self.assertTrue(lp("hi:15:3")["ok"]); self.assertTrue(lp("lo:15:2")["ok"]); self.assertFalse(lp("lo:15:1")["ok"])
+        self.assertIsNone(lp("champ:1")); self.assertIsNone(lp("pts:16:1:o:100.5"))   # longo prazo e semana futura
+        fim = lp("pts:15:1:o:107.5", {15: {1: 99.0, 2: 80.0, 3: 100.0}})
+        self.assertEqual((fim["ok"], fim["final"]), (False, True))
+
     def test_cumulative_limit_per_person(self):
         bets = [
             {"status": "confirmada", "apelido": "Beto ", "valor": 60, "pernas": [{"id": "champ:7", "odd": 2.6}]},

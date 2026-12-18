@@ -178,17 +178,99 @@ function ticketText() {
 
 // ---------------------------------------------------------------- apostas e placar
 const STATUS = { confirmada: "em aberto", ganhou: "ganhou", perdeu: "perdeu", anulada: "anulada", cancelada: "cancelada" };
+// ---------------------------------------------------------------- aba Apostas
+const betsUI = Object.assign({ quem: "", st: "abertas", ord: "recentes" }, JSON.parse(localStorage.getItem("fdh-apostas") || "{}"));
+const sig = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num(Math.abs(x));
+const cls = (x) => (x > 0.005 ? "pos" : x < -0.005 ? "neg" : "");
+const oddTxt = (o) => (o >= 100 ? num(o, 0) : num(o));
+const pct = (p) => (p > 0 && p < 0.01 ? "menos de 1%" : p > 0.99 && p < 1 ? "mais de 99%" : Math.round(p * 100) + "%");
+const live = (b) => (b.status === "confirmada" && ODDS.bets_live ? ODDS.bets_live[b.id] : null);
+
+// Odd de hoje comparada com a que a pessoa pegou: odd menor hoje = a aposta ficou mais provável.
+function oddNow(took, now) {
+  if (now === undefined) return "";
+  if (now === null) return '<span class="now bad">hoje sem chance</span>';
+  const k = now < took - 0.005 ? "good" : now > took + 0.005 ? "bad" : "flat";
+  return `<span class="now ${k}">hoje ${oddTxt(now)}<i>${{ good: "melhorou", bad: "piorou", flat: "igual" }[k]}</i></span>`;
+}
+function projHtml(pr) {
+  if (!pr) return "";
+  let bar = "";
+  if (pr.bar) {
+    const max = Math.max(pr.bar.val, pr.bar.line, 1) * 1.18, w = (x) => Math.max(0, Math.min(100, (x / max) * 100)).toFixed(1);
+    bar = `<div class="bar"><span class="bar-proj" style="width:${w(pr.bar.val)}%"></span><span class="bar-done" style="width:${w(pr.bar.done)}%"></span>` +
+      `<span class="bar-line" style="left:${w(pr.bar.line)}%"></span></div>`;
+  }
+  return `<div class="proj ${pr.ok ? "ok" : "no"}"><div class="proj-txt"><span><span class="dot"></span>${esc(pr.txt)}</span><span>${esc(pr.need)}</span></div>${bar}</div>`;
+}
+function betCard(b) {
+  const lv = live(b), multi = b.pernas.length > 1;
+  const when = new Date(b.criada_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const legs = b.pernas.map((p, i) => {
+    const cut = p.desc.lastIndexOf(": "), l = lv ? lv.legs[i] : null;
+    const mark = { ganhou: '<span class="mark won">✓</span>', perdeu: '<span class="mark lost">✕</span>' }[p.status] || "";
+    return `<div class="bleg"><div class="bleg-main"><div class="bleg-txt"><small>${esc(cut > 0 ? p.desc.slice(0, cut) : "Aposta")}</small>` +
+      `<b>${mark}${esc(cut > 0 ? p.desc.slice(cut + 2) : p.desc)}</b></div>` +
+      `<div class="bleg-odd"><span class="took">${num(p.odd)}</span>${p.status === "aberta" && l ? oddNow(p.odd, l.odd) : ""}</div></div>${l && p.status === "aberta" ? projHtml(l.proj) : ""}</div>`;
+  }).join("");
+  let foot;
+  if (b.status === "confirmada") {
+    const d = lv ? lv.cashout - b.valor : 0;
+    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Pode voltar</small><b>${brl(b.valor * b.odd)}</b></div>` +
+      (lv ? `<div class="stat"><small>Encerrar hoje*</small><b>${brl(lv.cashout)}</b><i class="${cls(d)}">${sig(d)}</i></div>` : "");
+  } else {
+    const d = (b.retorno || 0) - b.valor;
+    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Retorno</small><b>${brl(b.retorno || 0)}</b></div>` +
+      `<div class="stat"><small>Resultado</small><b class="${cls(d)}">${sig(d)}</b></div>`;
+  }
+  const chance = lv ? `<div class="chance"><div class="chance-txt"><span>Chance hoje: <b>${pct(lv.p)}</b></span>` +
+    (multi ? `<span>múltipla ${num(b.odd)} ${lv.odd === null ? "· hoje sem chance" : "· hoje " + oddTxt(lv.odd)}</span>` : "") +
+    `</div><div class="meter"><span style="width:${Math.max(1, Math.round(lv.p * 100))}%"></span></div></div>` : "";
+  return `<article class="bet ${esc(b.status)}"><div class="bet-head"><div><h3>${esc(b.apelido)}</h3>` +
+    `<div class="meta">${esc(b.id)} · ${multi ? `múltipla de ${b.pernas.length}` : "simples"} · ${when}</div></div>` +
+    `<span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span></div>${legs}${chance}<div class="bet-foot">${foot}</div></article>`;
+}
 function renderBets() {
   const el = $("#tab-apostas");
   if (!BETS.length) { el.innerHTML = '<div class="empty">Nenhuma aposta confirmada ainda.</div>'; return; }
-  el.innerHTML = BETS.slice().reverse().map((b) => {
-    const when = new Date(b.criada_em).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
-    return `<div class="card"><div class="bet-head"><h3>${esc(b.apelido)}</h3><span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span></div>` +
-      `<div class="note">${esc(b.id)} · ${b.tipo === "multipla" ? "múltipla" : "simples"} · ${when}</div>` +
-      b.pernas.map((p) => `<div class="leg">${esc(p.desc)} <b>@ ${num(p.odd)}</b>${b.pernas.length > 1 && p.status !== "aberta" ? ` · ${esc(p.status)}` : ""}</div>`).join("") +
-      `<div class="mk-title" style="margin-top:10px"><span>${brl(b.valor)} @ <b>${num(b.odd)}</b></span>` +
-      `<span>${b.retorno != null ? "retorno " + brl(b.retorno) : "pode voltar " + brl(b.valor * b.odd)}</span></div></div>`;
-  }).join("");
+  const count = {};
+  BETS.forEach((b) => { count[b.apelido] = (count[b.apelido] || 0) + 1; });
+  const people = Object.keys(count).sort((a, b) => a.localeCompare(b, "pt-BR", { sensitivity: "base" }));
+  if (betsUI.quem && !count[betsUI.quem]) betsUI.quem = "";
+  const mine = BETS.filter((b) => !betsUI.quem || b.apelido === betsUI.quem);
+  const abertas = mine.filter((b) => b.status === "confirmada"), fechadas = mine.filter((b) => b.status !== "confirmada");
+  const list = (betsUI.st === "abertas" ? abertas : betsUI.st === "encerradas" ? fechadas : mine).slice();
+  const mom = (b) => { const l = live(b); return l ? l.cashout / b.valor : b.status === "ganhou" ? 99 : b.status === "perdeu" ? -1 : 1; };
+  const order = {
+    recentes: (a, b) => Date.parse(b.criada_em) - Date.parse(a.criada_em), melhor: (a, b) => mom(b) - mom(a), pior: (a, b) => mom(a) - mom(b),
+    retorno: (a, b) => b.valor * b.odd - a.valor * a.odd, valor: (a, b) => b.valor - a.valor,
+  };
+  list.sort(order[betsUI.ord] || order.recentes);
+
+  const sum = (xs, f) => xs.reduce((a, b) => a + f(b), 0);
+  const stake = sum(abertas, (b) => b.valor), pot = sum(abertas, (b) => b.valor * b.odd);
+  const comLive = abertas.filter(live), cash = sum(comLive, (b) => live(b).cashout), dCash = cash - sum(comLive, (b) => b.valor);
+  const liq = sum(fechadas.filter((b) => b.status === "ganhou" || b.status === "perdeu"), (b) => b.retorno - b.valor);
+  const chip = (v, label, n) => `<button class="chip${betsUI.quem === v ? " on" : ""}" data-quem="${esc(v)}">${esc(label)}<i>${n}</i></button>`;
+  const seg = (v, label, n) => `<button data-st="${v}" class="${betsUI.st === v ? "on" : ""}">${label} <i>${n}</i></button>`;
+  const opt = (v, label) => `<option value="${v}"${betsUI.ord === v ? " selected" : ""}>${label}</option>`;
+
+  el.innerHTML =
+    `<div class="chips" role="group" aria-label="Filtrar por pessoa">${chip("", "Todos", BETS.length)}${people.map((p) => chip(p, p, count[p])).join("")}</div>` +
+    `<h2>${betsUI.quem ? "Apostas de " + esc(betsUI.quem) : "Todas as apostas"}</h2>` +
+    `<div class="tiles"><div class="tile"><small>Em aberto</small><b>${brl(stake)}</b><i>${abertas.length} ${abertas.length === 1 ? "aposta" : "apostas"}</i></div>` +
+    `<div class="tile"><small>Pode voltar</small><b>${brl(pot)}</b><i>se tudo bater</i></div>` +
+    `<div class="tile"><small>Encerrar hoje*</small><b>${comLive.length ? brl(cash) : "–"}</b><i class="${cls(dCash)}">${comLive.length ? sig(dCash) + " sobre o apostado" : "sem apostas abertas"}</i></div>` +
+    `<div class="tile"><small>Já liquidado</small><b class="${cls(liq)}">${fechadas.length ? sig(liq) : "–"}</b><i>${fechadas.length} ${fechadas.length === 1 ? "encerrada" : "encerradas"}</i></div></div>` +
+    `<div class="toolbar"><div class="seg mini">${seg("abertas", "Abertas", abertas.length)}${seg("encerradas", "Encerradas", fechadas.length)}${seg("todas", "Todas", mine.length)}</div>` +
+    `<select id="ord" aria-label="Ordenar apostas">${opt("recentes", "Mais recentes")}${opt("melhor", "Melhor momento")}${opt("pior", "Pior momento")}${opt("retorno", "Maior retorno possível")}${opt("valor", "Maior valor apostado")}</select></div>` +
+    (list.length ? list.map(betCard).join("") : '<div class="empty">Nenhuma aposta neste filtro.</div>') +
+    `<details class="help"><summary>Como ler esta tela</summary><ul>` +
+    `<li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
+    `<li><b>Projeção</b>: a projeção atual do Sleeper para o que a aposta precisa, já somando os pontos de quem jogou. Na barra, a parte escura é o que já foi feito, a clara é o que falta e o risco é a sua linha. Bolinha verde: hoje a projeção está do seu lado. As odds usam metade projeção e metade média da temporada, então nem sempre andam igual à projeção.</li>` +
+    `<li><b>Chance hoje</b>: probabilidade de a aposta inteira bater, pelo mesmo modelo que gera as odds.</li>` +
+    `<li><b>*Encerrar hoje</b>: quanto a casa pagaria para encerrar a aposta agora (valor apostado × sua odd ÷ odd de hoje). Aposta que não mexeu vale o que você apostou. É só uma referência para saber como você está: não dá para encerrar de verdade.</li>` +
+    `</ul><p class="note">Atualizado junto com as odds${ODDS.live ? "; com jogo em andamento, os números mudam só depois que ele acaba" : ""}.</p></details>`;
 }
 function renderBoard() {
   const el = $("#tab-placar");
@@ -200,8 +282,6 @@ function renderBoard() {
   const row = (k) => (tab[k] = tab[k] || { open: 0, pot: 0, total: 0, r: {} });
   openBets.forEach((b) => { const t = row(b.apelido); t.open += b.valor; t.pot += b.valor * b.odd; });
   settled.forEach((b) => { const t = row(b.apelido), d = b.retorno - b.valor; t.total += d; t.r[b.rodada] = (t.r[b.rodada] || 0) + d; });
-  const cls = (x) => (x > 0 ? "pos" : x < 0 ? "neg" : "");
-  const sig = (x) => (x > 0 ? "+" : x < 0 ? "−" : "") + num(Math.abs(x));
   const casa = { total: 0, r: {} };
   Object.values(tab).forEach((t) => { casa.total -= t.total; rounds.forEach((r) => { casa.r[r] = (casa.r[r] || 0) - (t.r[r] || 0); }); });
   const line = (name, t, strong) => `<tr><td>${strong ? "<b>" + esc(name) + "</b>" : esc(name)}</td>` +
@@ -241,6 +321,15 @@ document.addEventListener("click", (e) => {
     ["odds", "apostas", "placar"].forEach((t) => { $("#tab-" + t).hidden = t !== tab.dataset.tab; });
     return window.scrollTo(0, 0);
   }
+  const quem = e.target.closest("[data-quem]"), st = e.target.closest("[data-st]");
+  if (quem || st) {
+    if (quem) betsUI.quem = quem.dataset.quem; else betsUI.st = st.dataset.st;
+    localStorage.setItem("fdh-apostas", JSON.stringify(betsUI));
+    const x = quem ? $(".chips").scrollLeft : 0;
+    renderBets();
+    if (quem) $(".chips").scrollLeft = x;
+    return;
+  }
   const tipo = e.target.closest("#tipo button");
   if (tipo) { slip.tipo = tipo.dataset.tipo; return renderSlip(); }
   if (e.target.id === "slip-bar") { $("#sheet").hidden = false; return; }
@@ -261,6 +350,9 @@ function applyTheme(t) {
 }
 applyTheme(document.documentElement.dataset.theme || "dark");
 $("#theme").addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+document.addEventListener("change", (e) => {
+  if (e.target.id === "ord") { betsUI.ord = e.target.value; localStorage.setItem("fdh-apostas", JSON.stringify(betsUI)); renderBets(); }
+});
 $("#apelido").value = slip.apelido; $("#valor").value = slip.valor;
 $("#apelido").addEventListener("input", (e) => { slip.apelido = e.target.value; renderSlip(); });
 $("#pin").value = slip.pin || "";
