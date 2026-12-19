@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-18T23:29:31Z",
+ "updated_at": "2026-12-19T02:35:46Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -7,18 +7,18 @@
   "1": {
    "name": "milhaggi",
    "seed": 7,
-   "exp": 105.4,
+   "exp": 105.3,
    "feito": 0,
    "jogaram": 0,
    "faltam": 8,
-   "exp_escalado": 104.7,
+   "exp_escalado": 104.4,
    "starters": [
     {
      "id": "11560",
      "name": "Caleb Williams",
      "pos": "QB",
      "team": "CHI",
-     "proj": 18.4,
+     "proj": 18.2,
      "flag": null,
      "status": null,
      "manual": false,
@@ -120,7 +120,7 @@
    "manuais": [
     "D'Andre Swift 15,0"
    ],
-   "proj": 107.0
+   "proj": 106.8
   },
   "2": {
    "name": "davidmharari",
@@ -136,7 +136,7 @@
      "name": "Josh Allen",
      "pos": "QB",
      "team": "BUF",
-     "proj": 22.9,
+     "proj": 23.0,
      "flag": null,
      "status": null,
      "manual": false,
@@ -172,7 +172,7 @@
      "name": "Luther Burden III",
      "pos": "WR",
      "team": "CHI",
-     "proj": 11.6,
+     "proj": 11.5,
      "flag": null,
      "status": null,
      "manual": false,
@@ -249,7 +249,7 @@
    "feito": 0,
    "jogaram": 0,
    "faltam": 8,
-   "exp_escalado": 119.6,
+   "exp_escalado": 119.7,
    "starters": [
     {
      "id": "9228",
@@ -292,7 +292,7 @@
      "name": "Jaxon Smith-Njigba",
      "pos": "WR",
      "team": "SEA",
-     "proj": 20.4,
+     "proj": 20.5,
      "flag": null,
      "status": null,
      "manual": false,
@@ -358,7 +358,7 @@
     "DeVonta Smith"
    ],
    "manuais": [],
-   "proj": 122.5
+   "proj": 122.6
   },
   "4": {
    "name": "henrihara",
@@ -475,11 +475,11 @@
   "5": {
    "name": "betomansur",
    "seed": 4,
-   "exp": 110.6,
+   "exp": 110.7,
    "feito": 0,
    "jogaram": 0,
    "faltam": 8,
-   "exp_escalado": 117.1,
+   "exp_escalado": 117.2,
    "starters": [
     {
      "id": "6770",
@@ -498,7 +498,7 @@
      "name": "James Cook III",
      "pos": "RB",
      "team": "BUF",
-     "proj": 18.6,
+     "proj": 18.7,
      "flag": null,
      "status": null,
      "manual": false,
@@ -586,7 +586,7 @@
     "T.J. Hockenson"
    ],
    "manuais": [],
-   "proj": 117.2
+   "proj": 117.3
   },
   "6": {
    "name": "fredades",
@@ -709,11 +709,11 @@
   "7": {
    "name": "urimus",
    "seed": 1,
-   "exp": 124.3,
+   "exp": 123.9,
    "feito": 47.28,
    "jogaram": 2,
    "faltam": 6,
-   "exp_escalado": 126.7,
+   "exp_escalado": 126.1,
    "starters": [
     {
      "id": "8183",
@@ -792,7 +792,7 @@
      "name": "Zach Charbonnet",
      "pos": "RB",
      "team": "SEA",
-     "proj": 14.0,
+     "proj": 13.4,
      "flag": null,
      "status": "Questionable",
      "manual": false,
@@ -820,16 +820,16 @@
     "Khalil Shakir"
    ],
    "manuais": [],
-   "proj": 127.4
+   "proj": 126.8
   },
   "8": {
    "name": "oscarteiman",
    "seed": 3,
-   "exp": 102.4,
+   "exp": 102.5,
    "feito": 0,
    "jogaram": 0,
    "faltam": 8,
-   "exp_escalado": 102.9,
+   "exp_escalado": 103.0,
    "starters": [
     {
      "id": "3294",
@@ -884,7 +884,7 @@
      "name": "DJ Moore",
      "pos": "WR",
      "team": "BUF",
-     "proj": 12.1,
+     "proj": 12.2,
      "flag": null,
      "status": null,
      "manual": false,
@@ -932,16 +932,16 @@
    "entram": [],
    "saem": [],
    "manuais": [],
-   "proj": 102.9
+   "proj": 103.0
   },
   "9": {
    "name": "HerbertthePervert3",
    "seed": 10,
-   "exp": 100.1,
+   "exp": 100.0,
    "feito": 0,
    "jogaram": 0,
    "faltam": 8,
-   "exp_escalado": 102.3,
+   "exp_escalado": 102.2,
    "starters": [
     {
      "id": "4046",
@@ -1020,7 +1020,7 @@
      "name": "Rome Odunze",
      "pos": "WR",
      "team": "CHI",
-     "proj": 11.9,
+     "proj": 11.8,
      "flag": null,
      "status": null,
      "manual": false,
@@ -1050,7 +1050,7 @@
     "Ollie Gordon II"
    ],
    "manuais": [],
-   "proj": 105.9
+   "proj": 105.8
   },
   "10": {
    "name": "raydiwan",
@@ -1180,7 +1180,7 @@
     {
      "id": "ml:15:5:6:5",
      "label": "betomansur",
-     "p": 0.7421,
+     "p": 0.7426,
      "teams": [
       5,
       6
@@ -1194,7 +1194,7 @@
     {
      "id": "ml:15:5:6:6",
      "label": "fredades",
-     "p": 0.2579,
+     "p": 0.2574,
      "teams": [
       5,
       6
@@ -1202,8 +1202,8 @@
      "groups": [
       "g:15:5:6"
      ],
-     "odd": 4.15,
-     "prev": 3.9
+     "odd": 4.16,
+     "prev": 4.15
     }
    ],
    "open": true
@@ -1220,7 +1220,7 @@
     {
      "id": "hc:15:5:6:5:-19.5",
      "label": "betomansur −19,5",
-     "p": 0.5008,
+     "p": 0.5015,
      "teams": [
       5,
       6
@@ -1234,7 +1234,7 @@
     {
      "id": "hc:15:5:6:6:+19.5",
      "label": "fredades +19,5",
-     "p": 0.4992,
+     "p": 0.4985,
      "teams": [
       5,
       6
@@ -1260,7 +1260,7 @@
     {
      "id": "tot:15:5:6:o:201.5",
      "label": "Over 201,5",
-     "p": 0.4998,
+     "p": 0.5004,
      "teams": [
       5,
       6
@@ -1274,7 +1274,7 @@
     {
      "id": "tot:15:5:6:u:201.5",
      "label": "Under 201,5",
-     "p": 0.5002,
+     "p": 0.4996,
      "teams": [
       5,
       6
@@ -1300,7 +1300,7 @@
     {
      "id": "mg:15:5:6:0-10",
      "label": "Até 10",
-     "p": 0.2133,
+     "p": 0.213,
      "teams": [
       5,
       6
@@ -1314,7 +1314,7 @@
     {
      "id": "mg:15:5:6:10-25",
      "label": "De 10 a 25",
-     "p": 0.2896,
+     "p": 0.2894,
      "teams": [
       5,
       6
@@ -1328,7 +1328,7 @@
     {
      "id": "mg:15:5:6:25-40",
      "label": "De 25 a 40",
-     "p": 0.2239,
+     "p": 0.224,
      "teams": [
       5,
       6
@@ -1342,7 +1342,7 @@
     {
      "id": "mg:15:5:6:40-",
      "label": "Mais de 40",
-     "p": 0.2732,
+     "p": 0.2736,
      "teams": [
       5,
       6
@@ -1350,8 +1350,8 @@
      "groups": [
       "g:15:5:6"
      ],
-     "odd": 3.65,
-     "prev": 3.8
+     "odd": 3.64,
+     "prev": 3.65
     }
    ],
    "open": true
@@ -1368,7 +1368,7 @@
     {
      "id": "ml:15:3:1:3",
      "label": "CoringasDoDudi",
-     "p": 0.6264,
+     "p": 0.6283,
      "teams": [
       3,
       1
@@ -1376,13 +1376,13 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.41,
-     "prev": 1.39
+     "odd": 1.4,
+     "prev": 1.41
     },
     {
      "id": "ml:15:3:1:1",
      "label": "milhaggi",
-     "p": 0.3736,
+     "p": 0.3717,
      "teams": [
       3,
       1
@@ -1390,8 +1390,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 2.68,
-     "prev": 2.74
+     "odd": 2.69,
+     "prev": 2.68
     }
    ],
    "open": true
@@ -1408,7 +1408,7 @@
     {
      "id": "hc:15:3:1:3:-10.5",
      "label": "CoringasDoDudi −10,5",
-     "p": 0.4947,
+     "p": 0.4968,
      "teams": [
       3,
       1
@@ -1416,13 +1416,13 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.87,
-     "prev": 1.84
+     "odd": 1.86,
+     "prev": 1.87
     },
     {
      "id": "hc:15:3:1:1:+10.5",
      "label": "milhaggi +10,5",
-     "p": 0.5053,
+     "p": 0.5032,
      "teams": [
       3,
       1
@@ -1430,8 +1430,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.83,
-     "prev": 1.86
+     "odd": 1.84,
+     "prev": 1.83
     }
    ],
    "open": true
@@ -1448,7 +1448,7 @@
     {
      "id": "tot:15:3:1:o:220.5",
      "label": "Over 220,5",
-     "p": 0.5052,
+     "p": 0.5045,
      "teams": [
       3,
       1
@@ -1462,7 +1462,7 @@
     {
      "id": "tot:15:3:1:u:220.5",
      "label": "Under 220,5",
-     "p": 0.4948,
+     "p": 0.4955,
      "teams": [
       3,
       1
@@ -1470,8 +1470,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 1.91,
-     "prev": null
+     "odd": 1.9,
+     "prev": 1.91
     }
    ],
    "open": true
@@ -1488,7 +1488,7 @@
     {
      "id": "mg:15:3:1:0-10",
      "label": "Até 10",
-     "p": 0.2392,
+     "p": 0.239,
      "teams": [
       3,
       1
@@ -1502,7 +1502,7 @@
     {
      "id": "mg:15:3:1:10-25",
      "label": "De 10 a 25",
-     "p": 0.3154,
+     "p": 0.315,
      "teams": [
       3,
       1
@@ -1530,7 +1530,7 @@
     {
      "id": "mg:15:3:1:40-",
      "label": "Mais de 40",
-     "p": 0.2226,
+     "p": 0.2232,
      "teams": [
       3,
       1
@@ -1538,8 +1538,8 @@
      "groups": [
       "g:15:3:1"
      ],
-     "odd": 4.34,
-     "prev": 4.28
+     "odd": 4.33,
+     "prev": 4.34
     }
    ],
    "open": true
@@ -1554,25 +1554,25 @@
    "closes_at": "2026-12-19T22:00:00Z",
    "sels": [
     {
-     "id": "pts:15:7:o:124.5",
-     "label": "Over 124,5",
-     "p": 0.4965,
+     "id": "pts:15:7:o:123.5",
+     "label": "Over 123,5",
+     "p": 0.5098,
      "teams": [
       7
      ],
      "groups": [],
-     "odd": 1.84,
+     "odd": 1.79,
      "prev": null
     },
     {
-     "id": "pts:15:7:u:124.5",
-     "label": "Under 124,5",
-     "p": 0.5035,
+     "id": "pts:15:7:u:123.5",
+     "label": "Under 123,5",
+     "p": 0.4902,
      "teams": [
       7
      ],
      "groups": [],
-     "odd": 1.85,
+     "odd": 1.9,
      "prev": null
     }
    ],
@@ -1624,7 +1624,7 @@
     {
      "id": "pts:15:8:o:102.5",
      "label": "Over 102,5",
-     "p": 0.4979,
+     "p": 0.4988,
      "teams": [
       8
      ],
@@ -1635,7 +1635,7 @@
     {
      "id": "pts:15:8:u:102.5",
      "label": "Under 102,5",
-     "p": 0.5021,
+     "p": 0.5012,
      "teams": [
       8
      ],
@@ -1658,7 +1658,7 @@
     {
      "id": "pts:15:5:o:110.5",
      "label": "Over 110,5",
-     "p": 0.5005,
+     "p": 0.5013,
      "teams": [
       5
      ],
@@ -1669,13 +1669,13 @@
     {
      "id": "pts:15:5:u:110.5",
      "label": "Under 110,5",
-     "p": 0.4995,
+     "p": 0.4987,
      "teams": [
       5
      ],
      "groups": [],
-     "odd": 1.84,
-     "prev": null
+     "odd": 1.85,
+     "prev": 1.84
     }
    ],
    "open": true
@@ -1726,7 +1726,7 @@
     {
      "id": "pts:15:3:o:115.5",
      "label": "Over 115,5",
-     "p": 0.4996,
+     "p": 0.5005,
      "teams": [
       3
      ],
@@ -1737,13 +1737,13 @@
     {
      "id": "pts:15:3:u:115.5",
      "label": "Under 115,5",
-     "p": 0.5004,
+     "p": 0.4995,
      "teams": [
       3
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": null
+     "odd": 1.86,
+     "prev": 1.85
     }
    ],
    "open": true
@@ -1760,18 +1760,18 @@
     {
      "id": "pts:15:1:o:105.5",
      "label": "Over 105,5",
-     "p": 0.4983,
+     "p": 0.4962,
      "teams": [
       1
      ],
      "groups": [],
-     "odd": 1.89,
-     "prev": null
+     "odd": 1.9,
+     "prev": 1.89
     },
     {
      "id": "pts:15:1:u:105.5",
      "label": "Under 105,5",
-     "p": 0.5017,
+     "p": 0.5038,
      "teams": [
       1
      ],
@@ -1862,7 +1862,7 @@
     {
      "id": "pts:15:9:o:100.5",
      "label": "Over 100,5",
-     "p": 0.4929,
+     "p": 0.4919,
      "teams": [
       9
      ],
@@ -1873,7 +1873,7 @@
     {
      "id": "pts:15:9:u:100.5",
      "label": "Under 100,5",
-     "p": 0.5071,
+     "p": 0.5081,
      "teams": [
       9
      ],
@@ -1896,132 +1896,132 @@
     {
      "id": "hi:15:7",
      "label": "urimus",
-     "p": 0.266,
+     "p": 0.2601,
      "teams": [
       7
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 3.42,
-     "prev": 3.65
+     "odd": 3.5,
+     "prev": 3.42
     },
     {
      "id": "hi:15:2",
      "label": "davidmharari",
-     "p": 0.1284,
+     "p": 0.1292,
      "teams": [
       2
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 8.34,
-     "prev": 7.6
+     "odd": 8.28,
+     "prev": 8.34
     },
     {
      "id": "hi:15:8",
      "label": "oscarteiman",
-     "p": 0.0628,
+     "p": 0.0636,
      "teams": [
       8
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 20.42,
-     "prev": 17.61
+     "odd": 20.04,
+     "prev": 20.42
     },
     {
      "id": "hi:15:5",
      "label": "betomansur",
-     "p": 0.1201,
+     "p": 0.1214,
      "teams": [
       5
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 8.37,
-     "prev": 8.22
+     "odd": 8.27,
+     "prev": 8.37
     },
     {
      "id": "hi:15:6",
      "label": "fredades",
-     "p": 0.0172,
+     "p": 0.0174,
      "teams": [
       6
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 18.08,
-     "prev": 17.07
+     "odd": 18.01,
+     "prev": 18.08
     },
     {
      "id": "hi:15:3",
      "label": "CoringasDoDudi",
-     "p": 0.1711,
+     "p": 0.1729,
      "teams": [
       3
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 4.69,
-     "prev": 4.74
+     "odd": 4.65,
+     "prev": 4.69
     },
     {
      "id": "hi:15:1",
      "label": "milhaggi",
-     "p": 0.0807,
+     "p": 0.0806,
      "teams": [
       1
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 14.63,
-     "prev": 16.06
+     "odd": 14.66,
+     "prev": 14.63
     },
     {
      "id": "hi:15:4",
      "label": "henrihara",
-     "p": 0.0647,
+     "p": 0.0652,
      "teams": [
       4
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 13.43,
-     "prev": 13.48
+     "odd": 13.33,
+     "prev": 13.43
     },
     {
      "id": "hi:15:10",
      "label": "raydiwan",
-     "p": 0.0381,
+     "p": 0.0384,
      "teams": [
       10
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 18.95,
-     "prev": 19.2
+     "odd": 18.82,
+     "prev": 18.95
     },
     {
      "id": "hi:15:9",
      "label": "HerbertthePervert3",
-     "p": 0.051,
+     "p": 0.0512,
      "teams": [
       9
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 27.61,
-     "prev": 25.57
+     "odd": 27.42,
+     "prev": 27.61
     }
    ],
    "open": true
@@ -2038,15 +2038,15 @@
     {
      "id": "lo:15:7",
      "label": "urimus",
-     "p": 0.0069,
+     "p": 0.0072,
      "teams": [
       7
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 33.66,
-     "prev": 32.59
+     "odd": 33.36,
+     "prev": 33.66
     },
     {
      "id": "lo:15:2",
@@ -2058,52 +2058,52 @@
      "groups": [
       "lo:15"
      ],
-     "odd": 26.74,
-     "prev": 29.27
+     "odd": 26.73,
+     "prev": 26.74
     },
     {
      "id": "lo:15:8",
      "label": "oscarteiman",
-     "p": 0.119,
+     "p": 0.1184,
      "teams": [
       8
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 9.61,
-     "prev": 10.34
+     "odd": 9.67,
+     "prev": 9.61
     },
     {
      "id": "lo:15:5",
      "label": "betomansur",
-     "p": 0.0626,
+     "p": 0.0623,
      "teams": [
       5
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 23.19,
-     "prev": 22.29
+     "odd": 23.37,
+     "prev": 23.19
     },
     {
      "id": "lo:15:6",
      "label": "fredades",
-     "p": 0.2509,
+     "p": 0.2507,
      "teams": [
       6
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 4.05,
-     "prev": 4.36
+     "odd": 4.06,
+     "prev": 4.05
     },
     {
      "id": "lo:15:3",
      "label": "CoringasDoDudi",
-     "p": 0.0404,
+     "p": 0.0402,
      "teams": [
       3
      ],
@@ -2116,15 +2116,15 @@
     {
      "id": "lo:15:1",
      "label": "milhaggi",
-     "p": 0.0937,
+     "p": 0.0944,
      "teams": [
       1
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 8.68,
-     "prev": 7.91
+     "odd": 8.62,
+     "prev": 8.68
     },
     {
      "id": "lo:15:4",
@@ -2142,7 +2142,7 @@
     {
      "id": "lo:15:10",
      "label": "raydiwan",
-     "p": 0.1376,
+     "p": 0.1374,
      "teams": [
       10
      ],
@@ -2155,15 +2155,15 @@
     {
      "id": "lo:15:9",
      "label": "HerbertthePervert3",
-     "p": 0.1421,
+     "p": 0.1426,
      "teams": [
       9
      ],
      "groups": [
       "lo:15"
      ],
-     "odd": 5.34,
-     "prev": 5.37
+     "odd": 5.33,
+     "prev": 5.34
     }
    ],
    "open": true
@@ -2219,7 +2219,7 @@
     {
      "id": "champ:5",
      "label": "betomansur",
-     "p": 0.1374,
+     "p": 0.1375,
      "teams": [
       5
      ],
@@ -2239,8 +2239,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 21.17,
-     "prev": 20.34
+     "odd": 21.21,
+     "prev": 21.17
     }
    ],
    "open": true
@@ -2296,28 +2296,28 @@
     {
      "id": "final:5",
      "label": "betomansur",
-     "p": 0.2933,
+     "p": 0.2936,
      "teams": [
       5
      ],
      "groups": [
       "lt:playoff"
      ],
-     "odd": 3.36,
-     "prev": 3.42
+     "odd": 3.35,
+     "prev": 3.36
     },
     {
      "id": "final:6",
      "label": "fredades",
-     "p": 0.0829,
+     "p": 0.0828,
      "teams": [
       6
      ],
      "groups": [
       "lt:playoff"
      ],
-     "odd": 8.5,
-     "prev": 8.16
+     "odd": 8.52,
+     "prev": 8.5
     }
    ],
    "open": true
@@ -2334,7 +2334,7 @@
     {
      "id": "third:7",
      "label": "urimus",
-     "p": 0.2214,
+     "p": 0.2215,
      "teams": [
       7
      ],
@@ -2373,7 +2373,7 @@
     {
      "id": "third:5",
      "label": "betomansur",
-     "p": 0.2175,
+     "p": 0.2176,
      "teams": [
       5
      ],
@@ -2386,15 +2386,15 @@
     {
      "id": "third:6",
      "label": "fredades",
-     "p": 0.0712,
+     "p": 0.0711,
      "teams": [
       6
      ],
      "groups": [
       "lt:playoff"
      ],
-     "odd": 16.49,
-     "prev": 15.47
+     "odd": 16.53,
+     "prev": 16.49
     }
    ],
    "open": true
@@ -2439,7 +2439,7 @@
     {
      "id": "exact:2-5",
      "label": "davidmharari x betomansur",
-     "p": 0.1764,
+     "p": 0.1765,
      "teams": [
       2,
       5
@@ -2447,13 +2447,13 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 5.47,
-     "prev": 5.58
+     "odd": 5.46,
+     "prev": 5.47
     },
     {
      "id": "exact:5-8",
      "label": "oscarteiman x betomansur",
-     "p": 0.1169,
+     "p": 0.117,
      "teams": [
       5,
       8
@@ -2461,13 +2461,13 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 8.96,
-     "prev": 9.16
+     "odd": 8.95,
+     "prev": 8.96
     },
     {
      "id": "exact:2-6",
      "label": "davidmharari x fredades",
-     "p": 0.0498,
+     "p": 0.0497,
      "teams": [
       2,
       6
@@ -2475,8 +2475,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 25.62,
-     "prev": 23.85
+     "odd": 25.68,
+     "prev": 25.62
     },
     {
      "id": "exact:6-8",
@@ -2489,8 +2489,8 @@
      "groups": [
       "lt:playoff"
      ],
-     "odd": 12.65,
-     "prev": 12.33
+     "odd": 12.66,
+     "prev": 12.65
     }
    ],
    "open": true
@@ -2507,33 +2507,33 @@
     {
      "id": "tloser:3",
      "label": "CoringasDoDudi",
-     "p": 0.0437,
+     "p": 0.0434,
      "teams": [
       3
      ],
      "groups": [
       "lt:toilet"
      ],
-     "odd": 19.76,
-     "prev": 20.14
+     "odd": 19.87,
+     "prev": 19.76
     },
     {
      "id": "tloser:1",
      "label": "milhaggi",
-     "p": 0.1012,
+     "p": 0.1014,
      "teams": [
       1
      ],
      "groups": [
       "lt:toilet"
      ],
-     "odd": 6.83,
-     "prev": 6.77
+     "odd": 6.82,
+     "prev": 6.83
     },
     {
      "id": "tloser:4",
      "label": "henrihara",
-     "p": 0.1929,
+     "p": 0.193,
      "teams": [
       4
      ],
@@ -2559,7 +2559,7 @@
     {
      "id": "tloser:9",
      "label": "HerbertthePervert3",
-     "p": 0.3491,
+     "p": 0.349,
      "teams": [
       9
      ],
@@ -2584,28 +2584,28 @@
     {
      "id": "tfinal:3",
      "label": "CoringasDoDudi",
-     "p": 0.1215,
+     "p": 0.1209,
      "teams": [
       3
      ],
      "groups": [
       "lt:toilet"
      ],
-     "odd": 6.87,
-     "prev": 7.0
+     "odd": 6.9,
+     "prev": 6.87
     },
     {
      "id": "tfinal:1",
      "label": "milhaggi",
-     "p": 0.2383,
+     "p": 0.2391,
      "teams": [
       1
      ],
      "groups": [
       "lt:toilet"
      ],
-     "odd": 3.75,
-     "prev": 3.7
+     "odd": 3.74,
+     "prev": 3.75
     },
     {
      "id": "tfinal:4",
@@ -2636,15 +2636,15 @@
     {
      "id": "tfinal:9",
      "label": "HerbertthePervert3",
-     "p": 0.6401,
+     "p": 0.64,
      "teams": [
       9
      ],
      "groups": [
       "lt:toilet"
      ],
-     "odd": 1.46,
-     "prev": 1.47
+     "odd": 1.47,
+     "prev": 1.46
     }
    ],
    "open": true
@@ -2661,7 +2661,7 @@
     {
      "id": "texact:9-10",
      "label": "raydiwan x HerbertthePervert3",
-     "p": 0.3713,
+     "p": 0.3712,
      "teams": [
       9,
       10
@@ -2669,13 +2669,13 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 2.16,
-     "prev": 2.17
+     "odd": 2.17,
+     "prev": 2.16
     },
     {
      "id": "texact:4-9",
      "label": "henrihara x HerbertthePervert3",
-     "p": 0.2689,
+     "p": 0.2688,
      "teams": [
       4,
       9
@@ -2689,7 +2689,7 @@
     {
      "id": "texact:1-10",
      "label": "milhaggi x raydiwan",
-     "p": 0.1381,
+     "p": 0.1385,
      "teams": [
       1,
       10
@@ -2697,13 +2697,13 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 7.56,
-     "prev": 7.45
+     "odd": 7.53,
+     "prev": 7.56
     },
     {
      "id": "texact:1-4",
      "label": "milhaggi x henrihara",
-     "p": 0.1003,
+     "p": 0.1006,
      "teams": [
       1,
       4
@@ -2711,13 +2711,13 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 7.56,
-     "prev": 7.48
+     "odd": 7.54,
+     "prev": 7.56
     },
     {
      "id": "texact:3-10",
      "label": "CoringasDoDudi x raydiwan",
-     "p": 0.0707,
+     "p": 0.0703,
      "teams": [
       3,
       10
@@ -2725,13 +2725,13 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 19.42,
-     "prev": 20.03
+     "odd": 19.57,
+     "prev": 19.42
     },
     {
      "id": "texact:3-4",
      "label": "CoringasDoDudi x henrihara",
-     "p": 0.0509,
+     "p": 0.0506,
      "teams": [
       3,
       4
@@ -2739,8 +2739,8 @@
      "groups": [
       "lt:toilet"
      ],
-     "odd": 26.57,
-     "prev": 27.44
+     "odd": 26.78,
+     "prev": 26.57
     }
    ],
    "open": true
@@ -2757,24 +2757,24 @@
     {
      "id": "sp:any_ge:15:140:y",
      "label": "Sim",
-     "p": 0.5371,
+     "p": 0.5337,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 1.78,
-     "prev": 1.89
+     "odd": 1.79,
+     "prev": 1.78
     },
     {
      "id": "sp:any_ge:15:140:n",
      "label": "Não",
-     "p": 0.4629,
+     "p": 0.4663,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 1.92,
-     "prev": 1.81
+     "odd": 1.91,
+     "prev": 1.92
     }
    ],
    "open": true
@@ -2791,24 +2791,24 @@
     {
      "id": "sp:any_ge:15:150:y",
      "label": "Sim",
-     "p": 0.2517,
+     "p": 0.249,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 3.71,
-     "prev": 4.06
+     "odd": 3.75,
+     "prev": 3.71
     },
     {
      "id": "sp:any_ge:15:150:n",
      "label": "Não",
-     "p": 0.7483,
+     "p": 0.751,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 1.23,
-     "prev": 1.19
+     "odd": 1.22,
+     "prev": 1.23
     }
    ],
    "open": true
@@ -2825,7 +2825,7 @@
     {
      "id": "sp:any_lt:15:70:y",
      "label": "Sim",
-     "p": 0.4517,
+     "p": 0.452,
      "teams": [
       "*"
      ],
@@ -2836,7 +2836,7 @@
     {
      "id": "sp:any_lt:15:70:n",
      "label": "Não",
-     "p": 0.5483,
+     "p": 0.548,
      "teams": [
       "*"
      ],
@@ -2859,18 +2859,18 @@
     {
      "id": "sp:any_lt:15:60:y",
      "label": "Sim",
-     "p": 0.1977,
+     "p": 0.1979,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 4.68,
-     "prev": 4.54
+     "odd": 4.67,
+     "prev": 4.68
     },
     {
      "id": "sp:any_lt:15:60:n",
      "label": "Não",
-     "p": 0.8023,
+     "p": 0.8021,
      "teams": [
       "*"
      ],
@@ -2893,18 +2893,18 @@
     {
      "id": "sp:toilet_gt_playoff:15:y",
      "label": "Sim",
-     "p": 0.6261,
+     "p": 0.6256,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 1.52,
-     "prev": 1.56
+     "odd": 1.53,
+     "prev": 1.52
     },
     {
      "id": "sp:toilet_gt_playoff:15:n",
      "label": "Não",
-     "p": 0.3739,
+     "p": 0.3744,
      "teams": [
       "*"
      ],
@@ -3029,7 +3029,7 @@
     {
      "id": "sp:champ_final_ge:120:y",
      "label": "Sim",
-     "p": 0.4996,
+     "p": 0.4995,
      "teams": [
       "*"
      ],
@@ -3040,7 +3040,7 @@
     {
      "id": "sp:champ_final_ge:120:n",
      "label": "Não",
-     "p": 0.5004,
+     "p": 0.5005,
      "teams": [
       "*"
      ],
@@ -3063,7 +3063,7 @@
     {
      "id": "sp:tloser_final_lt:80:y",
      "label": "Sim",
-     "p": 0.377,
+     "p": 0.3769,
      "teams": [
       "*"
      ],
@@ -3074,7 +3074,7 @@
     {
      "id": "sp:tloser_final_lt:80:n",
      "label": "Não",
-     "p": 0.623,
+     "p": 0.6231,
      "teams": [
       "*"
      ],
@@ -3192,7 +3192,7 @@
    "cashout": 5.43,
    "legs": [
     {
-     "p": 0.1764,
+     "p": 0.1765,
      "odd": 5.24,
      "proj": null
     },
@@ -3204,9 +3204,9 @@
    ]
   },
   "B002": {
-   "p": 0.2809,
+   "p": 0.2818,
    "odd": 3.03,
-   "cashout": 16.46,
+   "cashout": 16.52,
    "legs": [
     {
      "p": 0.6046,
@@ -3224,15 +3224,15 @@
      }
     },
     {
-     "p": 0.4657,
+     "p": 0.4673,
      "odd": 1.98,
      "proj": {
-      "txt": "Projeção: 107,0",
+      "txt": "Projeção: 106,8",
       "need": "precisa ficar abaixo de 103,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 107.0,
+       "val": 106.8,
        "line": 103.5,
        "done": 0.0
       }
@@ -3241,25 +3241,25 @@
    ]
   },
   "B003": {
-   "p": 0.0675,
+   "p": 0.0674,
    "odd": 12.72,
-   "cashout": 4.71,
+   "cashout": 4.7,
    "legs": [
     {
-     "p": 0.2133,
+     "p": 0.213,
      "odd": 4.34,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar abaixo de 10",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.3154,
+     "p": 0.315,
      "odd": 2.93,
      "proj": {
-      "txt": "Projeção: diferença de 15,5 pontos",
+      "txt": "Projeção: diferença de 15,8 pontos",
       "need": "precisa ficar entre 10 e 25",
       "ok": true,
       "final": false
@@ -3280,32 +3280,32 @@
    ]
   },
   "B007": {
-   "p": 0.3491,
+   "p": 0.349,
    "odd": 2.65,
    "cashout": 48.06,
    "legs": [
     {
-     "p": 0.3491,
+     "p": 0.349,
      "odd": 2.65,
      "proj": null
     }
    ]
   },
   "B009": {
-   "p": 0.2508,
+   "p": 0.2504,
    "odd": 3.4,
-   "cashout": 5.15,
+   "cashout": 5.14,
    "legs": [
     {
-     "p": 0.4843,
+     "p": 0.4835,
      "odd": 1.91,
      "proj": {
-      "txt": "Projeção: 102,9",
+      "txt": "Projeção: 103,0",
       "need": "precisa ficar abaixo de 101,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 102.9,
+       "val": 103.0,
        "line": 101.5,
        "done": 0.0
       }
@@ -3329,30 +3329,30 @@
    ]
   },
   "B010": {
-   "p": 0.2106,
-   "odd": 4.03,
-   "cashout": 17.46,
+   "p": 0.2093,
+   "odd": 4.08,
+   "cashout": 17.35,
    "legs": [
     {
-     "p": 0.3736,
-     "odd": 2.47,
+     "p": 0.3717,
+     "odd": 2.49,
      "proj": {
-      "txt": "Projeção: milhaggi 107,0 x 122,5 CoringasDoDudi",
+      "txt": "Projeção: milhaggi 106,8 x 122,6 CoringasDoDudi",
       "need": "precisa vencer",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.5649,
-     "odd": 1.63,
+     "p": 0.5643,
+     "odd": 1.64,
      "proj": {
-      "txt": "Projeção do jogo: 206,5 (já fez 6,6)",
+      "txt": "Projeção do jogo: 206,6 (já fez 6,6)",
       "need": "precisa ficar abaixo de 206,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 206.5,
+       "val": 206.6,
        "line": 206.5,
        "done": 6.6
       }
@@ -3361,40 +3361,40 @@
    ]
   },
   "B011": {
-   "p": 0.129,
+   "p": 0.1298,
    "odd": 5.61,
-   "cashout": 18.03,
+   "cashout": 18.14,
    "legs": [
     {
-     "p": 0.7421,
+     "p": 0.7426,
      "odd": 1.24,
      "proj": {
-      "txt": "Projeção: betomansur 117,2 x 89,3 fredades",
+      "txt": "Projeção: betomansur 117,3 x 89,3 fredades",
       "need": "precisa vencer",
       "ok": true,
       "final": false
      }
     },
     {
-     "p": 0.6264,
+     "p": 0.6283,
      "odd": 1.47,
      "proj": {
-      "txt": "Projeção: CoringasDoDudi 122,5 x 107,0 milhaggi",
+      "txt": "Projeção: CoringasDoDudi 122,6 x 106,8 milhaggi",
       "need": "precisa vencer",
       "ok": true,
       "final": false
      }
     },
     {
-     "p": 0.5071,
+     "p": 0.5081,
      "odd": 1.82,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 100,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 100.5,
        "done": 0.0
       }
@@ -3418,15 +3418,15 @@
    ]
   },
   "B012": {
-   "p": 0.4332,
-   "odd": 2.13,
-   "cashout": 42.81,
+   "p": 0.4325,
+   "odd": 2.14,
+   "cashout": 42.74,
    "legs": [
     {
-     "p": 0.4332,
-     "odd": 2.13,
+     "p": 0.4325,
+     "odd": 2.14,
      "proj": {
-      "txt": "Projeção: fredades 89,3 x 117,2 betomansur",
+      "txt": "Projeção: fredades 89,3 x 117,3 betomansur",
       "need": "não pode perder por mais de 14,5",
       "ok": false,
       "final": false
@@ -3435,12 +3435,12 @@
    ]
   },
   "B013": {
-   "p": 0.1376,
+   "p": 0.1374,
    "odd": 6.73,
-   "cashout": 53.41,
+   "cashout": 53.36,
    "legs": [
     {
-     "p": 0.1376,
+     "p": 0.1374,
      "odd": 6.73,
      "proj": {
       "txt": "Projeção: 101,7 (já fez 13,1), hoje o 2º menor da rodada",
@@ -3464,48 +3464,48 @@
    ]
   },
   "B015": {
-   "p": 0.4629,
-   "odd": 2.0,
-   "cashout": 48.75,
+   "p": 0.4663,
+   "odd": 1.98,
+   "cashout": 49.1,
    "legs": [
     {
-     "p": 0.4629,
-     "odd": 2.0,
+     "p": 0.4663,
+     "odd": 1.98,
      "proj": null
     }
    ]
   },
   "B016": {
-   "p": 0.3739,
+   "p": 0.3744,
    "odd": 2.47,
-   "cashout": 45.02,
+   "cashout": 45.09,
    "legs": [
     {
-     "p": 0.3739,
+     "p": 0.3744,
      "odd": 2.47,
      "proj": null
     }
    ]
   },
   "B017": {
-   "p": 0.377,
+   "p": 0.3769,
    "odd": 2.45,
    "cashout": 49.87,
    "legs": [
     {
-     "p": 0.377,
+     "p": 0.3769,
      "odd": 2.45,
      "proj": null
     }
    ]
   },
   "B018": {
-   "p": 0.1374,
+   "p": 0.1375,
    "odd": 6.73,
-   "cashout": 54.84,
+   "cashout": 54.87,
    "legs": [
     {
-     "p": 0.1374,
+     "p": 0.1375,
      "odd": 6.73,
      "proj": null
     }
@@ -3513,38 +3513,38 @@
   },
   "B019": {
    "p": 0.0322,
-   "odd": 28.71,
-   "cashout": 11.89,
+   "odd": 28.79,
+   "cashout": 11.86,
    "legs": [
     {
      "p": 0.0322,
-     "odd": 28.71,
+     "odd": 28.79,
      "proj": null
     }
    ]
   },
   "B020": {
-   "p": 0.1374,
+   "p": 0.1375,
    "odd": 6.73,
-   "cashout": 16.45,
+   "cashout": 16.46,
    "legs": [
     {
-     "p": 0.1374,
+     "p": 0.1375,
      "odd": 6.73,
      "proj": null
     }
    ]
   },
   "B021": {
-   "p": 0.1421,
-   "odd": 6.51,
-   "cashout": 10.84,
+   "p": 0.1426,
+   "odd": 6.49,
+   "cashout": 10.87,
    "legs": [
     {
-     "p": 0.1421,
-     "odd": 6.51,
+     "p": 0.1426,
+     "odd": 6.49,
      "proj": {
-      "txt": "Projeção: 105,9, hoje o 4º menor da rodada",
+      "txt": "Projeção: 105,8, hoje o 4º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
@@ -3553,37 +3553,37 @@
    ]
   },
   "B022": {
-   "p": 0.623,
+   "p": 0.6231,
    "odd": 1.48,
-   "cashout": 103.62,
+   "cashout": 103.63,
    "legs": [
     {
-     "p": 0.623,
+     "p": 0.6231,
      "odd": 1.48,
      "proj": null
     }
    ]
   },
   "B023": {
-   "p": 0.0124,
-   "odd": 76.08,
-   "cashout": 4.89,
+   "p": 0.0126,
+   "odd": 74.68,
+   "cashout": 4.97,
    "legs": [
     {
-     "p": 0.1201,
-     "odd": 7.7,
+     "p": 0.1214,
+     "odd": 7.62,
      "proj": {
-      "txt": "Projeção: 117,2, hoje o 3º maior da rodada",
+      "txt": "Projeção: 117,3, hoje o 3º maior da rodada",
       "need": "precisa ser o maior",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.0937,
-     "odd": 9.88,
+     "p": 0.0944,
+     "odd": 9.8,
      "proj": {
-      "txt": "Projeção: 107,0, hoje o 5º menor da rodada",
+      "txt": "Projeção: 106,8, hoje o 5º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
@@ -3592,24 +3592,24 @@
    ]
   },
   "B024": {
-   "p": 0.1012,
-   "odd": 9.15,
-   "cashout": 15.57,
+   "p": 0.1014,
+   "odd": 9.12,
+   "cashout": 15.61,
    "legs": [
     {
-     "p": 0.1012,
-     "odd": 9.15,
+     "p": 0.1014,
+     "odd": 9.12,
      "proj": null
     }
    ]
   },
   "B025": {
-   "p": 0.5483,
+   "p": 0.548,
    "odd": 1.68,
-   "cashout": 97.7,
+   "cashout": 97.65,
    "legs": [
     {
-     "p": 0.5483,
+     "p": 0.548,
      "odd": 1.68,
      "proj": null
     }
@@ -3618,7 +3618,7 @@
   "B026": {
    "p": 0.068,
    "odd": 12.54,
-   "cashout": 11.9,
+   "cashout": 11.91,
    "legs": [
     {
      "p": 0.3132,
@@ -3626,7 +3626,7 @@
      "proj": null
     },
     {
-     "p": 0.2175,
+     "p": 0.2176,
      "odd": 4.25,
      "proj": null
     }
@@ -3650,12 +3650,12 @@
    ]
   },
   "B028": {
-   "p": 0.2175,
+   "p": 0.2176,
    "odd": 4.25,
    "cashout": 5.78,
    "legs": [
     {
-     "p": 0.2175,
+     "p": 0.2176,
      "odd": 4.25,
      "proj": null
     }
@@ -3675,19 +3675,19 @@
   },
   "B030": {
    "p": 0.0019,
-   "odd": 224.02,
-   "cashout": 9.49,
+   "odd": 225.69,
+   "cashout": 9.51,
    "legs": [
     {
-     "p": 0.5071,
+     "p": 0.5081,
      "odd": 1.82,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 100,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 100.5,
        "done": 0.0
       }
@@ -3724,30 +3724,30 @@
      }
     },
     {
-     "p": 0.4657,
+     "p": 0.4673,
      "odd": 1.98,
      "proj": {
-      "txt": "Projeção: 107,0",
+      "txt": "Projeção: 106,8",
       "need": "precisa ficar abaixo de 103,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 107.0,
+       "val": 106.8,
        "line": 103.5,
        "done": 0.0
       }
      }
     },
     {
-     "p": 0.5181,
+     "p": 0.519,
      "odd": 1.78,
      "proj": {
-      "txt": "Projeção: 122,5",
+      "txt": "Projeção: 122,6",
       "need": "precisa passar de 114,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 122.5,
+       "val": 122.6,
        "line": 114.5,
        "done": 0.0
       }
@@ -3769,45 +3769,45 @@
      }
     },
     {
-     "p": 0.4995,
+     "p": 0.4987,
      "odd": 1.85,
      "proj": {
-      "txt": "Projeção: 117,2",
+      "txt": "Projeção: 117,3",
       "need": "precisa ficar abaixo de 110,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 117.2,
+       "val": 117.3,
        "line": 110.5,
        "done": 0.0
       }
      }
     },
     {
-     "p": 0.5157,
+     "p": 0.5165,
      "odd": 1.79,
      "proj": {
-      "txt": "Projeção: 102,9",
+      "txt": "Projeção: 103,0",
       "need": "precisa passar de 101,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 102.9,
+       "val": 103.0,
        "line": 101.5,
        "done": 0.0
       }
      }
     },
     {
-     "p": 0.6899,
-     "odd": 1.34,
+     "p": 0.6823,
+     "odd": 1.35,
      "proj": {
-      "txt": "Projeção: 127,4 (já fez 47,3)",
+      "txt": "Projeção: 126,8 (já fez 47,3)",
       "need": "precisa passar de 115,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 127.4,
+       "val": 126.8,
        "line": 115.5,
        "done": 47.3
       }
@@ -3831,20 +3831,20 @@
    ]
   },
   "B031": {
-   "p": 0.2774,
+   "p": 0.2781,
    "odd": 3.08,
-   "cashout": 22.26,
+   "cashout": 22.32,
    "legs": [
     {
-     "p": 0.5071,
+     "p": 0.5081,
      "odd": 1.82,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 100,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 100.5,
        "done": 0.0
       }
@@ -3868,15 +3868,15 @@
    ]
   },
   "B032": {
-   "p": 0.2896,
+   "p": 0.2894,
    "odd": 3.19,
-   "cashout": 47.55,
+   "cashout": 47.51,
    "legs": [
     {
-     "p": 0.2896,
+     "p": 0.2894,
      "odd": 3.19,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar entre 10 e 25",
       "ok": false,
       "final": false
@@ -3885,27 +3885,27 @@
    ]
   },
   "B033": {
-   "p": 0.2214,
+   "p": 0.2215,
    "odd": 4.18,
    "cashout": 10.62,
    "legs": [
     {
-     "p": 0.2214,
+     "p": 0.2215,
      "odd": 4.18,
      "proj": null
     }
    ]
   },
   "B034": {
-   "p": 0.1169,
+   "p": 0.1168,
    "odd": 7.33,
-   "cashout": 20.01,
+   "cashout": 19.99,
    "legs": [
     {
-     "p": 0.2133,
+     "p": 0.213,
      "odd": 4.34,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar abaixo de 10",
       "ok": false,
       "final": false
@@ -3929,59 +3929,59 @@
    ]
   },
   "B035": {
-   "p": 0.0437,
-   "odd": 21.2,
-   "cashout": 7.62,
+   "p": 0.0434,
+   "odd": 21.33,
+   "cashout": 7.58,
    "legs": [
     {
-     "p": 0.0437,
-     "odd": 21.2,
+     "p": 0.0434,
+     "odd": 21.33,
      "proj": null
     }
    ]
   },
   "B036": {
-   "p": 0.5483,
+   "p": 0.548,
    "odd": 1.68,
-   "cashout": 92.37,
+   "cashout": 92.32,
    "legs": [
     {
-     "p": 0.5483,
+     "p": 0.548,
      "odd": 1.68,
      "proj": null
     }
    ]
   },
   "B037": {
-   "p": 0.2993,
-   "odd": 2.84,
-   "cashout": 35.08,
+   "p": 0.2985,
+   "odd": 2.85,
+   "cashout": 35.0,
    "legs": [
     {
-     "p": 0.5649,
-     "odd": 1.63,
+     "p": 0.5643,
+     "odd": 1.64,
      "proj": {
-      "txt": "Projeção do jogo: 206,5 (já fez 6,6)",
+      "txt": "Projeção do jogo: 206,6 (já fez 6,6)",
       "need": "precisa ficar abaixo de 206,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 206.5,
+       "val": 206.6,
        "line": 206.5,
        "done": 6.6
       }
      }
     },
     {
-     "p": 0.5305,
+     "p": 0.5298,
      "odd": 1.74,
      "proj": {
-      "txt": "Projeção do jogo: 229,5",
+      "txt": "Projeção do jogo: 229,4",
       "need": "precisa passar de 218,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 229.5,
+       "val": 229.4,
        "line": 218.5,
        "done": 0.0
       }
@@ -4007,20 +4007,20 @@
    "cashout": 8.95,
    "legs": [
     {
-     "p": 0.2896,
+     "p": 0.2894,
      "odd": 3.19,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar entre 10 e 25",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.2392,
+     "p": 0.239,
      "odd": 3.87,
      "proj": {
-      "txt": "Projeção: diferença de 15,5 pontos",
+      "txt": "Projeção: diferença de 15,8 pontos",
       "need": "precisa ficar abaixo de 10",
       "ok": false,
       "final": false
@@ -4029,25 +4029,25 @@
    ]
   },
   "B040": {
-   "p": 0.0508,
+   "p": 0.0507,
    "odd": 16.8,
-   "cashout": 13.31,
+   "cashout": 13.29,
    "legs": [
     {
-     "p": 0.2392,
+     "p": 0.239,
      "odd": 3.87,
      "proj": {
-      "txt": "Projeção: diferença de 15,5 pontos",
+      "txt": "Projeção: diferença de 15,8 pontos",
       "need": "precisa ficar abaixo de 10",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.2133,
+     "p": 0.213,
      "odd": 4.34,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar abaixo de 10",
       "ok": false,
       "final": false
@@ -4056,25 +4056,25 @@
    ]
   },
   "B041": {
-   "p": 0.0498,
+   "p": 0.05,
    "odd": 17.14,
-   "cashout": 11.36,
+   "cashout": 11.4,
    "legs": [
     {
      "p": 0.2228,
      "odd": 4.15,
      "proj": {
-      "txt": "Projeção: diferença de 15,5 pontos",
+      "txt": "Projeção: diferença de 15,8 pontos",
       "need": "precisa ficar entre 25 e 40",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.2239,
+     "p": 0.224,
      "odd": 4.13,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ficar entre 25 e 40",
       "ok": true,
       "final": false
@@ -4083,15 +4083,15 @@
    ]
   },
   "B042": {
-   "p": 0.266,
-   "odd": 3.48,
-   "cashout": 30.17,
+   "p": 0.2601,
+   "odd": 3.55,
+   "cashout": 29.49,
    "legs": [
     {
-     "p": 0.266,
-     "odd": 3.48,
+     "p": 0.2601,
+     "odd": 3.55,
      "proj": {
-      "txt": "Projeção: 127,4 (já fez 47,3), hoje o 1º maior da rodada",
+      "txt": "Projeção: 126,8 (já fez 47,3), hoje o 1º maior da rodada",
       "need": "precisa ser o maior",
       "ok": true,
       "final": false
@@ -4100,68 +4100,68 @@
    ]
   },
   "B043": {
-   "p": 0.3713,
+   "p": 0.3712,
    "odd": 2.49,
    "cashout": 29.95,
    "legs": [
     {
-     "p": 0.3713,
+     "p": 0.3712,
      "odd": 2.49,
      "proj": null
     }
    ]
   },
   "B044": {
-   "p": 0.1381,
-   "odd": 6.7,
-   "cashout": 4.96,
+   "p": 0.1385,
+   "odd": 6.68,
+   "cashout": 4.97,
    "legs": [
     {
-     "p": 0.1381,
-     "odd": 6.7,
+     "p": 0.1385,
+     "odd": 6.68,
      "proj": null
     }
    ]
   },
   "B045": {
-   "p": 0.3713,
+   "p": 0.3712,
    "odd": 2.49,
-   "cashout": 38.65,
+   "cashout": 38.64,
    "legs": [
     {
-     "p": 0.3713,
+     "p": 0.3712,
      "odd": 2.49,
      "proj": null
     }
    ]
   },
   "B046": {
-   "p": 0.3713,
+   "p": 0.3712,
    "odd": 2.49,
-   "cashout": 46.11,
+   "cashout": 46.1,
    "legs": [
     {
-     "p": 0.3713,
+     "p": 0.3712,
      "odd": 2.49,
      "proj": null
     }
    ]
   },
   "B047": {
-   "p": 0.4481,
+   "p": 0.4487,
    "odd": 2.06,
-   "cashout": 28.02,
+   "cashout": 28.06,
    "legs": [
     {
-     "p": 0.4481,
+     "p": 0.4487,
      "odd": 2.06,
      "proj": {
-      "txt": "Projeção do jogo: 206,5 (já fez 6,6)",
+      "txt": "Projeção do jogo: 206,6 (já fez 6,6)",
       "need": "precisa passar de 205,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 206.5,
+       "val": 206.6,
        "line": 205.5,
        "done": 6.6
       }
@@ -4170,20 +4170,20 @@
    ]
   },
   "B048": {
-   "p": 0.5071,
+   "p": 0.5081,
    "odd": 1.82,
-   "cashout": 12.39,
+   "cashout": 12.42,
    "legs": [
     {
-     "p": 0.5071,
+     "p": 0.5081,
      "odd": 1.82,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 100,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 100.5,
        "done": 0.0
       }
@@ -4192,15 +4192,15 @@
    ]
   },
   "B049": {
-   "p": 0.7421,
+   "p": 0.7426,
    "odd": 1.24,
    "cashout": 13.53,
    "legs": [
     {
-     "p": 0.7421,
+     "p": 0.7426,
      "odd": 1.24,
      "proj": {
-      "txt": "Projeção: betomansur 117,2 x 89,3 fredades",
+      "txt": "Projeção: betomansur 117,3 x 89,3 fredades",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4211,7 +4211,7 @@
   "B050": {
    "p": 0.6237,
    "odd": 1.48,
-   "cashout": 12.55,
+   "cashout": 12.54,
    "legs": [
     {
      "p": 0.6237,
@@ -4221,34 +4221,34 @@
    ]
   },
   "B051": {
-   "p": 0.1215,
-   "odd": 7.61,
-   "cashout": 13.29,
+   "p": 0.1209,
+   "odd": 7.65,
+   "cashout": 13.22,
    "legs": [
     {
-     "p": 0.1215,
-     "odd": 7.61,
+     "p": 0.1209,
+     "odd": 7.65,
      "proj": null
     }
    ]
   },
   "B052": {
-   "p": 0.0239,
-   "odd": 36.41,
-   "cashout": 15.2,
+   "p": 0.0241,
+   "odd": 36.01,
+   "cashout": 15.33,
    "legs": [
     {
-     "p": 0.1711,
-     "odd": 5.41,
+     "p": 0.1729,
+     "odd": 5.35,
      "proj": {
-      "txt": "Projeção: 122,5, hoje o 2º maior da rodada",
+      "txt": "Projeção: 122,6, hoje o 2º maior da rodada",
       "need": "precisa ser o maior",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.1376,
+     "p": 0.1374,
      "odd": 6.73,
      "proj": {
       "txt": "Projeção: 101,7 (já fez 13,1), hoje o 2º menor da rodada",
@@ -4261,17 +4261,17 @@
   },
   "B053": {
    "p": 0.0033,
-   "odd": 255.65,
-   "cashout": 7.45,
+   "odd": 255.36,
+   "cashout": 7.48,
    "legs": [
     {
      "p": 0.0331,
-     "odd": 27.94,
+     "odd": 28.0,
      "proj": null
     },
     {
-     "p": 0.1012,
-     "odd": 9.15,
+     "p": 0.1014,
+     "odd": 9.12,
      "proj": null
     }
    ]
@@ -4289,9 +4289,9 @@
    ]
   },
   "B055": {
-   "p": 0.0377,
-   "odd": 22.8,
-   "cashout": 22.0,
+   "p": 0.0378,
+   "odd": 22.72,
+   "cashout": 22.05,
    "legs": [
     {
      "p": 0.3737,
@@ -4299,30 +4299,30 @@
      "proj": null
     },
     {
-     "p": 0.1003,
-     "odd": 9.23,
+     "p": 0.1006,
+     "odd": 9.2,
      "proj": null
     }
    ]
   },
   "B056": {
-   "p": 0.0098,
-   "odd": 93.16,
-   "cashout": 7.99,
+   "p": 0.01,
+   "odd": 92.16,
+   "cashout": 8.1,
    "legs": [
     {
-     "p": 0.1421,
-     "odd": 6.51,
+     "p": 0.1426,
+     "odd": 6.49,
      "proj": {
-      "txt": "Projeção: 105,9, hoje o 4º menor da rodada",
+      "txt": "Projeção: 105,8, hoje o 4º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.0647,
-     "odd": 14.31,
+     "p": 0.0652,
+     "odd": 14.2,
      "proj": {
       "txt": "Projeção: 107,1 (já fez 11,8), hoje o 5º maior da rodada",
       "need": "precisa ser o maior",
@@ -4335,7 +4335,7 @@
   "B057": {
    "p": 0.1697,
    "odd": 5.45,
-   "cashout": 25.51,
+   "cashout": 25.52,
    "legs": [
     {
      "p": 0.1697,
@@ -4345,44 +4345,44 @@
    ]
   },
   "B058": {
-   "p": 0.7483,
+   "p": 0.751,
    "odd": 1.23,
-   "cashout": 9.86,
+   "cashout": 9.9,
    "legs": [
     {
-     "p": 0.7483,
+     "p": 0.751,
      "odd": 1.23,
      "proj": null
     }
    ]
   },
   "B059": {
-   "p": 0.5483,
+   "p": 0.548,
    "odd": 1.68,
    "cashout": 8.94,
    "legs": [
     {
-     "p": 0.5483,
+     "p": 0.548,
      "odd": 1.68,
      "proj": null
     }
    ]
   },
   "B060": {
-   "p": 0.4481,
+   "p": 0.4487,
    "odd": 2.06,
-   "cashout": 9.1,
+   "cashout": 9.11,
    "legs": [
     {
-     "p": 0.4481,
+     "p": 0.4487,
      "odd": 2.06,
      "proj": {
-      "txt": "Projeção do jogo: 206,5 (já fez 6,6)",
+      "txt": "Projeção do jogo: 206,6 (já fez 6,6)",
       "need": "precisa passar de 205,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 206.5,
+       "val": 206.6,
        "line": 205.5,
        "done": 6.6
       }
@@ -4403,15 +4403,15 @@
    ]
   },
   "B062": {
-   "p": 0.7421,
+   "p": 0.7426,
    "odd": 1.24,
-   "cashout": 109.01,
+   "cashout": 109.08,
    "legs": [
     {
-     "p": 0.7421,
+     "p": 0.7426,
      "odd": 1.24,
      "proj": {
-      "txt": "Projeção: betomansur 117,2 x 89,3 fredades",
+      "txt": "Projeção: betomansur 117,3 x 89,3 fredades",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4420,15 +4420,15 @@
    ]
   },
   "B063": {
-   "p": 0.6264,
+   "p": 0.6283,
    "odd": 1.47,
-   "cashout": 49.39,
+   "cashout": 49.54,
    "legs": [
     {
-     "p": 0.6264,
+     "p": 0.6283,
      "odd": 1.47,
      "proj": {
-      "txt": "Projeção: CoringasDoDudi 122,5 x 107,0 milhaggi",
+      "txt": "Projeção: CoringasDoDudi 122,6 x 106,8 milhaggi",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4459,20 +4459,20 @@
    ]
   },
   "B065": {
-   "p": 0.5255,
-   "odd": 1.76,
-   "cashout": 49.66,
+   "p": 0.5263,
+   "odd": 1.75,
+   "cashout": 49.74,
    "legs": [
     {
-     "p": 0.5255,
-     "odd": 1.76,
+     "p": 0.5263,
+     "odd": 1.75,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 101,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 101.5,
        "done": 0.0
       }
@@ -4481,15 +4481,15 @@
    ]
   },
   "B066": {
-   "p": 0.7421,
+   "p": 0.7426,
    "odd": 1.24,
-   "cashout": 52.9,
+   "cashout": 52.94,
    "legs": [
     {
-     "p": 0.7421,
+     "p": 0.7426,
      "odd": 1.24,
      "proj": {
-      "txt": "Projeção: betomansur 117,2 x 89,3 fredades",
+      "txt": "Projeção: betomansur 117,3 x 89,3 fredades",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4498,25 +4498,25 @@
    ]
   },
   "B067": {
-   "p": 0.1338,
-   "odd": 5.42,
-   "cashout": 49.43,
+   "p": 0.1345,
+   "odd": 5.39,
+   "cashout": 49.69,
    "legs": [
     {
-     "p": 0.7421,
+     "p": 0.7426,
      "odd": 1.24,
      "proj": {
-      "txt": "Projeção: betomansur 117,2 x 89,3 fredades",
+      "txt": "Projeção: betomansur 117,3 x 89,3 fredades",
       "need": "precisa vencer",
       "ok": true,
       "final": false
      }
     },
     {
-     "p": 0.6264,
+     "p": 0.6283,
      "odd": 1.47,
      "proj": {
-      "txt": "Projeção: CoringasDoDudi 122,5 x 107,0 milhaggi",
+      "txt": "Projeção: CoringasDoDudi 122,6 x 106,8 milhaggi",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4538,15 +4538,15 @@
      }
     },
     {
-     "p": 0.5255,
-     "odd": 1.76,
+     "p": 0.5263,
+     "odd": 1.75,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 101,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 101.5,
        "done": 0.0
       }
@@ -4555,25 +4555,25 @@
    ]
   },
   "B068": {
-   "p": 0.0253,
-   "odd": 35.22,
-   "cashout": 18.59,
+   "p": 0.0256,
+   "odd": 34.72,
+   "cashout": 18.84,
    "legs": [
     {
-     "p": 0.1711,
-     "odd": 5.41,
+     "p": 0.1729,
+     "odd": 5.35,
      "proj": {
-      "txt": "Projeção: 122,5, hoje o 2º maior da rodada",
+      "txt": "Projeção: 122,6, hoje o 2º maior da rodada",
       "need": "precisa ser o maior",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.1421,
-     "odd": 6.51,
+     "p": 0.1426,
+     "odd": 6.49,
      "proj": {
-      "txt": "Projeção: 105,9, hoje o 4º menor da rodada",
+      "txt": "Projeção: 105,8, hoje o 4º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
@@ -4582,15 +4582,15 @@
    ]
   },
   "B069": {
-   "p": 0.2579,
+   "p": 0.2574,
    "odd": 3.59,
-   "cashout": 14.08,
+   "cashout": 14.05,
    "legs": [
     {
-     "p": 0.2579,
+     "p": 0.2574,
      "odd": 3.59,
      "proj": {
-      "txt": "Projeção: fredades 89,3 x 117,2 betomansur",
+      "txt": "Projeção: fredades 89,3 x 117,3 betomansur",
       "need": "precisa vencer",
       "ok": false,
       "final": false
@@ -4599,37 +4599,37 @@
    ]
   },
   "B070": {
-   "p": 0.3713,
+   "p": 0.3712,
    "odd": 2.49,
    "cashout": 26.82,
    "legs": [
     {
-     "p": 0.3713,
+     "p": 0.3712,
      "odd": 2.49,
      "proj": null
     }
    ]
   },
   "B071": {
-   "p": 0.1617,
+   "p": 0.1619,
    "odd": 5.28,
-   "cashout": 17.21,
+   "cashout": 17.22,
    "legs": [
     {
-     "p": 0.2579,
+     "p": 0.2574,
      "odd": 3.59,
      "proj": {
-      "txt": "Projeção: fredades 89,3 x 117,2 betomansur",
+      "txt": "Projeção: fredades 89,3 x 117,3 betomansur",
       "need": "precisa vencer",
       "ok": false,
       "final": false
      }
     },
     {
-     "p": 0.6264,
+     "p": 0.6283,
      "odd": 1.47,
      "proj": {
-      "txt": "Projeção: CoringasDoDudi 122,5 x 107,0 milhaggi",
+      "txt": "Projeção: CoringasDoDudi 122,6 x 106,8 milhaggi",
       "need": "precisa vencer",
       "ok": true,
       "final": false
@@ -4638,20 +4638,20 @@
    ]
   },
   "B072": {
-   "p": 0.0918,
-   "odd": 7.97,
-   "cashout": 11.52,
+   "p": 0.0914,
+   "odd": 7.98,
+   "cashout": 11.46,
    "legs": [
     {
-     "p": 0.7096,
-     "odd": 1.3,
+     "p": 0.7021,
+     "odd": 1.31,
      "proj": {
-      "txt": "Projeção: 127,4 (já fez 47,3)",
+      "txt": "Projeção: 126,8 (já fez 47,3)",
       "need": "precisa passar de 114,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 127.4,
+       "val": 126.8,
        "line": 114.5,
        "done": 47.3
       }
@@ -4673,30 +4673,30 @@
      }
     },
     {
-     "p": 0.5255,
-     "odd": 1.76,
+     "p": 0.5263,
+     "odd": 1.75,
      "proj": {
-      "txt": "Projeção: 105,9",
+      "txt": "Projeção: 105,8",
       "need": "precisa ficar abaixo de 101,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 105.9,
+       "val": 105.8,
        "line": 101.5,
        "done": 0.0
       }
      }
     },
     {
-     "p": 0.4477,
+     "p": 0.4495,
      "odd": 2.06,
      "proj": {
-      "txt": "Projeção: 107,0",
+      "txt": "Projeção: 106,8",
       "need": "precisa ficar abaixo de 102,5",
       "ok": false,
       "final": false,
       "bar": {
-       "val": 107.0,
+       "val": 106.8,
        "line": 102.5,
        "done": 0.0
       }
@@ -4705,15 +4705,15 @@
    ]
   },
   "B073": {
-   "p": 0.0937,
-   "odd": 9.88,
-   "cashout": 13.02,
+   "p": 0.0944,
+   "odd": 9.8,
+   "cashout": 13.13,
    "legs": [
     {
-     "p": 0.0937,
-     "odd": 9.88,
+     "p": 0.0944,
+     "odd": 9.8,
      "proj": {
-      "txt": "Projeção: 107,0, hoje o 5º menor da rodada",
+      "txt": "Projeção: 106,8, hoje o 5º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
@@ -4722,13 +4722,13 @@
    ]
   },
   "B074": {
-   "p": 0.1012,
-   "odd": 9.15,
-   "cashout": 4.05,
+   "p": 0.1014,
+   "odd": 9.12,
+   "cashout": 4.06,
    "legs": [
     {
-     "p": 0.1012,
-     "odd": 9.15,
+     "p": 0.1014,
+     "odd": 9.12,
      "proj": null
     }
    ]
@@ -4746,27 +4746,27 @@
    ]
   },
   "B076": {
-   "p": 0.0509,
-   "odd": 18.2,
-   "cashout": 1.73,
+   "p": 0.0506,
+   "odd": 18.3,
+   "cashout": 1.72,
    "legs": [
     {
-     "p": 0.0509,
-     "odd": 18.2,
+     "p": 0.0506,
+     "odd": 18.3,
      "proj": null
     }
    ]
   },
   "B077": {
-   "p": 0.0069,
-   "odd": 133.22,
-   "cashout": 1.58,
+   "p": 0.0072,
+   "odd": 128.69,
+   "cashout": 1.63,
    "legs": [
     {
-     "p": 0.0069,
-     "odd": 133.22,
+     "p": 0.0072,
+     "odd": 128.69,
      "proj": {
-      "txt": "Projeção: 127,4 (já fez 47,3), hoje o 10º menor da rodada",
+      "txt": "Projeção: 126,8 (já fez 47,3), hoje o 10º menor da rodada",
       "need": "precisa ser o menor",
       "ok": false,
       "final": false
@@ -4775,13 +4775,13 @@
    ]
   },
   "B078": {
-   "p": 0.0381,
-   "odd": 24.31,
-   "cashout": 5.64,
+   "p": 0.0384,
+   "odd": 24.1,
+   "cashout": 5.69,
    "legs": [
     {
-     "p": 0.0381,
-     "odd": 24.31,
+     "p": 0.0384,
+     "odd": 24.1,
      "proj": {
       "txt": "Projeção: 101,7 (já fez 13,1), hoje o 9º maior da rodada",
       "need": "precisa ser o maior",
@@ -4792,27 +4792,27 @@
    ]
   },
   "B079": {
-   "p": 0.1012,
-   "odd": 9.15,
-   "cashout": 3.9,
+   "p": 0.1014,
+   "odd": 9.12,
+   "cashout": 3.91,
    "legs": [
     {
-     "p": 0.1012,
-     "odd": 9.15,
+     "p": 0.1014,
+     "odd": 9.12,
      "proj": null
     }
    ]
   },
   "B080": {
-   "p": 0.2732,
+   "p": 0.2736,
    "odd": 3.38,
-   "cashout": 6.34,
+   "cashout": 6.35,
    "legs": [
     {
-     "p": 0.2732,
+     "p": 0.2736,
      "odd": 3.38,
      "proj": {
-      "txt": "Projeção: diferença de 27,9 pontos",
+      "txt": "Projeção: diferença de 28,0 pontos",
       "need": "precisa ser de 40 ou mais",
       "ok": false,
       "final": false
@@ -4821,30 +4821,30 @@
    ]
   },
   "B081": {
-   "p": 0.0199,
-   "odd": 43.3,
-   "cashout": 17.47,
+   "p": 0.02,
+   "odd": 43.27,
+   "cashout": 17.49,
    "legs": [
     {
-     "p": 0.0829,
-     "odd": 11.16,
+     "p": 0.0828,
+     "odd": 11.18,
      "proj": null
     },
     {
-     "p": 0.2383,
-     "odd": 3.88,
+     "p": 0.2391,
+     "odd": 3.87,
      "proj": null
     }
    ]
   },
   "B082": {
-   "p": 0.0172,
-   "odd": 53.83,
-   "cashout": 4.64,
+   "p": 0.0174,
+   "odd": 53.27,
+   "cashout": 4.69,
    "legs": [
     {
-     "p": 0.0172,
-     "odd": 53.83,
+     "p": 0.0174,
+     "odd": 53.27,
      "proj": {
       "txt": "Projeção: 89,3 (já fez 6,6), hoje o 10º maior da rodada",
       "need": "precisa ser o maior",
