@@ -191,6 +191,29 @@ class Limits(unittest.TestCase):
         fim = lp("pts:15:1:o:107.5", {15: {1: 99.0, 2: 80.0, 3: 100.0}})
         self.assertEqual((fim["ok"], fim["final"]), (False, True))
 
+    def test_early_settlement_partial_week(self):
+        # semana 15 em andamento: 1, 2, 3 e 4 já fecharam; 5 e 6 ainda têm um jogador cada
+        facts = {"scores": {}, "final_week": 17, "playoff": {"champion": None, "finalists": None, "third": None, "out_of_title": [2], "r1": [1, 2]},
+                 "toilet": {"loser": None, "finalists": None}, "round_teams": {"15": {"playoff": [1, 2], "toilet": [3, 4]}},
+                 "partial": {"week": "15", "final": {"1": 120.0, "2": 66.9, "3": 122.0, "4": 106.0}, "now": {"1": 120.0, "2": 66.9, "3": 122.0, "4": 106.0, "5": 138.0, "6": 73.7},
+                             "left": {"1": 0, "2": 0, "3": 0, "4": 0, "5": 1, "6": 1}}}
+        s = lambda i: model.settle_selection(i, facts, {})  # noqa: E731
+        self.assertEqual(s("ml:15:1:2:1"), "ganhou"); self.assertEqual(s("hc:15:1:2:2:+40.5"), "perdeu")
+        self.assertEqual(s("tot:15:1:2:u:198.5"), "ganhou"); self.assertEqual(s("mg:15:1:2:40-"), "ganhou")
+        self.assertEqual(s("pts:15:1:o:110.5"), "ganhou"); self.assertEqual(s("pts:15:2:o:93.5"), "perdeu")
+        self.assertEqual(s("pts:15:5:o:117.5"), "ganhou")     # ainda joga, mas já passou da linha com folga
+        self.assertIsNone(s("pts:15:5:o:136.5"))              # passou por pouco: espera fechar
+        self.assertIsNone(s("pts:15:6:u:95.5")); self.assertEqual(s("pts:15:6:u:140.5"), "ganhou")
+        self.assertEqual(s("lo:15:2"), "ganhou"); self.assertEqual(s("lo:15:6"), "perdeu"); self.assertEqual(s("lo:15:1"), "perdeu")
+        self.assertEqual(s("hi:15:1"), "perdeu")              # o 5 já está na frente com folga
+        self.assertIsNone(s("hi:15:5")); self.assertIsNone(s("hi:15:6"))   # o 6 ainda alcança com um jogo histórico
+        self.assertEqual(s("hi:15:2"), "perdeu")
+        self.assertEqual(s("sp:any_lt:15:70:y"), "ganhou"); self.assertEqual(s("sp:any_lt:15:70:n"), "perdeu")
+        self.assertEqual(s("sp:any_ge:15:130:y"), "ganhou"); self.assertIsNone(s("sp:any_ge:15:150:y"))
+        self.assertEqual(s("sp:toilet_gt_playoff:15:y"), "ganhou")
+        self.assertEqual(s("champ:2"), "perdeu"); self.assertIsNone(s("champ:1")); self.assertIsNone(s("tloser:4"))
+        self.assertIsNone(s("pts:16:1:o:100.5"))             # semana seguinte não entra
+
     def test_cumulative_limit_per_person(self):
         bets = [
             {"status": "confirmada", "apelido": "Beto ", "valor": 60, "pernas": [{"id": "champ:7", "odd": 2.6}]},

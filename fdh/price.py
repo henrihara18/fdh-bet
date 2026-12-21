@@ -252,6 +252,13 @@ def main(argv=None):
             exp[t] = done_pts[t] + pw * exp[t] + (1 - pw) * season_mean[t] * share[t]
             out["teams"][str(t)]["exp"] = round(exp[t], 1)
         out["projection_weight"] = pw
+        # Liquidação antecipada: sem jogo em andamento, quem não tem mais ninguém para jogar já tem placar final.
+        if not live and any(done_pts.values()):
+            fim = {t: round(done_pts[t], 2) for t in rids if share[t] == 0.0}
+            facts = model.build_facts(week_scores, pm, tm, start, {
+                "week": cw, "final": fim, "now": {t: round(done_pts[t], 2) for t in rids},
+                "left": {t: out["teams"][str(t)]["faltam"] for t in rids}})
+            out["facts"] = facts
 
         # ---- simulação
         mc = cfg["model"]

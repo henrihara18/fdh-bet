@@ -92,7 +92,7 @@ def resolve_bracket(matches, scores_by_round):
         a, b = sides
         w = l = None
         sc = scores_by_round.get(g["r"])
-        if sc is not None and a is not None and b is not None:
+        if sc is not None and a is not None and b is not None and a in sc and b in sc:
             w, l = (a, b) if sc[a] >= sc[b] else (b, a)
         res[g["m"]] = {"a": a, "b": b, "w": w, "l": l, "r": g["r"], "p": g["p"]}
     return res
@@ -708,9 +708,16 @@ def decode_ticket(code):
 
 # ---------------------------------------------------------------- fatos e liquidação
 
-def build_facts(scores_by_week, pm, tm, start_week):
-    """scores_by_week {semana: {rid: pts}} só de semanas encerradas."""
+def build_facts(scores_by_week, pm, tm, start_week, partial=None):
+    """scores_by_week {semana: {rid: pts}} só de semanas encerradas.
+
+    partial (semana em andamento): {'week', 'final': {rid: pts de quem não tem mais ninguém para jogar},
+    'now': {rid: pts até agora, os 10 times}, 'left': {rid: jogadores que faltam}}. Os jogos em que os dois
+    times já fecharam entram na chave; o resto da semana é liquidado só no que já está matematicamente decidido.
+    """
     by_round = {w - start_week + 1: sc for w, sc in scores_by_week.items()}
+    if partial:
+        by_round[partial["week"] - start_week + 1] = dict(partial["final"])
     pr, tr = resolve_bracket(pm, by_round), resolve_bracket(tm, by_round)
     fin, thr, tfin = pr[final_match(pm, 1)], pr[final_match(pm, 3)], tr[final_match(tm, 1)]
     out_title = [g["l"] for g in pr.values() if g["l"] is not None and not (g["p"] == 3)]
@@ -730,11 +737,75 @@ def build_facts(scores_by_week, pm, tm, start_week):
                     "r1": [t for g in pm if g["r"] == 1 for t in (g["t1"], g["t2"]) if t]},
         "toilet": {"loser": tfin["l"], "finalists": pair(tfin)},
         "round_teams": rounds,
+        "partial": None if not partial else {
+            "week": str(partial["week"]), "final": {str(t): p for t, p in partial["final"].items()},
+            "now": {str(t): p for t, p in partial["now"].items()}, "left": {str(t): n for t, n in partial["left"].items()}},
     }
 
 
 def _wl(cond):
     return "ganhou" if cond else "perdeu"
+
+
+SAFE_DROP = 5.0     # quanto um time que ainda joga pode, no pior caso, perder de pontos (fumble, interceptação)
+PLAYER_CAP = 60.0   # teto de pontos de um jogador numa partida
+
+
+def _settle_partial(sel_id, facts):
+    """Semana em andamento: só o que já está decidido, qualquer que seja o resultado dos jogos que faltam."""
+    part = facts["partial"]
+    p = sel_id.split(":")
+    k = p[0]
+    fin, now, left = part["final"], part["now"], part["left"]
+    lo = lambda t: fin[t] if t in fin else now[t] - SAFE_DROP                          # noqa: E731  mínimo garantido
+    hi = lambda t: fin[t] if t in fin else now[t] + PLAYER_CAP * max(1, left.get(t, 1))  # noqa: E731  máximo possível
+    if k in ("ml", "hc", "tot", "mg"):
+        w, a, b = p[1], p[2], p[3]
+        if a in fin and b in fin:
+            return settle_selection(sel_id, {**facts, "partial": None, "scores": {**facts["scores"], w: {a: fin[a], b: fin[b]}}})
+        if k == "tot":
+            line, over = float(p[5]), p[4] == "o"
+            if lo(a) + lo(b) > line:
+                return _wl(over)
+            if hi(a) + hi(b) < line:
+                return _wl(not over)
+        return None
+    if k == "pts":
+        t, line, over = p[2], float(p[4]), p[3] == "o"
+        if lo(t) > line:
+            return _wl(over)
+        if hi(t) < line:
+            return _wl(not over)
+        return None
+    if k in ("hi", "lo"):
+        t = p[2]
+        others = [u for u in now if u != t]
+        if k == "hi":
+            if any(lo(u) > hi(t) for u in others):
+                return "perdeu"
+            return "ganhou" if all(hi(u) < lo(t) for u in others) else None
+        if any(hi(u) < lo(t) for u in others):
+            return "perdeu"
+        return "ganhou" if all(lo(u) > hi(t) for u in others) else None
+    if k == "sp":
+        kind, yes = p[1], p[-1] == "y"
+        hit = None
+        if kind == "any_ge":
+            x = float(p[3])
+            hit = True if any(lo(u) >= x for u in now) else False if all(hi(u) < x for u in now) else None
+        elif kind == "any_lt":
+            x = float(p[3])
+            hit = True if any(hi(u) < x for u in now) else False if all(lo(u) >= x for u in now) else None
+        elif kind == "toilet_gt_playoff":
+            rt = facts["round_teams"].get(p[2])
+            if rt and rt["toilet"] and rt["playoff"]:
+                tt, pt = [str(t) for t in rt["toilet"]], [str(t) for t in rt["playoff"]]
+                if max(lo(t) for t in tt) > max(hi(t) for t in pt):
+                    hit = True
+                elif max(hi(t) for t in tt) < max(lo(t) for t in pt):
+                    hit = False
+        return None if hit is None else _wl(hit == yes)
+    return None
 
 
 def settle_selection(sel_id, facts, seeds=None):
@@ -743,6 +814,11 @@ def settle_selection(sel_id, facts, seeds=None):
     k = p[0]
     sc_all = facts["scores"]
     po, to = facts["playoff"], facts["toilet"]
+    part = facts.get("partial")
+    if part:
+        wk = p[1] if k in ("ml", "hc", "tot", "mg", "pts", "hi", "lo") else p[2] if k == "sp" and p[1] in ("any_ge", "any_lt", "toilet_gt_playoff") else None
+        if wk == part["week"] and wk not in sc_all:
+            return _settle_partial(sel_id, facts)
 
     def sc(week, rid):
         return sc_all[str(week)][str(rid)]

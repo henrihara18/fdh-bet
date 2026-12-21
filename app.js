@@ -113,12 +113,12 @@ function renderSlip() {
   if (n) {
     const v = valor > 0 ? valor : 0;
     if (slip.tipo === "M") {
-      sum = `<div>Odd da múltipla <b>${num(odd)}</b></div><div>Limite desta aposta <b>${brl(maxStake(odd))}</b></div><div>Retorno possível <b>${brl(v * odd)}</b></div>`;
+      sum = `<div>Odd da múltipla <b>${num(odd)}</b></div><div>Limite desta aposta <b>${brl(maxStake(odd))}</b></div><div>Lucro possível <b>${brl(v * odd - v)}</b></div>`;
     } else {
       const lim = Math.min(...legs.map((l) => maxStake(l.odd)));
       sum = `<div>Limite ${n > 1 ? "(menor entre as seleções)" : "desta aposta"} <b>${brl(lim)}</b></div>` +
         (n > 1 ? `<div>Total apostado <b>${brl(v * n)}</b></div>` : "") +
-        `<div>Retorno possível${n > 1 ? " (se todas baterem)" : ""} <b>${brl(legs.reduce((a, l) => a + v * l.odd, 0))}</b></div>`;
+        `<div>Lucro possível${n > 1 ? " (se todas baterem)" : ""} <b>${brl(legs.reduce((a, l) => a + v * l.odd - v, 0))}</b></div>`;
     }
   }
   $("#slip-sum").innerHTML = sum;
@@ -171,8 +171,8 @@ function ticketText() {
   if (slip.tipo === "M") lines.push(`Múltipla · ${brl(valor)} · odd ${num(odd)}`);
   else lines.push(legs.length > 1 ? `Simples · ${brl(valor)} em cada (total ${brl(valor * legs.length)})` : `Simples · ${brl(valor)}`);
   legs.forEach((l, i) => lines.push(`${i + 1}. ${l.desc} @ ${num(l.odd)}`));
-  const ret = slip.tipo === "M" ? valor * odd : legs.reduce((a, l) => a + valor * l.odd, 0);
-  lines.push(`Retorno possível: ${brl(ret)}`, `Código: ${code}`);
+  const ret = slip.tipo === "M" ? valor * odd - valor : legs.reduce((a, l) => a + valor * l.odd - valor, 0);
+  lines.push(`Lucro possível: ${brl(ret)}`, `Código: ${code}`);
   return lines.join("\n");
 }
 
@@ -277,6 +277,7 @@ function betCard(b) {
   const head = `<button class="bet-head" data-min="${esc(b.id)}" aria-expanded="${!min}" title="${min ? "Expandir" : "Minimizar"}"><div class="bet-who"><h3>${esc(b.apelido)}</h3>` +
     `<div class="meta">${min ? `${brl(b.valor)} @ ${num(b.odd)} · ${esc(multi ? `múltipla de ${b.pernas.length}` : b.pernas[0].desc)}` : `${esc(b.id)} · ${multi ? `múltipla de ${b.pernas.length}` : "simples"} · ${when}`}</div></div>` +
     (min && lv ? trendChip(lv.cashout - b.valor, b.valor) : "") +
+    (min && (b.status === "ganhou" || b.status === "perdeu") ? `<span class="trend ${b.status === "ganhou" ? "good" : "bad"}">${sig((b.retorno || 0) - b.valor)}</span>` : "") +
     `<span class="badge ${esc(b.status)}">${STATUS[b.status] || esc(b.status)}</span><span class="chev" aria-hidden="true"></span></button>`;
   if (min) return `<article class="bet min ${esc(b.status)}" id="bet-${esc(b.id)}">${head}</article>`;
   const legs = b.pernas.map((p, i) => {
@@ -289,12 +290,12 @@ function betCard(b) {
   let foot;
   if (b.status === "confirmada") {
     const d = lv ? lv.cashout - b.valor : 0;
-    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Pode voltar</small><b>${brl(b.valor * b.odd)}</b></div>` +
-      (lv ? `<div class="stat"><small>Encerrar hoje*</small><b>${brl(lv.cashout)}</b><i class="${cls(d)}">${sig(d)}</i></div>` : "");
+    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Pode ganhar</small><b class="pos">${sig(b.valor * b.odd - b.valor)}</b></div>` +
+      (lv ? `<div class="stat"><small>Encerrar hoje*</small><b class="${cls(d)}">${Math.abs(d) < 0.005 ? "0,00" : sig(d)}</b></div>` : "");
   } else {
     const d = (b.retorno || 0) - b.valor;
-    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Retorno</small><b>${brl(b.retorno || 0)}</b></div>` +
-      `<div class="stat"><small>Resultado</small><b class="${cls(d)}">${sig(d)}</b></div>`;
+    foot = `<div class="stat"><small>Apostou</small><b>${brl(b.valor)}</b></div><div class="stat"><small>Odd</small><b>${num(b.odd)}</b></div>` +
+      `<div class="stat"><small>${d > 0 ? "Ganhou" : d < 0 ? "Perdeu" : "Resultado"}</small><b class="${cls(d)}">${Math.abs(d) < 0.005 ? "0,00" : sig(d)}</b></div>`;
   }
   const chance = lv ? `<div class="chance"><div class="chance-txt"><span>Chance hoje: <b>${pct(lv.p)}</b></span>` +
     (multi ? `<span>múltipla ${num(b.odd)} ${lv.odd === null ? "· hoje sem chance" : "· hoje " + oddTxt(lv.odd)}</span>` : "") +
@@ -315,12 +316,12 @@ function renderBets() {
   const mom = (b) => { const l = live(b); return l ? l.cashout / b.valor : b.status === "ganhou" ? 99 : b.status === "perdeu" ? -1 : 1; };
   const order = {
     recentes: (a, b) => Date.parse(b.criada_em) - Date.parse(a.criada_em), melhor: (a, b) => mom(b) - mom(a), pior: (a, b) => mom(a) - mom(b),
-    retorno: (a, b) => b.valor * b.odd - a.valor * a.odd, valor: (a, b) => b.valor - a.valor,
+    retorno: (a, b) => b.valor * (b.odd - 1) - a.valor * (a.odd - 1), valor: (a, b) => b.valor - a.valor,
   };
   list.sort(order[betsUI.ord] || order.recentes);
 
   const sum = (xs, f) => xs.reduce((a, b) => a + f(b), 0);
-  const stake = sum(abertas, (b) => b.valor), pot = sum(abertas, (b) => b.valor * b.odd);
+  const stake = sum(abertas, (b) => b.valor), pot = sum(abertas, (b) => b.valor * b.odd - b.valor);
   const comLive = abertas.filter(live), cash = sum(comLive, (b) => live(b).cashout), dCash = cash - sum(comLive, (b) => b.valor);
   const liq = sum(fechadas.filter((b) => b.status === "ganhou" || b.status === "perdeu"), (b) => b.retorno - b.valor);
   const chip = (v, label, n) => `<button class="chip${betsUI.quem === v ? " on" : ""}" data-quem="${esc(v)}">${esc(label)}<i>${n}</i></button>`;
@@ -331,18 +332,18 @@ function renderBets() {
     `<div class="chips" role="group" aria-label="Filtrar por pessoa">${chip("", "Todos", BETS.length)}${people.map((p) => chip(p, p, count[p])).join("")}</div>` +
     `<h2>${betsUI.quem ? "Apostas de " + esc(betsUI.quem) : "Todas as apostas"}</h2>` +
     `<div class="tiles"><div class="tile"><small>Em aberto</small><b>${brl(stake)}</b><i>${abertas.length} ${abertas.length === 1 ? "aposta" : "apostas"}</i></div>` +
-    `<div class="tile"><small>Pode voltar</small><b>${brl(pot)}</b><i>se tudo bater</i></div>` +
-    `<div class="tile"><small>Encerrar hoje*</small><b>${comLive.length ? brl(cash) : "–"}</b><i class="${cls(dCash)}">${comLive.length ? sig(dCash) + " sobre o apostado" : "sem apostas abertas"}</i></div>` +
-    `<div class="tile"><small>Já liquidado</small><b class="${cls(liq)}">${fechadas.length ? sig(liq) : "–"}</b><i>${fechadas.length} ${fechadas.length === 1 ? "encerrada" : "encerradas"}</i></div></div>` +
+    `<div class="tile"><small>Pode ganhar</small><b class="${cls(pot)}">${abertas.length ? sig(pot) : "–"}</b><i>lucro se tudo bater</i></div>` +
+    `<div class="tile"><small>Encerrar hoje*</small><b class="${cls(dCash)}">${comLive.length ? (Math.abs(dCash) < 0.005 ? "0,00" : sig(dCash)) : "–"}</b><i>${comLive.length ? "resultado se encerrasse tudo" : "sem apostas abertas"}</i></div>` +
+    `<div class="tile"><small>Já liquidado</small><b class="${cls(liq)}">${fechadas.length ? sig(liq) : "–"}</b><i>${fechadas.length} ${fechadas.length === 1 ? "encerrada" : "encerradas"}, valor líquido</i></div></div>` +
     `<div class="toolbar"><div class="seg mini">${seg("abertas", "Abertas", abertas.length)}${seg("encerradas", "Encerradas", fechadas.length)}${seg("todas", "Todas", mine.length)}</div>` +
-    `<select id="ord" aria-label="Ordenar apostas">${opt("recentes", "Mais recentes")}${opt("melhor", "Melhor momento")}${opt("pior", "Pior momento")}${opt("retorno", "Maior retorno possível")}${opt("valor", "Maior valor apostado")}</select></div>` +
+    `<select id="ord" aria-label="Ordenar apostas">${opt("recentes", "Mais recentes")}${opt("melhor", "Melhor momento")}${opt("pior", "Pior momento")}${opt("retorno", "Maior lucro possível")}${opt("valor", "Maior valor apostado")}</select></div>` +
     (list.length > 1 ? `<div class="fold"><span>Toque no nome para minimizar uma aposta</span><button data-fold="${list.every((b) => betsUI.min.includes(b.id)) ? "abrir" : "fechar"}">${list.every((b) => betsUI.min.includes(b.id)) ? "Expandir todas" : "Minimizar todas"}</button></div>` : "") +
     (list.length ? list.map(betCard).join("") : '<div class="empty">Nenhuma aposta neste filtro.</div>') +
     `<details class="help"><summary>Como ler esta tela</summary><ul>` +
     `<li><b>Minimizar</b>: toque no nome de uma aposta para recolher o cartão; toque de novo para abrir. Minimizada, a aposta mostra se está <span class="pos">melhor</span> ou <span class="neg">pior</span> do que quando foi feita (valor de encerrar comparado ao apostado). <b>Mais detalhes</b> mostra a escalação com os pontos de cada jogador, a chance de quando você apostou e quem mais está na mesma aposta.</li><li><b>Odd de hoje</b>: quanto a mesma aposta, na mesma linha, pagaria agora. Se a odd de hoje é <span class="pos">menor</span> que a sua, a aposta ficou mais provável (melhorou); se é <span class="neg">maior</span>, ficou mais difícil.</li>` +
     `<li><b>Projeção</b>: a projeção atual do Sleeper para o que a aposta precisa, já somando os pontos de quem jogou. Na barra, a parte escura é o que já foi feito, a clara é o que falta e o risco é a sua linha. Bolinha verde: hoje a projeção está do seu lado. As odds usam metade projeção e metade média da temporada, então nem sempre andam igual à projeção.</li>` +
     `<li><b>Chance hoje</b>: probabilidade de a aposta inteira bater, pelo mesmo modelo que gera as odds.</li>` +
-    `<li><b>*Encerrar hoje</b>: quanto a casa pagaria para encerrar a aposta agora (valor apostado × sua odd ÷ odd de hoje). Aposta que não mexeu vale o que você apostou. É só uma referência para saber como você está: não dá para encerrar de verdade.</li>` +
+    `<li><b>Valores líquidos</b>: é tudo pós-pago, então os números mostram só o lucro ou o prejuízo, sem contar o valor apostado.</li><li><b>*Encerrar hoje</b>: quanto você ganharia ou perderia se a aposta fosse encerrada agora (valor apostado × sua odd ÷ odd de hoje, menos o apostado). Aposta que não mexeu vale zero. É só uma referência para saber como você está: não dá para encerrar de verdade.</li>` +
     `</ul><p class="note">Atualizado junto com as odds${ODDS.live ? "; com jogo em andamento, os números mudam só depois que ele acaba" : ""}.</p></details>`;
 }
 function renderBoard() {
@@ -353,16 +354,16 @@ function renderBoard() {
   const rounds = [...new Set(settled.map((b) => b.rodada))].sort((a, b) => a - b);
   const tab = {};
   const row = (k) => (tab[k] = tab[k] || { open: 0, pot: 0, total: 0, r: {} });
-  openBets.forEach((b) => { const t = row(b.apelido); t.open += b.valor; t.pot += b.valor * b.odd; });
+  openBets.forEach((b) => { const t = row(b.apelido); t.open += b.valor; t.pot += b.valor * b.odd - b.valor; });
   settled.forEach((b) => { const t = row(b.apelido), d = b.retorno - b.valor; t.total += d; t.r[b.rodada] = (t.r[b.rodada] || 0) + d; });
   const casa = { total: 0, r: {} };
   Object.values(tab).forEach((t) => { casa.total -= t.total; rounds.forEach((r) => { casa.r[r] = (casa.r[r] || 0) - (t.r[r] || 0); }); });
   const line = (name, t, strong) => `<tr><td>${strong ? "<b>" + esc(name) + "</b>" : esc(name)}</td>` +
     rounds.map((r) => `<td class="${cls(t.r[r] || 0)}">${t.r[r] ? sig(t.r[r]) : "–"}</td>`).join("") +
     `<td class="${cls(t.total)}"><b>${sig(t.total)}</b></td><td>${t.open ? num(t.open) : "–"}</td><td>${t.pot ? num(t.pot) : "–"}</td></tr>`;
-  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>${r < 15 ? "Antes" : "Sem " + r}</th>`).join("")}<th>Total</th><th>Em aberto</th><th>Pode voltar</th></tr>` +
+  el.innerHTML = `<h2>Lucro e prejuízo (R$)</h2><div class="card scroll"><table><tr><th>Quem</th>${rounds.map((r) => `<th>${r < 15 ? "Antes" : "Sem " + r}</th>`).join("")}<th>Total</th><th>Em aberto</th><th>Pode ganhar</th></tr>` +
     Object.entries(tab).sort((a, b) => b[1].total - a[1].total).map(([k, t]) => line(k, t)).join("") +
-    line("Casa", { ...casa, open: 0, pot: 0 }, true) + `</table></div><p class="note">Só entram apostas já liquidadas. "Em aberto" é o valor apostado que ainda espera resultado; "Pode voltar" é quanto a pessoa recebe se todas as apostas em aberto baterem.</p>`;
+    line("Casa", { ...casa, open: 0, pot: 0 }, true) + `</table></div><p class="note">Tudo é pós-pago e em valor líquido: quem apostou R$ 50 a 2,00 e ganhou aparece com +50; se perdeu, com −50. Só entram apostas já liquidadas. "Em aberto" é o valor apostado que ainda espera resultado; "Pode ganhar" é o lucro se todas as apostas em aberto baterem.</p>`;
 }
 
 // ---------------------------------------------------------------- carga e eventos

@@ -37,20 +37,20 @@
      "id": "pts:15:6:u:96.5",
      "desc": "fredades: Under 96,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:1:u:103.5",
      "desc": "milhaggi: Under 103,5",
      "odd": 1.84,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:27:56Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B003",
@@ -63,20 +63,20 @@
      "id": "mg:15:5:6:0-10",
      "desc": "betomansur x fredades · Margem de vitória (pontos): Até 10",
      "odd": 4.04,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "mg:15:3:1:10-25",
      "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): De 10 a 25",
      "odd": 2.96,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:29:58Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B004",
@@ -194,7 +194,7 @@
      "id": "pts:15:8:u:101.5",
      "desc": "oscarteiman: Under 101,5",
      "odd": 1.87,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "pts:15:2:u:112.5",
@@ -203,11 +203,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:35:30Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B010",
@@ -220,20 +220,20 @@
      "id": "ml:15:3:1:1",
      "desc": "CoringasDoDudi x milhaggi · Vencedor: milhaggi",
      "odd": 2.59,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tot:15:5:6:u:206.5",
      "desc": "betomansur x fredades · Total de pontos: Under 206,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:35:32Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B011",
@@ -246,13 +246,13 @@
      "id": "ml:15:5:6:5",
      "desc": "betomansur x fredades · Vencedor: betomansur",
      "odd": 1.37,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "ml:15:3:1:3",
      "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
      "odd": 1.43,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:9:u:100.5",
@@ -284,14 +284,14 @@
      "id": "hc:15:5:6:6:+14.5",
      "desc": "betomansur x fredades · Handicap: fredades +14,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T13:37:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 91.5
   },
   {
    "id": "B013",
@@ -304,14 +304,14 @@
      "id": "lo:15:10",
      "desc": "Menor placar da rodada (entre os 10 times): raydiwan",
      "odd": 7.19,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:37:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B014",
@@ -364,14 +364,14 @@
      "id": "sp:toilet_gt_playoff:15:n",
      "desc": "Maior placar entre os jogos do toilet supera o maior entre os jogos do playoff (semana 15): Não",
      "odd": 2.23,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:37:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B017",
@@ -424,14 +424,14 @@
      "id": "champ:6",
      "desc": "Campeão: fredades",
      "odd": 22.77,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:48:00Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B020",
@@ -464,14 +464,14 @@
      "id": "lo:15:9",
      "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
      "odd": 7.06,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:49:23Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B022",
@@ -504,20 +504,20 @@
      "id": "hi:15:5",
      "desc": "Maior placar da rodada (entre os 10 times): betomansur",
      "odd": 7.64,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "lo:15:1",
      "desc": "Menor placar da rodada (entre os 10 times): milhaggi",
      "odd": 8.85,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:58:47Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B024",
@@ -550,14 +550,14 @@
      "id": "sp:any_lt:15:70:n",
      "desc": "Algum time faz menos de 70 na semana 15: Não",
      "odd": 1.65,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:12:44Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B026",
@@ -674,43 +674,43 @@
      "id": "pts:15:4:u:106.5",
      "desc": "henrihara: Under 106,5",
      "odd": 1.88,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:1:u:103.5",
      "desc": "milhaggi: Under 103,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "pts:15:3:o:114.5",
      "desc": "CoringasDoDudi: Over 114,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:6:u:96.5",
      "desc": "fredades: Under 96,5",
      "odd": 1.81,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:5:u:110.5",
      "desc": "betomansur: Under 110,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:8:o:101.5",
      "desc": "oscarteiman: Over 101,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:7:o:115.5",
      "desc": "urimus: Over 115,5",
      "odd": 1.88,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:2:u:112.5",
@@ -719,11 +719,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:12:50Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B031",
@@ -762,14 +762,14 @@
      "id": "mg:15:5:6:10-25",
      "desc": "betomansur x fredades · Margem de vitória (pontos): De 10 a 25",
      "odd": 3.04,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T14:14:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 152.0
   },
   {
    "id": "B033",
@@ -802,7 +802,7 @@
      "id": "mg:15:5:6:0-10",
      "desc": "betomansur x fredades · Margem de vitória (pontos): Até 10",
      "odd": 3.97,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "pts:15:10:u:101.5",
@@ -811,11 +811,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:16:38Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B035",
@@ -848,14 +848,14 @@
      "id": "sp:any_lt:15:70:n",
      "desc": "Algum time faz menos de 70 na semana 15: Não",
      "odd": 1.56,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:20:31Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B037",
@@ -868,20 +868,20 @@
      "id": "tot:15:5:6:u:206.5",
      "desc": "betomansur x fredades · Total de pontos: Under 206,5",
      "odd": 1.81,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "tot:15:3:1:o:218.5",
      "desc": "CoringasDoDudi x milhaggi · Total de pontos: Over 218,5",
      "odd": 1.85,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T14:20:33Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 100.5
   },
   {
    "id": "B038",
@@ -915,20 +915,20 @@
      "id": "mg:15:5:6:10-25",
      "desc": "betomansur x fredades · Margem de vitória (pontos): De 10 a 25",
      "odd": 2.84,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "mg:15:3:1:0-10",
      "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): Até 10",
      "odd": 3.92,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T16:21:57Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -942,20 +942,20 @@
      "id": "mg:15:3:1:0-10",
      "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): Até 10",
      "odd": 3.82,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "mg:15:5:6:0-10",
      "desc": "betomansur x fredades · Margem de vitória (pontos): Até 10",
      "odd": 3.92,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T16:23:30Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -969,20 +969,20 @@
      "id": "mg:15:3:1:25-40",
      "desc": "CoringasDoDudi x milhaggi · Margem de vitória (pontos): De 25 a 40",
      "odd": 4.28,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "mg:15:5:6:25-40",
      "desc": "betomansur x fredades · Margem de vitória (pontos): De 25 a 40",
      "odd": 4.57,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:02:34Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -996,14 +996,14 @@
      "id": "hi:15:7",
      "desc": "Maior placar da rodada (entre os 10 times): urimus",
      "odd": 5.25,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:04:03Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1101,14 +1101,14 @@
      "id": "tot:15:5:6:o:205.5",
      "desc": "betomansur x fredades · Total de pontos: Over 205,5",
      "odd": 1.93,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:11:17Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1143,14 +1143,14 @@
      "id": "ml:15:5:6:5",
      "desc": "betomansur x fredades · Vencedor: betomansur",
      "odd": 1.35,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T17:12:34Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 16.88,
    "origem": "site"
   },
   {
@@ -1206,20 +1206,20 @@
      "id": "hi:15:3",
      "desc": "Maior placar da rodada (entre os 10 times): CoringasDoDudi",
      "odd": 5.5,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "lo:15:10",
      "desc": "Menor placar da rodada (entre os 10 times): raydiwan",
      "odd": 4.96,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:14:56Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1308,20 +1308,20 @@
      "id": "lo:15:9",
      "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
      "odd": 6.61,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "hi:15:4",
      "desc": "Maior placar da rodada (entre os 10 times): henrihara",
      "odd": 10.54,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:47:42Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1377,14 +1377,14 @@
      "id": "sp:any_lt:15:70:n",
      "desc": "Algum time faz menos de 70 na semana 15: Não",
      "odd": 1.51,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T18:06:26Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1398,14 +1398,14 @@
      "id": "tot:15:5:6:o:205.5",
      "desc": "betomansur x fredades · Total de pontos: Over 205,5",
      "odd": 1.88,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T18:06:26Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1440,14 +1440,14 @@
      "id": "ml:15:5:6:5",
      "desc": "betomansur x fredades · Vencedor: betomansur",
      "odd": 1.36,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:40:19Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 136.0,
    "origem": "site"
   },
   {
@@ -1461,14 +1461,14 @@
      "id": "ml:15:3:1:3",
      "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
      "odd": 1.46,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:40:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 73.0,
    "origem": "site"
   },
   {
@@ -1524,14 +1524,14 @@
      "id": "ml:15:5:6:5",
      "desc": "betomansur x fredades · Vencedor: betomansur",
      "odd": 1.32,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:40:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 66.0,
    "origem": "site"
   },
   {
@@ -1545,13 +1545,13 @@
      "id": "ml:15:5:6:5",
      "desc": "betomansur x fredades · Vencedor: betomansur",
      "odd": 1.29,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "ml:15:3:1:3",
      "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
      "odd": 1.43,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:10:u:101.5",
@@ -1584,20 +1584,20 @@
      "id": "hi:15:3",
      "desc": "Maior placar da rodada (entre os 10 times): CoringasDoDudi",
      "odd": 5.07,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "lo:15:9",
      "desc": "Menor placar da rodada (entre os 10 times): HerbertthePervert3",
      "odd": 6.22,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T18:47:15Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1611,14 +1611,14 @@
      "id": "ml:15:5:6:6",
      "desc": "betomansur x fredades · Vencedor: fredades",
      "odd": 3.37,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T18:50:12Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1653,20 +1653,20 @@
      "id": "ml:15:5:6:6",
      "desc": "betomansur x fredades · Vencedor: fredades",
      "odd": 3.26,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "ml:15:3:1:3",
      "desc": "CoringasDoDudi x milhaggi · Vencedor: CoringasDoDudi",
      "odd": 1.4,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T00:08:10Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1680,7 +1680,7 @@
      "id": "pts:15:7:o:114.5",
      "desc": "urimus: Over 114,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:10:u:101.5",
@@ -1698,14 +1698,14 @@
      "id": "pts:15:1:u:102.5",
      "desc": "milhaggi: Under 102,5",
      "odd": 1.85,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T00:09:35Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1719,14 +1719,14 @@
      "id": "lo:15:1",
      "desc": "Menor placar da rodada (entre os 10 times): milhaggi",
      "odd": 8.58,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T00:10:30Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1803,14 +1803,14 @@
      "id": "lo:15:7",
      "desc": "Menor placar da rodada (entre os 10 times): urimus",
      "odd": 42.04,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T18:03:13Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1866,14 +1866,14 @@
      "id": "mg:15:5:6:40-",
      "desc": "betomansur x fredades · Margem de vitória (pontos): Mais de 40",
      "odd": 4.3,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-17T21:18:00Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1887,7 +1887,7 @@
      "id": "final:6",
      "desc": "Chegar na final: fredades",
      "odd": 9.46,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tfinal:1",
@@ -1896,11 +1896,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-17T21:24:05Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1914,14 +1914,14 @@
      "id": "hi:15:6",
      "desc": "Maior placar da rodada (entre os 10 times): fredades",
      "odd": 50,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-18T16:00:36Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-21T15:15:05Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   }
  ]

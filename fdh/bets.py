@@ -175,6 +175,8 @@ def main(argv=None):
 
     if a.cmd == "settle":
         weeks = [int(w) for w in odds["facts"]["scores"]]
+        if odds["facts"].get("partial"):
+            weeks.append(int(odds["facts"]["partial"]["week"]))
         rodada = max(weeks) if weeks else None
         done = []
         for b in data["bets"]:
