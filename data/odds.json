@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-21T15:16:59Z",
+ "updated_at": "2026-12-21T17:06:54Z",
  "season": 2026,
  "week": 15,
  "league": "Fantasy do Henry",
@@ -121,11 +121,11 @@
   "2": {
    "name": "davidmharari",
    "seed": 2,
-   "exp": 133.6,
+   "exp": 133.5,
    "feito": 113.24,
    "jogaram": 7,
    "faltam": 1,
-   "exp_escalado": 133.9,
+   "exp_escalado": 133.8,
    "starters": [
     {
      "id": "4984",
@@ -216,7 +216,7 @@
      "name": "Kenneth Walker III",
      "pos": "RB",
      "team": "KC",
-     "proj": 20.7,
+     "proj": 20.6,
      "flag": null,
      "status": null,
      "manual": false,
@@ -230,7 +230,7 @@
    "manuais": [
     "Jahmyr Gibbs 20,0"
    ],
-   "proj": 133.9
+   "proj": 133.8
   },
   "3": {
    "name": "CoringasDoDudi",
@@ -798,11 +798,11 @@
   "8": {
    "name": "oscarteiman",
    "seed": 3,
-   "exp": 148.9,
+   "exp": 148.8,
    "feito": 138.84,
    "jogaram": 7,
    "faltam": 1,
-   "exp_escalado": 148.4,
+   "exp_escalado": 148.3,
    "starters": [
     {
      "id": "3294",
@@ -893,7 +893,7 @@
      "name": "Travis Kelce",
      "pos": "TE",
      "team": "KC",
-     "proj": 9.6,
+     "proj": 9.5,
      "flag": null,
      "status": null,
      "manual": false,
@@ -907,16 +907,16 @@
    "entram": [],
    "saem": [],
    "manuais": [],
-   "proj": 148.4
+   "proj": 148.3
   },
   "9": {
    "name": "HerbertthePervert3",
    "seed": 10,
-   "exp": 91.2,
+   "exp": 91.1,
    "feito": 73.7,
    "jogaram": 7,
    "faltam": 1,
-   "exp_escalado": 90.8,
+   "exp_escalado": 90.7,
    "starters": [
     {
      "id": "5967",
@@ -1007,7 +1007,7 @@
      "name": "Patrick Mahomes",
      "pos": "QB",
      "team": "KC",
-     "proj": 17.1,
+     "proj": 17.0,
      "flag": null,
      "status": null,
      "manual": false,
@@ -1021,7 +1021,7 @@
    "entram": [],
    "saem": [],
    "manuais": [],
-   "proj": 90.8
+   "proj": 90.7
   },
   "10": {
    "name": "raydiwan",
@@ -1152,24 +1152,24 @@
     {
      "id": "pts:15:2:o:133.5",
      "label": "Over 133,5",
-     "p": 0.5055,
+     "p": 0.5018,
      "teams": [
       2
      ],
      "groups": [],
-     "odd": 1.83,
-     "prev": 1.84
+     "odd": 1.84,
+     "prev": 1.83
     },
     {
      "id": "pts:15:2:u:133.5",
      "label": "Under 133,5",
-     "p": 0.4945,
+     "p": 0.4983,
      "teams": [
       2
      ],
      "groups": [],
-     "odd": 1.87,
-     "prev": 1.85
+     "odd": 1.85,
+     "prev": 1.87
     }
    ],
    "open": true
@@ -1186,24 +1186,24 @@
     {
      "id": "pts:15:8:o:148.5",
      "label": "Over 148,5",
-     "p": 0.5222,
+     "p": 0.5165,
      "teams": [
       8
      ],
      "groups": [],
-     "odd": 1.77,
-     "prev": null
+     "odd": 1.79,
+     "prev": 1.77
     },
     {
      "id": "pts:15:8:u:148.5",
      "label": "Under 148,5",
-     "p": 0.4778,
+     "p": 0.4835,
      "teams": [
       8
      ],
      "groups": [],
-     "odd": 1.93,
-     "prev": null
+     "odd": 1.91,
+     "prev": 1.93
     }
    ],
    "open": true
@@ -1254,24 +1254,24 @@
     {
      "id": "pts:15:9:o:91.5",
      "label": "Over 91,5",
-     "p": 0.4872,
+     "p": 0.4833,
      "teams": [
       9
      ],
      "groups": [],
-     "odd": 2.1,
-     "prev": 2.13
+     "odd": 2.12,
+     "prev": 2.1
     },
     {
      "id": "pts:15:9:u:91.5",
      "label": "Under 91,5",
-     "p": 0.5129,
+     "p": 0.5167,
      "teams": [
       9
      ],
      "groups": [],
-     "odd": 1.65,
-     "prev": 1.63
+     "odd": 1.63,
+     "prev": 1.65
     }
    ],
    "open": true
@@ -1301,20 +1301,20 @@
     {
      "id": "hi:15:2",
      "label": "davidmharari",
-     "p": 0.0974,
+     "p": 0.0968,
      "teams": [
       2
      ],
      "groups": [
       "hi:15"
      ],
-     "odd": 9.5,
-     "prev": 10.55
+     "odd": 9.56,
+     "prev": 9.5
     },
     {
      "id": "hi:15:8",
      "label": "oscarteiman",
-     "p": 0.9025,
+     "p": 0.9031,
      "teams": [
       8
      ],
@@ -1846,7 +1846,7 @@
     {
      "id": "sp:any_ge:15:140:y",
      "label": "Sim",
-     "p": 0.9217,
+     "p": 0.9201,
      "teams": [
       "*"
      ],
@@ -1857,13 +1857,13 @@
     {
      "id": "sp:any_ge:15:140:n",
      "label": "Não",
-     "p": 0.0783,
+     "p": 0.0799,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 9.6,
-     "prev": 8.65
+     "odd": 9.44,
+     "prev": 9.6
     }
    ],
    "open": true
@@ -1880,24 +1880,24 @@
     {
      "id": "sp:any_ge:15:150:y",
      "label": "Sim",
-     "p": 0.4617,
+     "p": 0.4553,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 2.01,
-     "prev": 2.0
+     "odd": 2.04,
+     "prev": 2.01
     },
     {
      "id": "sp:any_ge:15:150:n",
      "label": "Não",
-     "p": 0.5383,
+     "p": 0.5447,
      "teams": [
       "*"
      ],
      "groups": [],
-     "odd": 1.71,
-     "prev": 1.06
+     "odd": 1.69,
+     "prev": 1.71
     }
    ],
    "open": true
@@ -2290,9 +2290,9 @@
    ]
   },
   "B011": {
-   "p": 0.7333,
-   "odd": 1.19,
-   "cashout": 87.89,
+   "p": 0.7361,
+   "odd": 1.18,
+   "cashout": 88.22,
    "legs": [
     {
      "p": 1.0,
@@ -2315,15 +2315,15 @@
      }
     },
     {
-     "p": 0.8338,
-     "odd": 1.11,
+     "p": 0.8369,
+     "odd": 1.1,
      "proj": {
-      "txt": "Projeção: 90,8 (já fez 73,7)",
+      "txt": "Projeção: 90,7 (já fez 73,7)",
       "need": "precisa ficar abaixo de 100,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 90.8,
+       "val": 90.7,
        "line": 100.5,
        "done": 73.7
       }
@@ -2359,13 +2359,13 @@
    ]
   },
   "B015": {
-   "p": 0.0783,
-   "odd": 11.81,
-   "cashout": 8.25,
+   "p": 0.0799,
+   "odd": 11.58,
+   "cashout": 8.42,
    "legs": [
     {
-     "p": 0.0783,
-     "odd": 11.81,
+     "p": 0.0799,
+     "odd": 11.58,
      "proj": null
     }
    ]
@@ -2489,20 +2489,20 @@
    ]
   },
   "B031": {
-   "p": 0.7333,
-   "odd": 1.17,
-   "cashout": 58.85,
+   "p": 0.7361,
+   "odd": 1.16,
+   "cashout": 59.07,
    "legs": [
     {
-     "p": 0.8338,
-     "odd": 1.11,
+     "p": 0.8369,
+     "odd": 1.1,
      "proj": {
-      "txt": "Projeção: 90,8 (já fez 73,7)",
+      "txt": "Projeção: 90,7 (já fez 73,7)",
       "need": "precisa ficar abaixo de 100,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 90.8,
+       "val": 90.7,
        "line": 100.5,
        "done": 73.7
       }
@@ -2610,20 +2610,20 @@
    ]
   },
   "B048": {
-   "p": 0.8338,
-   "odd": 1.11,
-   "cashout": 20.37,
+   "p": 0.8369,
+   "odd": 1.1,
+   "cashout": 20.45,
    "legs": [
     {
-     "p": 0.8338,
-     "odd": 1.11,
+     "p": 0.8369,
+     "odd": 1.1,
      "proj": {
-      "txt": "Projeção: 90,8 (já fez 73,7)",
+      "txt": "Projeção: 90,7 (já fez 73,7)",
       "need": "precisa ficar abaixo de 100,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 90.8,
+       "val": 90.7,
        "line": 100.5,
        "done": 73.7
       }
@@ -2714,13 +2714,13 @@
    ]
   },
   "B058": {
-   "p": 0.5383,
-   "odd": 1.71,
-   "cashout": 7.09,
+   "p": 0.5447,
+   "odd": 1.69,
+   "cashout": 7.18,
    "legs": [
     {
-     "p": 0.5383,
-     "odd": 1.71,
+     "p": 0.5447,
+     "odd": 1.69,
      "proj": null
     }
    ]
@@ -2760,20 +2760,20 @@
    ]
   },
   "B065": {
-   "p": 0.8586,
+   "p": 0.8614,
    "odd": 1.07,
-   "cashout": 81.14,
+   "cashout": 81.4,
    "legs": [
     {
-     "p": 0.8586,
+     "p": 0.8614,
      "odd": 1.07,
      "proj": {
-      "txt": "Projeção: 90,8 (já fez 73,7)",
+      "txt": "Projeção: 90,7 (já fez 73,7)",
       "need": "precisa ficar abaixo de 101,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 90.8,
+       "val": 90.7,
        "line": 101.5,
        "done": 73.7
       }
@@ -2782,9 +2782,9 @@
    ]
   },
   "B067": {
-   "p": 0.7553,
+   "p": 0.7577,
    "odd": 1.15,
-   "cashout": 239.18,
+   "cashout": 239.96,
    "legs": [
     {
      "p": 1.0,
@@ -2822,15 +2822,15 @@
      }
     },
     {
-     "p": 0.8586,
+     "p": 0.8614,
      "odd": 1.07,
      "proj": {
-      "txt": "Projeção: 90,8 (já fez 73,7)",
+      "txt": "Projeção: 90,7 (já fez 73,7)",
       "need": "precisa ficar abaixo de 101,5",
       "ok": true,
       "final": false,
       "bar": {
-       "val": 90.8,
+       "val": 90.7,
        "line": 101.5,
        "done": 73.7
       }
