@@ -76,7 +76,7 @@
     "tloser_final_lt": 80
   },
   "freeze": false,
-  "suspended": true,
+  "suspended": false,
   "api_url": "https://fdh-bet-vercel.vercel.app/api/bet",
   "max_multi_legs": 4,
   "active_only_from_week": 16
