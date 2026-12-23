@@ -312,6 +312,11 @@ def build_markets(ctx, cfg):
             else:
                 note = ROUND_NAMES_P.get(g["r"], "playoff")
             games.append((a, b, note, is_toilet))
+    # A partir de `active_from`, time eliminado (sem jogo na rodada) não entra em mercado nenhum da semana.
+    restrict = w >= (ctx.get("active_from") or 10 ** 9)
+    playing = {t for a, b, _, _ in games for t in (a, b)}
+    act = [t for t in rids if t in playing] if restrict else list(rids)
+    Sa = Sw[:, [col[t] for t in act]]
     for a, b, note, _ in games:
         sa, sb = Sw[:, col[a]], Sw[:, col[b]]
         d = sa - sb
@@ -344,7 +349,7 @@ def build_markets(ctx, cfg):
 
     # ---- pontos por time
     sec = f"Semana {w}: pontos por time"
-    for t in rids:
+    for t in act:
         x = Sw[:, col[t]]
         line = half_line(float(x.mean()))
         add(f"pts:{w}:{t}", "pts", sec, names[t], [
@@ -353,13 +358,12 @@ def build_markets(ctx, cfg):
 
     # ---- maior e menor placar
     sec = f"Semana {w}: maior e menor placar"
-    cols = {c: rid for rid, c in col.items()}
-    hi_counts = np.bincount(Sw.argmax(axis=1), minlength=len(col)) / len(Sw)
-    lo_counts = np.bincount(Sw.argmin(axis=1), minlength=len(col)) / len(Sw)
-    add(f"hi:{w}", "hi", sec, "Maior placar da rodada (entre os 10 times)",
-        [_sel(f"hi:{w}:{t}", names[t], hi_counts[col[t]]) for t in rids], week_close)
-    add(f"lo:{w}", "lo", sec, "Menor placar da rodada (entre os 10 times)",
-        [_sel(f"lo:{w}:{t}", names[t], lo_counts[col[t]]) for t in rids], week_close)
+    hi_counts = np.bincount(Sa.argmax(axis=1), minlength=len(act)) / len(Sa)
+    lo_counts = np.bincount(Sa.argmin(axis=1), minlength=len(act)) / len(Sa)
+    add(f"hi:{w}", "hi", sec, f"Maior placar da rodada (entre os {len(act)} times{' que ainda jogam' if restrict else ''})",
+        [_sel(f"hi:{w}:{t}", names[t], hi_counts[i]) for i, t in enumerate(act)], week_close)
+    add(f"lo:{w}", "lo", sec, f"Menor placar da rodada (entre os {len(act)} times{' que ainda jogam' if restrict else ''})",
+        [_sel(f"lo:{w}:{t}", names[t], lo_counts[i]) for i, t in enumerate(act)], week_close)
 
     # ---- longo prazo: playoffs
     sec = "Playoffs: longo prazo"
@@ -404,11 +408,12 @@ def build_markets(ctx, cfg):
     def yn(key, title, p):
         add(f"sp:{key}", "sp", sec, title, [_sel(f"sp:{key}:y", "Sim", p), _sel(f"sp:{key}:n", "Não", 1 - p)], week_close)
 
-    mx, mn = Sw.max(axis=1), Sw.min(axis=1)
+    mx, mn = Sa.max(axis=1), Sa.min(axis=1)
+    quem = f"Algum dos {len(act)} times que ainda jogam" if restrict else "Algum time"
     for x in sp["any_ge"]:
-        yn(f"any_ge:{w}:{x}", f"Algum time faz {x}+ na semana {w}", (mx >= x).mean())
+        yn(f"any_ge:{w}:{x}", f"{quem} faz {x}+ na semana {w}", (mx >= x).mean())
     for x in sp["any_lt"]:
-        yn(f"any_lt:{w}:{x}", f"Algum time faz menos de {x} na semana {w}", (mn < x).mean())
+        yn(f"any_lt:{w}:{x}", f"{quem} faz menos de {x} na semana {w}", (mn < x).mean())
     pt = [t for a, b, _, tl in games if not tl for t in (a, b)]
     tt = [t for a, b, _, tl in games if tl for t in (a, b)]
     if pt and tt:
@@ -443,10 +448,15 @@ def sel_mask(ctx, sid):
         return S[:, r, col[int(t)]]
 
     def week(w):
+        """Placares da semana, só dos times que contam para maior/menor placar e especiais."""
         r = int(w) - start
         if not 0 <= r < S.shape[1]:
             raise KeyError(w)
-        return S[:, r, :]
+        if int(w) < (ctx.get("active_from") or 10 ** 9):
+            return S[:, r, :], dict(col)
+        act = sorted({int(sim[g["m"]][s][0]) for ms, sim in ((ctx["pm"], ctx["psim"]), (ctx["tm"], ctx["tsim"]))
+                      for g in ms if g["r"] == r + 1 for s in ("a", "b")})
+        return S[:, r, [col[t] for t in act]], {t: i for i, t in enumerate(act)}
 
     def pair(a, b, x, y):
         return ((a == x) & (b == y)) | ((a == y) & (b == x))
@@ -469,8 +479,8 @@ def sel_mask(ctx, sid):
             x = sc(p[1], p[2])
             return x > float(p[4]) if p[3] == "o" else x < float(p[4])
         if k in ("hi", "lo"):
-            W = week(p[1])
-            return (W.argmax(axis=1) if k == "hi" else W.argmin(axis=1)) == col[int(p[2])]
+            W, wcol = week(p[1])
+            return (W.argmax(axis=1) if k == "hi" else W.argmin(axis=1)) == wcol[int(p[2])]
         fm = ctx["psim"][final_match(ctx["pm"], 1)]
         tf = ctx["tsim"][final_match(ctx["tm"], 1)]
         if k == "champ":
@@ -492,11 +502,12 @@ def sel_mask(ctx, sid):
         if k == "sp":
             kind, yes = p[1], p[-1] == "y"
             if kind == "any_ge":
-                hit = week(p[2]).max(axis=1) >= float(p[3])
+                hit = week(p[2])[0].max(axis=1) >= float(p[3])
             elif kind == "any_lt":
-                hit = week(p[2]).min(axis=1) < float(p[3])
+                hit = week(p[2])[0].min(axis=1) < float(p[3])
             elif kind == "toilet_gt_playoff":
-                W, r = week(p[2]), int(p[2]) - start + 1
+                r = int(p[2]) - start + 1
+                W = S[:, r - 1, :]
                 pt = [col[int(ctx["psim"][g["m"]][s][0])] for g in ctx["pm"] if g["r"] == r for s in ("a", "b")]
                 tt = [col[int(ctx["tsim"][g["m"]][s][0])] for g in ctx["tm"] if g["r"] == r for s in ("a", "b")]
                 hit = W[:, tt].max(axis=1) > W[:, pt].max(axis=1)
@@ -720,6 +731,20 @@ def build_facts(scores_by_week, pm, tm, start_week, partial=None):
         by_round[partial["week"] - start_week + 1] = dict(partial["final"])
     pr, tr = resolve_bracket(pm, by_round), resolve_bracket(tm, by_round)
     fin, thr, tfin = pr[final_match(pm, 1)], pr[final_match(pm, 3)], tr[final_match(tm, 1)]
+
+    def possible(matches, res, m):
+        """Times que ainda podem jogar a partida m."""
+        g = next(x for x in matches if x["m"] == m)
+        out = set()
+        for i in ("1", "2"):
+            if g["f" + i]:
+                kind, ref = g["f" + i]
+                known = res[ref][kind]
+                out |= {known} if known is not None else possible(matches, res, ref)
+            elif g["t" + i]:
+                out.add(g["t" + i])
+        return out
+
     out_title = [g["l"] for g in pr.values() if g["l"] is not None and not (g["p"] == 3)]
 
     def pair(g):
@@ -734,8 +759,9 @@ def build_facts(scores_by_week, pm, tm, start_week, partial=None):
         "scores": {str(w): {str(t): p for t, p in sc.items()} for w, sc in scores_by_week.items()},
         "final_week": max(g["r"] for g in pm) + start_week - 1,
         "playoff": {"champion": fin["w"], "finalists": pair(fin), "third": thr["w"], "out_of_title": out_title,
+                    "can_final": sorted(possible(pm, pr, final_match(pm, 1))), "can_third": sorted(possible(pm, pr, final_match(pm, 3))),
                     "r1": [t for g in pm if g["r"] == 1 for t in (g["t1"], g["t2"]) if t]},
-        "toilet": {"loser": tfin["l"], "finalists": pair(tfin)},
+        "toilet": {"loser": tfin["l"], "finalists": pair(tfin), "can_final": sorted(possible(tm, tr, final_match(tm, 1)))},
         "round_teams": rounds,
         "partial": None if not partial else {
             "week": str(partial["week"]), "final": {str(t): p for t, p in partial["final"].items()},
@@ -757,6 +783,9 @@ def _settle_partial(sel_id, facts):
     p = sel_id.split(":")
     k = p[0]
     fin, now, left = part["final"], part["now"], part["left"]
+    act = _active(facts, part["week"])
+    if act is not None and k in ("hi", "lo", "sp"):
+        now = {t: v for t, v in now.items() if t in act}
     lo = lambda t: fin[t] if t in fin else now[t] - SAFE_DROP                          # noqa: E731  mínimo garantido
     hi = lambda t: fin[t] if t in fin else now[t] + PLAYER_CAP * max(1, left.get(t, 1))  # noqa: E731  máximo possível
     if k in ("ml", "hc", "tot", "mg"):
@@ -808,6 +837,19 @@ def _settle_partial(sel_id, facts):
     return None
 
 
+def _active(facts, week):
+    """Times (str) que contam na semana para maior/menor placar e especiais; None = todos."""
+    if int(week) < (facts.get("active_from") or 10 ** 9):
+        return None
+    rt = facts["round_teams"].get(str(week))
+    return None if not rt else {str(t) for t in rt["playoff"] + rt["toilet"]}
+
+
+def _week_vals(facts, week):
+    act = _active(facts, week)
+    return [v for t, v in facts["scores"][str(week)].items() if act is None or t in act]
+
+
 def settle_selection(sel_id, facts, seeds=None):
     """'ganhou' | 'perdeu' | 'anulada' | None (ainda sem resultado)."""
     p = sel_id.split(":")
@@ -848,36 +890,49 @@ def settle_selection(sel_id, facts, seeds=None):
     if k in ("hi", "lo"):
         if p[1] not in sc_all:
             return None
-        vals = sc_all[p[1]].values()
+        vals = _week_vals(facts, p[1])
         target = max(vals) if k == "hi" else min(vals)
         return _wl(sc(p[1], p[2]) == target)
     if k == "champ":
         t = int(p[1])
         if po["champion"] is not None:
             return _wl(po["champion"] == t)
-        return "perdeu" if t in po["out_of_title"] else None
+        return "perdeu" if t in po["out_of_title"] or t not in po.get("can_final", [t]) else None
     if k == "final":
         t = int(p[1])
         if po["finalists"]:
             return _wl(t in po["finalists"])
-        return "perdeu" if t in po["out_of_title"] else None
+        return "perdeu" if t in po["out_of_title"] or t not in po.get("can_final", [t]) else None
+    # Quem não pode mais chegar à partida decisiva já perdeu, mesmo antes de ela ser definida.
     if k == "third":
-        return None if po["third"] is None else _wl(po["third"] == int(p[1]))
+        if po["third"] is not None:
+            return _wl(po["third"] == int(p[1]))
+        return "perdeu" if int(p[1]) not in po.get("can_third", [int(p[1])]) else None
     if k == "exact":
-        return None if not po["finalists"] else _wl(sorted(po["finalists"]) == sorted(int(x) for x in p[1].split("-")))
+        ts = [int(x) for x in p[1].split("-")]
+        if po["finalists"]:
+            return _wl(sorted(po["finalists"]) == sorted(ts))
+        return "perdeu" if any(t not in po.get("can_final", ts) for t in ts) else None
     if k == "tloser":
-        return None if to["loser"] is None else _wl(to["loser"] == int(p[1]))
+        if to["loser"] is not None:
+            return _wl(to["loser"] == int(p[1]))
+        return "perdeu" if int(p[1]) not in to.get("can_final", [int(p[1])]) else None
     if k == "texact":
-        return None if not to["finalists"] else _wl(sorted(to["finalists"]) == sorted(int(x) for x in p[1].split("-")))
+        ts = [int(x) for x in p[1].split("-")]
+        if to["finalists"]:
+            return _wl(sorted(to["finalists"]) == sorted(ts))
+        return "perdeu" if any(t not in to.get("can_final", ts) for t in ts) else None
     if k == "tfinal":
-        return None if not to["finalists"] else _wl(int(p[1]) in to["finalists"])
+        if to["finalists"]:
+            return _wl(int(p[1]) in to["finalists"])
+        return "perdeu" if int(p[1]) not in to.get("can_final", [int(p[1])]) else None
     if k == "sp":
         kind, yes = p[1], p[-1] == "y"
         fw = str(facts["final_week"])
         if kind in ("any_ge", "any_lt"):
             if p[2] not in sc_all:
                 return None
-            vals = sc_all[p[2]].values()
+            vals = _week_vals(facts, p[2])
             hit = max(vals) >= float(p[3]) if kind == "any_ge" else min(vals) < float(p[3])
             return _wl(hit == yes)
         if kind == "toilet_gt_playoff":

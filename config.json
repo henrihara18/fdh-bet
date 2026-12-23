@@ -14,16 +14,7 @@
       "Doubtful"
     ],
     "fallback_last_games": 4,
-    "projection_overrides": {
-      "9221": {
-        "name": "Jahmyr Gibbs",
-        "pts": 20
-      },
-      "6790": {
-        "name": "D'Andre Swift",
-        "pts": 15
-      }
-    },
+    "projection_overrides": {},
     "projection_weight": 0.5
   },
   "margin": {
@@ -87,5 +78,6 @@
   "freeze": false,
   "suspended": true,
   "api_url": "https://fdh-bet-vercel.vercel.app/api/bet",
-  "max_multi_legs": 4
+  "max_multi_legs": 4,
+  "active_only_from_week": 16
 }

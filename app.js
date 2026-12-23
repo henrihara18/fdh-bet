@@ -73,7 +73,7 @@ function renderOdds() {
   let h = "";
   if (ODDS.suspended) h += '<div class="alert"><b>Apostas suspensas por enquanto.</b> As odds estão sendo atualizadas; volte daqui a pouco.</div>';
   ODDS.warnings.forEach((w) => { h += `<div class="alert">${esc(w)}</div>`; });
-  const teams = Object.values(ODDS.teams).sort((a, b) => a.seed - b.seed);
+  const teams = Object.values(ODDS.teams).filter((t) => t.ativo !== false).sort((a, b) => a.seed - b.seed);
   const andamento = teams.some((t) => t.jogaram);
   if (ODDS.live && !ODDS.suspended) h += '<div class="alert"><b>Jogo em andamento: apostas fechadas.</b> Reabrem depois do jogo, com as odds atualizadas pelos pontos de quem jogou.</div>';
   h += `<details><summary>Pontos esperados na semana ${ODDS.week}</summary><div class="scroll"><table><tr><th>Time</th><th>Esperado</th>${andamento ? "<th>Já fez</th><th>Faltam</th>" : ""}<th>Projeção</th><th>Média*</th></tr>` +

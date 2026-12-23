@@ -258,20 +258,20 @@
      "id": "pts:15:9:u:100.5",
      "desc": "HerbertthePervert3: Under 100,5",
      "odd": 1.88,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:10:u:101.5",
      "desc": "raydiwan: Under 101,5",
      "odd": 1.86,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T13:37:41Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 102.75
   },
   {
    "id": "B012",
@@ -344,14 +344,14 @@
      "id": "sp:any_ge:15:140:n",
      "desc": "Algum time faz 140+ na semana 15: Não",
      "odd": 1.95,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:37:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B016",
@@ -736,20 +736,20 @@
      "id": "pts:15:9:u:100.5",
      "desc": "HerbertthePervert3: Under 100,5",
      "odd": 1.86,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:10:u:101.5",
      "desc": "raydiwan: Under 101,5",
      "odd": 1.85,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T14:12:52Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 68.8
   },
   {
    "id": "B032",
@@ -828,14 +828,14 @@
      "id": "tloser:3",
      "desc": "Perde o toilet (paga a prenda): CoringasDoDudi",
      "odd": 32.32,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:16:39Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-23T12:29:17Z",
+   "rodada": 15,
+   "retorno": 0.0
   },
   {
    "id": "B036",
@@ -1122,14 +1122,14 @@
      "id": "pts:15:9:u:100.5",
      "desc": "HerbertthePervert3: Under 100,5",
      "odd": 1.81,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T17:12:34Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 22.62,
    "origem": "site"
   },
   {
@@ -1185,14 +1185,14 @@
      "id": "tfinal:3",
      "desc": "Chega na final do toilet: CoringasDoDudi",
      "odd": 8.1,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:12:34Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:29:17Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1233,7 +1233,7 @@
      "id": "exact:6-8",
      "desc": "Final exata: oscarteiman x fredades",
      "odd": 24.17,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tloser:1",
@@ -1242,11 +1242,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:15:44Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:29:17Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1356,14 +1356,14 @@
      "id": "sp:any_ge:15:150:n",
      "desc": "Algum time faz 150+ na semana 15: Não",
      "odd": 1.22,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:06:26Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 12.2,
    "origem": "site"
   },
   {
@@ -1482,14 +1482,14 @@
      "id": "pts:15:10:u:101.5",
      "desc": "raydiwan: Under 101,5",
      "odd": 1.79,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:40:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 89.5,
    "origem": "site"
   },
   {
@@ -1503,14 +1503,14 @@
      "id": "pts:15:9:u:101.5",
      "desc": "HerbertthePervert3: Under 101,5",
      "odd": 1.75,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:40:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 87.5,
    "origem": "site"
   },
   {
@@ -1557,20 +1557,20 @@
      "id": "pts:15:10:u:101.5",
      "desc": "raydiwan: Under 101,5",
      "odd": 1.73,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:15:9:u:101.5",
      "desc": "HerbertthePervert3: Under 101,5",
      "odd": 1.7,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T18:41:53Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 271.5,
    "origem": "site"
   },
   {
@@ -1782,14 +1782,14 @@
      "id": "texact:3-4",
      "desc": "Final exata do toilet: CoringasDoDudi x henrihara",
      "odd": 31.43,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T18:02:04Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:29:17Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1824,14 +1824,14 @@
      "id": "hi:15:10",
      "desc": "Maior placar da rodada (entre os 10 times): raydiwan",
      "odd": 27.41,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-17T12:03:31Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-23T12:07:36Z",
+   "rodada": 15,
+   "retorno": 0.0,
    "origem": "site"
   },
   {

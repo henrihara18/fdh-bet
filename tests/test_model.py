@@ -214,6 +214,22 @@ class Limits(unittest.TestCase):
         self.assertEqual(s("champ:2"), "perdeu"); self.assertIsNone(s("champ:1")); self.assertIsNone(s("tloser:4"))
         self.assertIsNone(s("pts:16:1:o:100.5"))             # semana seguinte não entra
 
+    def test_eliminated_teams_and_active_only(self):
+        # semana 16 só com os times 1, 2, 4 e 5 em disputa; o 3 (livre do toilet) e o 6 (eliminado) fizeram os extremos
+        facts = {"scores": {"16": {"1": 100.0, "2": 90.0, "3": 160.0, "4": 95.0, "5": 80.0, "6": 40.0}}, "final_week": 17, "active_from": 16,
+                 "playoff": {"champion": None, "finalists": None, "third": None, "out_of_title": [6], "r1": [5, 6], "can_final": [1, 2, 5], "can_third": [1, 2, 5]},
+                 "toilet": {"loser": None, "finalists": None, "can_final": [4, 9]}, "round_teams": {"16": {"playoff": [1, 5], "toilet": [2, 4]}}}
+        s = lambda i: model.settle_selection(i, facts, {})  # noqa: E731
+        self.assertEqual(s("hi:16:1"), "ganhou"); self.assertEqual(s("lo:16:5"), "ganhou")     # 3 e 6 não contam
+        self.assertEqual(s("sp:any_ge:16:150:n"), "ganhou"); self.assertEqual(s("sp:any_lt:16:60:n"), "ganhou")
+        facts["active_from"] = None
+        self.assertEqual(s("hi:16:1"), "perdeu"); self.assertEqual(s("sp:any_lt:16:60:y"), "ganhou")   # regra antiga: os 10
+        # quem não pode mais chegar à decisão perde na hora
+        self.assertEqual(s("third:6"), "perdeu"); self.assertIsNone(s("third:5"))
+        self.assertEqual(s("exact:2-6"), "perdeu"); self.assertIsNone(s("exact:1-2"))
+        self.assertEqual(s("tloser:3"), "perdeu"); self.assertEqual(s("tfinal:3"), "perdeu"); self.assertIsNone(s("tloser:4"))
+        self.assertEqual(s("texact:3-4"), "perdeu"); self.assertIsNone(s("texact:4-9"))
+
     def test_cumulative_limit_per_person(self):
         bets = [
             {"status": "confirmada", "apelido": "Beto ", "valor": 60, "pernas": [{"id": "champ:7", "odd": 2.6}]},

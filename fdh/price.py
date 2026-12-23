@@ -157,6 +157,7 @@ def main(argv=None):
             print("nota: classificação recalculada pelos placares de /matchups difere da oficial do Sleeper; usando a oficial.", file=sys.stderr)
     tm = model.toilet_bracket({s: t for t, s in seeds.items()})
     facts = model.build_facts(week_scores, pm, tm, start)
+    facts["active_from"] = cfg.get("active_only_from_week")
     season_mean = model.shrunk_means(points, cfg["model"]["shrink_weeks"])
 
     bets = load_json("data/bets.json", {"bets": []})["bets"]
@@ -258,6 +259,7 @@ def main(argv=None):
             facts = model.build_facts(week_scores, pm, tm, start, {
                 "week": cw, "final": fim, "now": {t: round(done_pts[t], 2) for t in rids},
                 "left": {t: out["teams"][str(t)]["faltam"] for t in rids}})
+            facts["active_from"] = cfg.get("active_only_from_week")
             out["facts"] = facts
 
         # ---- simulação
@@ -277,7 +279,7 @@ def main(argv=None):
                     S[:, r, col[t]] = rng.normal(mu, sd, mc["sims"])
         ctx = {"week": cw, "start_week": start, "names": names, "seeds": seeds, "S": S, "col": col, "pm": pm, "tm": tm,
                "psim": model.simulate_bracket(pm, S, col), "tsim": model.simulate_bracket(tm, S, col),
-               "n_playoff": n_playoff, "closes": {"week": week_close, "team": team_close}}
+               "n_playoff": n_playoff, "active_from": cfg.get("active_only_from_week"), "closes": {"week": week_close, "team": team_close}}
         exposures = model.exposure_by_side(bets)
         for mk in model.build_markets(ctx, cfg):
             model.price_market(mk, exposures, cfg)
@@ -290,7 +292,10 @@ def main(argv=None):
             out["markets"].append(mk)
         out["season_mean"] = {str(t): round(v, 1) for t, v in season_mean.items()}
         # como cada aposta em aberto está hoje (aba Apostas do site)
-        out["bets_live"] = model.live_bets(ctx, bets, cfg, {int(t): v for t, v in out["teams"].items()}, week_scores)
+        act = model._active(facts, cw)
+        for t, v in out["teams"].items():
+            v["ativo"] = act is None or t in act      # eliminado: sem jogo na rodada, fora de todos os mercados
+        out["bets_live"] = model.live_bets(ctx, bets, cfg, {int(t): v for t, v in out["teams"].items() if v["ativo"]}, week_scores)
 
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data/odds.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
