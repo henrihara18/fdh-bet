@@ -2034,6 +2034,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B086",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 50,
+   "odd": 8.29,
+   "pernas": [
+    {
+     "id": "hi:16:2",
+     "desc": "Maior placar da rodada (entre os 8 times que ainda jogam): davidmharari",
+     "odd": 4.66,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:16:9:1:u:199.5",
+     "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
+     "odd": 1.78,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-24T01:47:05Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
