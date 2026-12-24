@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:46:36Z",
+ "updated_at": "2026-12-24T01:47:23Z",
  "season": 2026,
  "week": 16,
  "league": "Fantasy do Henry",
@@ -1642,8 +1642,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 1.91,
-     "prev": 1.89
+     "odd": 1.98,
+     "prev": 1.91
     },
     {
      "id": "tot:16:9:1:u:199.5",
@@ -1656,8 +1656,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 1.78,
-     "prev": 1.81
+     "odd": 1.73,
+     "prev": 1.78
     }
    ],
    "open": true
@@ -2209,8 +2209,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 5.49,
-     "prev": 5.33
+     "odd": 5.7,
+     "prev": 5.49
     },
     {
      "id": "hi:16:2",
@@ -2222,8 +2222,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 4.66,
-     "prev": 4.55
+     "odd": 3.83,
+     "prev": 4.66
     },
     {
      "id": "hi:16:8",
@@ -2235,8 +2235,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 7.04,
-     "prev": 9.68
+     "odd": 7.39,
+     "prev": 7.04
     },
     {
      "id": "hi:16:5",
@@ -2248,8 +2248,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 5.08,
-     "prev": 4.94
+     "odd": 5.26,
+     "prev": 5.08
     },
     {
      "id": "hi:16:1",
@@ -2261,8 +2261,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 10.25,
-     "prev": 9.7
+     "odd": 11.01,
+     "prev": 10.25
     },
     {
      "id": "hi:16:4",
@@ -2274,8 +2274,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 7.57,
-     "prev": 7.27
+     "odd": 7.98,
+     "prev": 7.57
     },
     {
      "id": "hi:16:10",
@@ -2287,8 +2287,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 15.24,
-     "prev": 14.05
+     "odd": 16.96,
+     "prev": 15.24
     },
     {
      "id": "hi:16:9",
@@ -2300,8 +2300,8 @@
      "groups": [
       "hi:16"
      ],
-     "odd": 19.96,
-     "prev": 17.97
+     "odd": 23.01,
+     "prev": 19.96
     }
    ],
    "open": true
@@ -3854,6 +3854,38 @@
      "proj": {
       "txt": "Projeção: urimus 110,0 x 122,5 betomansur",
       "need": "precisa vencer",
+      "ok": false,
+      "final": false
+     }
+    },
+    {
+     "p": 0.5042,
+     "odd": 1.83,
+     "proj": {
+      "txt": "Projeção do jogo: 200,8",
+      "need": "precisa ficar abaixo de 199,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 200.8,
+       "line": 199.5,
+       "done": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "B086": {
+   "p": 0.1159,
+   "odd": 8.33,
+   "cashout": 56.05,
+   "legs": [
+    {
+     "p": 0.2035,
+     "odd": 4.55,
+     "proj": {
+      "txt": "Projeção: 116,4, hoje o 2º maior da rodada",
+      "need": "precisa ser o maior",
       "ok": false,
       "final": false
      }
