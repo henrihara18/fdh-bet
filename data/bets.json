@@ -1956,6 +1956,45 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B084",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 11.58,
+   "pernas": [
+    {
+     "id": "tot:16:7:5:o:224.5",
+     "desc": "urimus x betomansur · Total de pontos: Over 224,5",
+     "odd": 1.87,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:16:2:8:o:217.5",
+     "desc": "davidmharari x oscarteiman · Total de pontos: Over 217,5",
+     "odd": 1.86,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:16:9:1:u:199.5",
+     "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
+     "odd": 1.83,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:16:4:10:u:206.5",
+     "desc": "henrihara x raydiwan · Total de pontos: Under 206,5",
+     "odd": 1.82,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-24T01:44:43Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
