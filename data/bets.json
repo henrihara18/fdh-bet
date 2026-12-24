@@ -2061,6 +2061,39 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B087",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 30.84,
+   "pernas": [
+    {
+     "id": "mg:16:7:5:0-10",
+     "desc": "urimus x betomansur · Margem de vitória (pontos): Até 10",
+     "odd": 3.68,
+     "status": "aberta"
+    },
+    {
+     "id": "mg:16:9:1:10-25",
+     "desc": "HerbertthePervert3 x milhaggi · Margem de vitória (pontos): De 10 a 25",
+     "odd": 2.9,
+     "status": "aberta"
+    },
+    {
+     "id": "mg:16:4:10:10-25",
+     "desc": "henrihara x raydiwan · Margem de vitória (pontos): De 10 a 25",
+     "odd": 2.89,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-24T01:47:53Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
