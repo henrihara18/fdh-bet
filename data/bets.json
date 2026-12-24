@@ -1995,6 +1995,45 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B085",
+   "apelido": "dudi",
+   "tipo": "multipla",
+   "valor": 20,
+   "odd": 163.12,
+   "pernas": [
+    {
+     "id": "lo:16:10",
+     "desc": "Menor placar da rodada (entre os 8 times que ainda jogam): raydiwan",
+     "odd": 4.9,
+     "status": "aberta"
+    },
+    {
+     "id": "hi:16:8",
+     "desc": "Maior placar da rodada (entre os 8 times que ainda jogam): oscarteiman",
+     "odd": 9.68,
+     "status": "aberta"
+    },
+    {
+     "id": "ml:16:7:5:7",
+     "desc": "urimus x betomansur · Vencedor: urimus",
+     "odd": 1.9,
+     "status": "aberta"
+    },
+    {
+     "id": "tot:16:9:1:u:199.5",
+     "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
+     "odd": 1.81,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-24T01:46:13Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
