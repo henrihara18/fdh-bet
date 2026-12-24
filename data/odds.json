@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-24T01:47:23Z",
+ "updated_at": "2026-12-24T01:48:09Z",
  "season": 2026,
  "week": 16,
  "league": "Fantasy do Henry",
@@ -1306,8 +1306,8 @@
      "groups": [
       "g:16:7:5"
      ],
-     "odd": 3.68,
-     "prev": 3.67
+     "odd": 3.49,
+     "prev": 3.68
     },
     {
      "id": "mg:16:7:5:10-25",
@@ -1320,8 +1320,8 @@
      "groups": [
       "g:16:7:5"
      ],
-     "odd": 2.83,
-     "prev": 2.84
+     "odd": 2.87,
+     "prev": 2.83
     },
     {
      "id": "mg:16:7:5:25-40",
@@ -1334,8 +1334,8 @@
      "groups": [
       "g:16:7:5"
      ],
-     "odd": 4.14,
-     "prev": 4.13
+     "odd": 4.23,
+     "prev": 4.14
     },
     {
      "id": "mg:16:7:5:40-",
@@ -1348,8 +1348,8 @@
      "groups": [
       "g:16:7:5"
      ],
-     "odd": 4.64,
-     "prev": 4.62
+     "odd": 4.75,
+     "prev": 4.64
     }
    ],
    "open": true
@@ -1682,8 +1682,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 3.75,
-     "prev": 3.74
+     "odd": 3.81,
+     "prev": 3.75
     },
     {
      "id": "mg:16:9:1:10-25",
@@ -1696,8 +1696,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 2.9,
-     "prev": 2.89
+     "odd": 2.81,
+     "prev": 2.9
     },
     {
      "id": "mg:16:9:1:25-40",
@@ -1710,8 +1710,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 4.13,
-     "prev": 4.14
+     "odd": 4.2,
+     "prev": 4.13
     },
     {
      "id": "mg:16:9:1:40-",
@@ -1724,8 +1724,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 4.38,
-     "prev": 4.41
+     "odd": 4.45,
+     "prev": 4.38
     }
    ],
    "open": true
@@ -1870,8 +1870,8 @@
      "groups": [
       "g:16:4:10"
      ],
-     "odd": 3.8,
-     "prev": 3.82
+     "odd": 3.86,
+     "prev": 3.8
     },
     {
      "id": "mg:16:4:10:10-25",
@@ -1884,8 +1884,8 @@
      "groups": [
       "g:16:4:10"
      ],
-     "odd": 2.89,
-     "prev": 2.9
+     "odd": 2.79,
+     "prev": 2.89
     },
     {
      "id": "mg:16:4:10:25-40",
@@ -1898,8 +1898,8 @@
      "groups": [
       "g:16:4:10"
      ],
-     "odd": 4.14,
-     "prev": 4.15
+     "odd": 4.21,
+     "prev": 4.14
     },
     {
      "id": "mg:16:4:10:40-",
@@ -1912,8 +1912,8 @@
      "groups": [
       "g:16:4:10"
      ],
-     "odd": 4.34,
-     "prev": 4.29
+     "odd": 4.41,
+     "prev": 4.34
     }
    ],
    "open": true
@@ -3903,6 +3903,43 @@
        "line": 199.5,
        "done": 0.0
       }
+     }
+    }
+   ]
+  },
+  "B087": {
+   "p": 0.0258,
+   "odd": 30.84,
+   "cashout": 20.05,
+   "legs": [
+    {
+     "p": 0.2514,
+     "odd": 3.68,
+     "proj": {
+      "txt": "Projeção: diferença de 12,5 pontos",
+      "need": "precisa ficar abaixo de 10",
+      "ok": false,
+      "final": false
+     }
+    },
+    {
+     "p": 0.3184,
+     "odd": 2.9,
+     "proj": {
+      "txt": "Projeção: diferença de 4,6 pontos",
+      "need": "precisa ficar entre 10 e 25",
+      "ok": false,
+      "final": false
+     }
+    },
+    {
+     "p": 0.3203,
+     "odd": 2.89,
+     "proj": {
+      "txt": "Projeção: diferença de 9,7 pontos",
+      "need": "precisa ficar entre 10 e 25",
+      "ok": false,
+      "final": false
      }
     }
    ]
