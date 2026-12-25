@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T17:31:17Z",
+ "updated_at": "2026-12-25T17:32:47Z",
  "season": 2026,
  "week": 16,
  "league": "Fantasy do Henry",
@@ -1646,8 +1646,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 1.95,
-     "prev": null
+     "odd": 2.02,
+     "prev": 1.95
     },
     {
      "id": "tot:16:9:1:u:191.5",
@@ -1660,8 +1660,8 @@
      "groups": [
       "g:16:9:1"
      ],
-     "odd": 1.76,
-     "prev": 1.75
+     "odd": 1.7,
+     "prev": 1.76
     }
    ],
    "open": true
@@ -4118,6 +4118,28 @@
        "val": 99.4,
        "line": 96.5,
        "done": 0.0
+      }
+     }
+    }
+   ]
+  },
+  "B092": {
+   "p": 0.4959,
+   "odd": 1.86,
+   "cashout": 47.13,
+   "legs": [
+    {
+     "p": 0.4959,
+     "odd": 1.86,
+     "proj": {
+      "txt": "Projeção do jogo: 194,3 (já fez 2,8)",
+      "need": "precisa ficar abaixo de 191,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 194.3,
+       "line": 191.5,
+       "done": 2.8
       }
      }
     }
