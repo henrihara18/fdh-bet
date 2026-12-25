@@ -2208,6 +2208,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B092",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 50,
+   "odd": 1.76,
+   "pernas": [
+    {
+     "id": "tot:16:9:1:u:191.5",
+     "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 191,5",
+     "odd": 1.76,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-25T17:32:32Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
