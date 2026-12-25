@@ -2121,6 +2121,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B089",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 30,
+   "odd": 3.27,
+   "pernas": [
+    {
+     "id": "pts:16:9:u:96.5",
+     "desc": "HerbertthePervert3: Under 96,5",
+     "odd": 1.85,
+     "status": "aberta"
+    },
+    {
+     "id": "pts:16:10:u:98.5",
+     "desc": "raydiwan: Under 98,5",
+     "odd": 1.77,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-25T17:28:18Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
