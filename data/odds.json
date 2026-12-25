@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T17:29:20Z",
+ "updated_at": "2026-12-25T17:31:17Z",
  "season": 2026,
  "week": 16,
  "league": "Fantasy do Henry",
@@ -2007,8 +2007,8 @@
       8
      ],
      "groups": [],
-     "odd": 1.84,
-     "prev": null
+     "odd": 1.83,
+     "prev": 1.84
     },
     {
      "id": "pts:16:8:u:104.5",
@@ -2018,8 +2018,8 @@
       8
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": null
+     "odd": 1.87,
+     "prev": 1.85
     }
    ],
    "open": true
@@ -2109,8 +2109,8 @@
       4
      ],
      "groups": [],
-     "odd": 1.88,
-     "prev": 1.86
+     "odd": 1.89,
+     "prev": 1.88
     },
     {
      "id": "pts:16:4:u:107.5",
@@ -2120,8 +2120,8 @@
       4
      ],
      "groups": [],
-     "odd": 1.82,
-     "prev": 1.83
+     "odd": 1.8,
+     "prev": 1.82
     }
    ],
    "open": true
@@ -2143,8 +2143,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.97,
-     "prev": 1.93
+     "odd": 1.99,
+     "prev": 1.97
     },
     {
      "id": "pts:16:10:u:98.5",
@@ -2154,8 +2154,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.73,
-     "prev": 1.77
+     "odd": 1.72,
+     "prev": 1.73
     }
    ],
    "open": true
@@ -2177,8 +2177,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.89,
-     "prev": 1.85
+     "odd": 1.9,
+     "prev": 1.89
     },
     {
      "id": "pts:16:9:u:96.5",
@@ -2188,8 +2188,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.81,
-     "prev": 1.85
+     "odd": 1.8,
+     "prev": 1.81
     }
    ],
    "open": true
@@ -4052,6 +4052,73 @@
       "need": "precisa ser o menor",
       "ok": true,
       "final": false
+     }
+    }
+   ]
+  },
+  "B091": {
+   "p": 0.0642,
+   "odd": 11.34,
+   "cashout": 9.16,
+   "legs": [
+    {
+     "p": 0.5019,
+     "odd": 1.84,
+     "proj": {
+      "txt": "Projeção: 104,8",
+      "need": "precisa passar de 104,5",
+      "ok": true,
+      "final": false,
+      "bar": {
+       "val": 104.8,
+       "line": 104.5,
+       "done": 0.0
+      }
+     }
+    },
+    {
+     "p": 0.5083,
+     "odd": 1.82,
+     "proj": {
+      "txt": "Projeção: 112,2",
+      "need": "precisa ficar abaixo de 107,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 112.2,
+       "line": 107.5,
+       "done": 0.0
+      }
+     }
+    },
+    {
+     "p": 0.5054,
+     "odd": 1.83,
+     "proj": {
+      "txt": "Projeção: 101,6",
+      "need": "precisa ficar abaixo de 98,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 101.6,
+       "line": 98.5,
+       "done": 0.0
+      }
+     }
+    },
+    {
+     "p": 0.5004,
+     "odd": 1.85,
+     "proj": {
+      "txt": "Projeção: 99,4",
+      "need": "precisa ficar abaixo de 96,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 99.4,
+       "line": 96.5,
+       "done": 0.0
+      }
      }
     }
    ]
