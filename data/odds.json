@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-25T17:27:23Z",
+ "updated_at": "2026-12-25T17:28:37Z",
  "season": 2026,
  "week": 16,
  "league": "Fantasy do Henry",
@@ -2143,8 +2143,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.93,
-     "prev": 1.89
+     "odd": 1.97,
+     "prev": 1.93
     },
     {
      "id": "pts:16:10:u:98.5",
@@ -2154,8 +2154,8 @@
       10
      ],
      "groups": [],
-     "odd": 1.77,
-     "prev": 1.8
+     "odd": 1.73,
+     "prev": 1.77
     }
    ],
    "open": true
@@ -2177,8 +2177,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": 1.84
+     "odd": 1.89,
+     "prev": 1.85
     },
     {
      "id": "pts:16:9:u:96.5",
@@ -2188,8 +2188,8 @@
       9
      ],
      "groups": [],
-     "odd": 1.85,
-     "prev": null
+     "odd": 1.81,
+     "prev": 1.85
     }
    ],
    "open": true
@@ -3998,6 +3998,43 @@
       "need": "precisa vencer",
       "ok": true,
       "final": false
+     }
+    }
+   ]
+  },
+  "B089": {
+   "p": 0.2533,
+   "odd": 3.39,
+   "cashout": 28.98,
+   "legs": [
+    {
+     "p": 0.5004,
+     "odd": 1.85,
+     "proj": {
+      "txt": "Projeção: 99,4",
+      "need": "precisa ficar abaixo de 96,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 99.4,
+       "line": 96.5,
+       "done": 0.0
+      }
+     }
+    },
+    {
+     "p": 0.5054,
+     "odd": 1.83,
+     "proj": {
+      "txt": "Projeção: 101,6",
+      "need": "precisa ficar abaixo de 98,5",
+      "ok": false,
+      "final": false,
+      "bar": {
+       "val": 101.6,
+       "line": 98.5,
+       "done": 0.0
+      }
      }
     }
    ]
