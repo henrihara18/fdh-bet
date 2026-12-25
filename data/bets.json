@@ -2148,6 +2148,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B090",
+   "apelido": "beto",
+   "tipo": "simples",
+   "valor": 20,
+   "odd": 4.44,
+   "pernas": [
+    {
+     "id": "lo:16:1",
+     "desc": "Menor placar da rodada (entre os 8 times que ainda jogam): milhaggi",
+     "odd": 4.44,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-25T17:29:05Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
