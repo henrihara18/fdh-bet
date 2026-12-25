@@ -2094,6 +2094,33 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B088",
+   "apelido": "beto",
+   "tipo": "multipla",
+   "valor": 10,
+   "odd": 2.75,
+   "pernas": [
+    {
+     "id": "ml:16:9:1:9",
+     "desc": "HerbertthePervert3 x milhaggi · Vencedor: HerbertthePervert3",
+     "odd": 1.83,
+     "status": "aberta"
+    },
+    {
+     "id": "ml:16:4:10:4",
+     "desc": "henrihara x raydiwan · Vencedor: henrihara",
+     "odd": 1.5,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-25T17:27:04Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
