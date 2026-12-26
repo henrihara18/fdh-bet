@@ -2229,6 +2229,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B093",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 50,
+   "odd": 1.86,
+   "pernas": [
+    {
+     "id": "pts:16:5:o:115.5",
+     "desc": "betomansur: Over 115,5",
+     "odd": 1.86,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-26T09:08:10Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
