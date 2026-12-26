@@ -2250,6 +2250,27 @@
    "rodada": null,
    "retorno": null,
    "origem": "site"
+  },
+  {
+   "id": "B094",
+   "apelido": "uri",
+   "tipo": "simples",
+   "valor": 80,
+   "odd": 1.8,
+   "pernas": [
+    {
+     "id": "tot:16:7:5:o:245.5",
+     "desc": "urimus x betomansur · Total de pontos: Over 245,5",
+     "odd": 1.8,
+     "status": "aberta"
+    }
+   ],
+   "status": "confirmada",
+   "criada_em": "2026-12-26T09:10:36Z",
+   "liquidada_em": null,
+   "rodada": null,
+   "retorno": null,
+   "origem": "site"
   }
  ]
 }
