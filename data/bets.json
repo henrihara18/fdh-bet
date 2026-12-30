@@ -11,20 +11,20 @@
      "id": "exact:2-5",
      "desc": "Final exata: davidmharari x betomansur",
      "odd": 5.77,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tloser:10",
      "desc": "Perde o toilet (paga a prenda): raydiwan",
      "odd": 2.95,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:26:29Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B002",
@@ -131,14 +131,14 @@
      "id": "final:8",
      "desc": "Chegar na final: oscarteiman (Equipe 4a Força)",
      "odd": 2.8,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T13:33:11Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 140.0,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
   },
   {
@@ -152,14 +152,14 @@
      "id": "tloser:9",
      "desc": "Perde o toilet (paga a prenda): HerbertthePervert3 (Entorta Varal)",
      "odd": 2.55,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:33:11Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "aposta feita antes dos playoffs, lançada à mão"
   },
   {
@@ -404,14 +404,14 @@
      "id": "champ:5",
      "desc": "Campeão: betomansur",
      "odd": 7.39,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:44:26Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B019",
@@ -444,14 +444,14 @@
      "id": "champ:5",
      "desc": "Campeão: betomansur",
      "odd": 7.39,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T13:48:00Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B021",
@@ -570,7 +570,7 @@
      "id": "tloser:10",
      "desc": "Perde o toilet (paga a prenda): raydiwan",
      "odd": 3.05,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "third:5",
@@ -579,11 +579,11 @@
      "status": "aberta"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:12:45Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B027",
@@ -596,20 +596,20 @@
      "id": "tfinal:10",
      "desc": "Chega na final do toilet: raydiwan",
      "odd": 1.59,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "final:2",
      "desc": "Chegar na final: davidmharari",
      "odd": 1.56,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:12:46Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B028",
@@ -782,14 +782,14 @@
      "id": "third:7",
      "desc": "Terminar em 3º: urimus",
      "odd": 4.44,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T14:16:37Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0
   },
   {
    "id": "B034",
@@ -894,14 +894,14 @@
      "id": "exact:2-7",
      "desc": "Final exata: urimus x davidmharari",
      "odd": 2.46,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T15:53:28Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1017,14 +1017,14 @@
      "id": "texact:9-10",
      "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
      "odd": 2.49,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:04:38Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1038,14 +1038,14 @@
      "id": "texact:1-10",
      "desc": "Final exata do toilet: milhaggi x raydiwan",
      "odd": 6.65,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:05:31Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1059,14 +1059,14 @@
      "id": "texact:9-10",
      "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
      "odd": 2.41,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:06:15Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1080,14 +1080,14 @@
      "id": "texact:9-10",
      "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
      "odd": 2.3,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:08:44Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1164,14 +1164,14 @@
      "id": "final:7",
      "desc": "Chegar na final: urimus",
      "odd": 1.49,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-15T17:12:34Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 18.62,
    "origem": "site"
   },
   {
@@ -1281,20 +1281,20 @@
      "id": "exact:2-7",
      "desc": "Final exata: urimus x davidmharari",
      "odd": 2.46,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "texact:1-4",
      "desc": "Final exata do toilet: milhaggi x henrihara",
      "odd": 10.17,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:33:46Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1335,14 +1335,14 @@
      "id": "sp:champ_r1:y",
      "desc": "Campeão sai da 1ª rodada (betomansur ou fredades): Sim",
      "odd": 5.57,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T17:52:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:48:58Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1419,14 +1419,14 @@
      "id": "tloser:10",
      "desc": "Perde o toilet (paga a prenda): raydiwan",
      "odd": 3.11,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T18:31:53Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1632,14 +1632,14 @@
      "id": "texact:9-10",
      "desc": "Final exata do toilet: raydiwan x HerbertthePervert3",
      "odd": 2.23,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-15T19:46:12Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1761,14 +1761,14 @@
      "id": "champ:2",
      "desc": "Campeão: davidmharari",
      "odd": 3.74,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-16T17:55:29Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1935,26 +1935,26 @@
      "id": "ml:16:2:8:8",
      "desc": "davidmharari x oscarteiman · Vencedor: oscarteiman",
      "odd": 2.58,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "ml:16:9:1:1",
      "desc": "HerbertthePervert3 x milhaggi · Vencedor: milhaggi",
      "odd": 1.57,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "pts:16:10:u:98.5",
      "desc": "raydiwan: Under 98,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-24T01:42:03Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -1968,32 +1968,32 @@
      "id": "tot:16:7:5:o:224.5",
      "desc": "urimus x betomansur · Total de pontos: Over 224,5",
      "odd": 1.87,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tot:16:2:8:o:217.5",
      "desc": "davidmharari x oscarteiman · Total de pontos: Over 217,5",
      "odd": 1.86,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "tot:16:9:1:u:199.5",
      "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "tot:16:4:10:u:206.5",
      "desc": "henrihara x raydiwan · Total de pontos: Under 206,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-24T01:44:43Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2007,32 +2007,32 @@
      "id": "lo:16:10",
      "desc": "Menor placar da rodada (entre os 8 times que ainda jogam): raydiwan",
      "odd": 4.9,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "hi:16:8",
      "desc": "Maior placar da rodada (entre os 8 times que ainda jogam): oscarteiman",
      "odd": 9.68,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "ml:16:7:5:7",
      "desc": "urimus x betomansur · Vencedor: urimus",
      "odd": 1.9,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "tot:16:9:1:u:199.5",
      "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
      "odd": 1.81,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-24T01:46:13Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2046,20 +2046,20 @@
      "id": "hi:16:2",
      "desc": "Maior placar da rodada (entre os 8 times que ainda jogam): davidmharari",
      "odd": 4.66,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tot:16:9:1:u:199.5",
      "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 199,5",
      "odd": 1.78,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-24T01:47:05Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2073,26 +2073,26 @@
      "id": "mg:16:7:5:0-10",
      "desc": "urimus x betomansur · Margem de vitória (pontos): Até 10",
      "odd": 3.68,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "mg:16:9:1:10-25",
      "desc": "HerbertthePervert3 x milhaggi · Margem de vitória (pontos): De 10 a 25",
      "odd": 2.9,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "mg:16:4:10:10-25",
      "desc": "henrihara x raydiwan · Margem de vitória (pontos): De 10 a 25",
      "odd": 2.89,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-24T01:47:53Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2106,20 +2106,20 @@
      "id": "ml:16:9:1:9",
      "desc": "HerbertthePervert3 x milhaggi · Vencedor: HerbertthePervert3",
      "odd": 1.83,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "ml:16:4:10:4",
      "desc": "henrihara x raydiwan · Vencedor: henrihara",
      "odd": 1.5,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-25T17:27:04Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2133,20 +2133,20 @@
      "id": "pts:16:9:u:96.5",
      "desc": "HerbertthePervert3: Under 96,5",
      "odd": 1.85,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "pts:16:10:u:98.5",
      "desc": "raydiwan: Under 98,5",
      "odd": 1.77,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-25T17:28:18Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2160,14 +2160,14 @@
      "id": "lo:16:1",
      "desc": "Menor placar da rodada (entre os 8 times que ainda jogam): milhaggi",
      "odd": 4.44,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-25T17:29:05Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2181,32 +2181,32 @@
      "id": "pts:16:8:o:104.5",
      "desc": "oscarteiman: Over 104,5",
      "odd": 1.84,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:16:4:u:107.5",
      "desc": "henrihara: Under 107,5",
      "odd": 1.82,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:16:10:u:98.5",
      "desc": "raydiwan: Under 98,5",
      "odd": 1.73,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "pts:16:9:u:96.5",
      "desc": "HerbertthePervert3: Under 96,5",
      "odd": 1.81,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-25T17:30:59Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2220,14 +2220,14 @@
      "id": "tot:16:9:1:u:191.5",
      "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 191,5",
      "odd": 1.76,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "ganhou",
    "criada_em": "2026-12-25T17:32:32Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 88.0,
    "origem": "site"
   },
   {
@@ -2241,14 +2241,14 @@
      "id": "pts:16:5:o:115.5",
      "desc": "betomansur: Over 115,5",
      "odd": 1.86,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-26T09:08:10Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2262,14 +2262,14 @@
      "id": "tot:16:7:5:o:245.5",
      "desc": "urimus x betomansur · Total de pontos: Over 245,5",
      "odd": 1.8,
-     "status": "aberta"
+     "status": "perdeu"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-26T09:10:36Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   },
   {
@@ -2283,26 +2283,26 @@
      "id": "tot:16:2:8:o:210.5",
      "desc": "davidmharari x oscarteiman · Total de pontos: Over 210,5",
      "odd": 1.8,
-     "status": "aberta"
+     "status": "ganhou"
     },
     {
      "id": "tot:16:9:1:u:173.5",
      "desc": "HerbertthePervert3 x milhaggi · Total de pontos: Under 173,5",
      "odd": 1.69,
-     "status": "aberta"
+     "status": "perdeu"
     },
     {
      "id": "tot:16:4:10:u:180.5",
      "desc": "henrihara x raydiwan · Total de pontos: Under 180,5",
      "odd": 1.8,
-     "status": "aberta"
+     "status": "ganhou"
     }
    ],
-   "status": "confirmada",
+   "status": "perdeu",
    "criada_em": "2026-12-27T17:58:44Z",
-   "liquidada_em": null,
-   "rodada": null,
-   "retorno": null,
+   "liquidada_em": "2026-12-30T16:47:55Z",
+   "rodada": 16,
+   "retorno": 0.0,
    "origem": "site"
   }
  ]

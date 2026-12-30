@@ -229,6 +229,10 @@ class Limits(unittest.TestCase):
         self.assertEqual(s("exact:2-6"), "perdeu"); self.assertIsNone(s("exact:1-2"))
         self.assertEqual(s("tloser:3"), "perdeu"); self.assertEqual(s("tfinal:3"), "perdeu"); self.assertIsNone(s("tloser:4"))
         self.assertEqual(s("texact:3-4"), "perdeu"); self.assertIsNone(s("texact:4-9"))
+        # campeão sai da 1ª rodada: decidido quando ninguém (ou todo mundo) da 1ª rodada ainda pode ser campeão
+        self.assertIsNone(s("sp:champ_r1:y"))                       # o 5 ainda pode
+        facts["playoff"]["can_final"] = [1, 2]
+        self.assertEqual(s("sp:champ_r1:y"), "perdeu"); self.assertEqual(s("sp:champ_r1:n"), "ganhou")
 
     def test_cumulative_limit_per_person(self):
         bets = [

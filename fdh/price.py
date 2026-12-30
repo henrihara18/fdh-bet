@@ -281,6 +281,18 @@ def main(argv=None):
                "psim": model.simulate_bracket(pm, S, col), "tsim": model.simulate_bracket(tm, S, col),
                "n_playoff": n_playoff, "active_from": cfg.get("active_only_from_week"), "closes": {"week": week_close, "team": team_close}}
         exposures = model.exposure_by_side(bets)
+        if cw == last_week:
+            # Última semana: a exposição de campeão / 3º lugar / prenda passa para o "Vencedor" do jogo equivalente.
+            def alias(sim, m, kind, invert=False):
+                a, b = int(sim[m]["a"][0]), int(sim[m]["b"][0])
+                for t, other in ((a, b), (b, a)):
+                    x = exposures.get(f"{kind}:{t}", 0.0)
+                    if x:
+                        key = f"ml:{cw}:{a}:{b}:{other if invert else t}"
+                        exposures[key] = exposures.get(key, 0.0) + x
+            alias(ctx["psim"], model.final_match(pm, 1), "champ")
+            alias(ctx["psim"], model.final_match(pm, 3), "third")
+            alias(ctx["tsim"], model.final_match(tm, 1), "tloser", invert=True)   # prenda de T = vitória do outro
         for mk in model.build_markets(ctx, cfg):
             model.price_market(mk, exposures, cfg)
             mk["open"] = not live and iso(now) < mk["closes_at"]

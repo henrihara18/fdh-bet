@@ -289,7 +289,13 @@ def build_markets(ctx, cfg):
     rids = sorted(col, key=lambda x: ctx["seeds"][x])
     markets = []
 
+    # Na última semana, campeão, 3º lugar e prenda são o mesmo que o "Vencedor" de cada jogo: saem para não duplicar.
+    last = w == ctx["start_week"] + max(g["r"] for g in ctx["pm"]) - 1
+    dup = {"champ", "final", "third", "exact", "tloser", "tfinal", "texact"} if last else set()
+
     def add(mid, kind, section, title, sels, closes, group=None, note=None):
+        if kind in dup or (last and mid in ("sp:champ_seed12", "sp:champ_r1")):
+            return
         sels = [s for s in sels if 0.0 < s["p"] < 1.0]
         if sels:
             markets.append({"id": mid, "kind": kind, "section": section, "title": title, "group": group,
@@ -941,12 +947,13 @@ def settle_selection(sel_id, facts, seeds=None):
             rt = facts["round_teams"][p[2]]
             hit = max(sc(p[2], t) for t in rt["toilet"]) > max(sc(p[2], t) for t in rt["playoff"])
             return _wl(hit == yes)
-        if kind == "champ_seed12":
-            if po["champion"] is None:
-                return None
-            return _wl((seeds[str(po["champion"])] <= 2) == yes)
-        if kind == "champ_r1":
-            return None if po["champion"] is None else _wl((po["champion"] in po["r1"]) == yes)
+        if kind in ("champ_seed12", "champ_r1"):
+            ok = (lambda t: seeds[str(t)] <= 2) if kind == "champ_seed12" else (lambda t: t in po["r1"])
+            if po["champion"] is not None:
+                return _wl(ok(po["champion"]) == yes)
+            # já decidido se todos (ou nenhum) dos que ainda podem ser campeões se encaixam
+            alive = [ok(t) for t in po.get("can_final", [])]
+            return None if not alive or len(set(alive)) > 1 else _wl(alive[0] == yes)
         if kind == "final_margin_lt":
             if po["champion"] is None:
                 return None
